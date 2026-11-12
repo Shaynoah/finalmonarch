@@ -6,6 +6,7 @@ import { productIds } from '../data/products.ts'
 import {
   parseBlocks,
   parsePostFile,
+  productIconFor,
   queryPost,
   queryPosts,
   queryRelated,
@@ -14,6 +15,15 @@ import {
   topicFromParam,
   type Post,
 } from './blogModel.ts'
+import {
+  coverSources,
+  emptyTopicCopy,
+  gridPosts,
+  nextShown,
+  selectFeatured,
+  shareLinks,
+  showHelpBand,
+} from './blogView.ts'
 
 const draft = (overrides: Partial<Post> = {}): Post => ({
   title: 'Draft title',
@@ -174,4 +184,46 @@ test('the sample posts are drafts with the agreed topics', () => {
     queryRelated(posts, accident, 3, { production: false }).map((post) => post.topic),
     ['Guides', 'Guides', 'Guides'],
   )
+})
+
+test('the blog page uses the topic in the address, pages of 9, and the help band on All and Guides', () => {
+  const posts = [
+    draft({ slug: 'news', topic: 'Company news', date: '2026-11-05', featured: true, status: 'published' }),
+    ...Array.from({ length: 10 }, (_, index) =>
+      draft({
+        slug: `guide-${index}`,
+        topic: 'Guides',
+        date: `2026-10-${String(index + 1).padStart(2, '0')}`,
+        status: 'published',
+      }),
+    ),
+  ]
+  const newest = queryPosts(posts, { production: true })
+  assert.equal(selectFeatured(newest)?.slug, 'news')
+  assert.equal(gridPosts(newest, null).some((post) => post.slug === 'news'), false)
+  assert.equal(gridPosts(queryPosts(posts, { production: true, topic: 'Guides' }), 'Guides').length, 10)
+  assert.equal(nextShown(9, 24), 18)
+  assert.equal(nextShown(18, 24), 24)
+  assert.equal(showHelpBand(null), true)
+  assert.equal(showHelpBand('Guides'), true)
+  assert.equal(showHelpBand('Community'), false)
+  assert.equal(showHelpBand('Company news'), false)
+  assert.equal(showHelpBand('Customer stories'), false)
+  assert.equal(topicFromParam('community'), 'Community')
+  assert.equal(emptyTopicCopy('Community').title, 'No community posts yet')
+})
+
+test('a post without a cover uses the branded cover, and share links put WhatsApp first', () => {
+  const post = draft({ product: 'private-motor' })
+  assert.equal(productIconFor(post, () => 'car'), 'car')
+  assert.equal(productIconFor(draft({ topic: 'Company news', product: undefined }), () => undefined), 'news')
+  const sources = coverSources('/blog/shop.webp')
+  assert.equal(sources.src, '/blog/shop-800.webp')
+  assert.match(sources.srcSet || '', /shop-400\.webp 400w/)
+  assert.match(sources.srcSet || '', /shop-1200\.webp 1200w/)
+  assert.equal(sources.og, '/blog/shop-1200.webp')
+  const links = shareLinks('Hello', 'https://www.monarchinsurance.co.ke/blog/hello')
+  assert.match(links.whatsapp, /^https:\/\/wa\.me\/\?text=/)
+  assert.match(links.linkedin, /linkedin\.com/)
+  assert.match(links.x, /twitter\.com/)
 })
