@@ -1,8 +1,8 @@
 import React from 'react'
 import { Helmet } from 'react-helmet-async'
+import { SITE_URL, contact, headOffice } from '../data/contact'
 
 const SITE_NAME = 'Monarch Insurance Kenya'
-const SITE_URL = 'https://www.monarchinsurance.co.ke'
 const TWITTER_HANDLE = '@MonarchIns'
 const DEFAULT_TITLE = 'Monarch Insurance Kenya | Trusted Cover'
 const DEFAULT_DESCRIPTION =
@@ -40,6 +40,7 @@ const SEO = ({
   ogImage,
   ogType = 'website',
   noindex = false,
+  extraJsonLd = null,
 }) => {
   const environmentNoindex = shouldNoindexForEnvironment()
   const shouldNoindex = noindex || environmentNoindex
@@ -53,19 +54,15 @@ const SEO = ({
     name: SITE_NAME,
     url: SITE_URL,
     logo: DEFAULT_OG_IMAGE,
-    telephone: '+254738669931',
-    email: 'info@monarchinsurance.co.ke',
-    address: {
-      '@type': 'PostalAddress',
-      streetAddress: 'Chester House 1st Floor, Koinange Street',
-      addressLocality: 'Nairobi',
-      addressCountry: 'KE',
-    },
+    telephone: headOffice.phones[0].e164,
+    email: contact.email,
+    address: headOffice.postalAddress,
     sameAs: [
       'https://www.facebook.com/share/1C4rt2eRH6/',
       'https://x.com/MonarchIns',
       'https://www.linkedin.com/company/the-monarch-insuranc/',
       'https://www.instagram.com/themonarchinsurancecompany',
+      'https://www.tiktok.com/@_themonarchinsurance',
     ],
   }
   const websiteSchema = {
@@ -116,6 +113,9 @@ const SEO = ({
       <script type="application/ld+json">
         {JSON.stringify(pageSchema)}
       </script>
+      {extraJsonLd ? (
+        <script type="application/ld+json">{JSON.stringify(extraJsonLd)}</script>
+      ) : null}
     </Helmet>
   )
 }

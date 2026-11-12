@@ -11,7 +11,7 @@ const sitemapPath = path.join(repoRoot, 'public', 'sitemap.xml')
 const SITE_URL = 'https://www.monarchinsurance.co.ke'
 const DEFAULT_CHANGEFREQ = 'monthly'
 const DEFAULT_PRIORITY = '0.7'
-const HIGH_PRIORITY_PATHS = new Set(['/', '/contact', '/about', '/branches', '/faqs', '/get-a-quote', '/forms', '/report-claim'])
+const HIGH_PRIORITY_PATHS = new Set(['/', '/contact', '/about', '/faqs', '/get-a-quote', '/forms', '/report-claim'])
 
 const appSource = fs.readFileSync(appPath, 'utf8')
 
@@ -32,6 +32,18 @@ while ((routeMatch = indexableRouteRegex.exec(appSource)) !== null) {
 }
 
 const uniqueRoutes = [...new Set(routes)]
+
+const blogDir = path.join(repoRoot, 'content', 'blog')
+if (fs.existsSync(blogDir)) {
+  for (const file of fs.readdirSync(blogDir)) {
+    if (!file.endsWith('.md') || file.toLowerCase() === 'readme.md') continue
+    const raw = fs.readFileSync(path.join(blogDir, file), 'utf8')
+    const status = raw.match(/^status:\s*['"]?([A-Za-z]+)['"]?/m)
+    if (status?.[1] !== 'published') continue
+    const slug = file.replace(/\.md$/, '')
+    if (!uniqueRoutes.includes(`/blog/${slug}`)) uniqueRoutes.push(`/blog/${slug}`)
+  }
+}
 
 const existingMeta = new Map()
 if (fs.existsSync(sitemapPath)) {

@@ -8,7 +8,8 @@
     "generate:sitemap": "node scripts/generate-sitemap.mjs",
     "build": "npm run generate:sitemap && vite build && react-snap",
     "build:netlify": "npm run generate:sitemap && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test": "node --experimental-strip-types --test src/lib/openStatus.test.ts src/lib/blog.test.ts"
   },
   "dependencies": {
     "@marsidev/react-turnstile": "^1.5.1",
@@ -30,6 +31,7 @@
     "skipThirdPartyRequests": true,
     "include": [
       "/",
+      "/blog",
       "/contact",
       "/group-life-insurance",
       "/group-retirement-benefit-schemes",
