@@ -32,11 +32,16 @@ export default function Header() {
         if (height > 8) topNatural.current = height
       }
       spacer.style.height = `${main.offsetHeight + topNatural.current}px`
+      if (header) {
+        document.documentElement.style.setProperty('--site-header-height', `${header.offsetHeight}px`)
+      }
     }
     measure()
-    const main = headerRef.current?.querySelector('.mainbar')
-    const observer = main ? new ResizeObserver(measure) : null
-    if (main) observer.observe(main)
+    const header = headerRef.current
+    const main = header?.querySelector('.mainbar')
+    const observer = header ? new ResizeObserver(measure) : null
+    if (header) observer.observe(header)
+    if (main && main !== header) observer.observe(main)
     window.addEventListener('resize', measure)
     return () => {
       observer?.disconnect()
