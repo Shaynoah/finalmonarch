@@ -1,7 +1,7 @@
 import React from 'react'
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom'
 import { ToastProvider } from './context/ToastContext'
-import Navbar from './components/Navbar'
+import Header from './layout/Header/Header'
 import ScrollToTop from './components/ScrollToTop'
 import FloatingChat from './components/FloatingChat'
 import SEO from './components/SEO'
@@ -51,6 +51,8 @@ import FormsPage from './pages/FormsPage'
 import ReportClaimPage from './pages/ReportClaimPage'
 import ServiceProvidersPage from './pages/ServiceProvidersPage'
 import CareersPage from './pages/CareersPage'
+import BlogPage from './pages/BlogPage'
+import ArticlePage from './pages/ArticlePage'
 import DataPrivacyPage from './pages/DataPrivacyPage'
 import NotFoundPage from './pages/NotFoundPage'
 
@@ -63,11 +65,11 @@ const seoByPath = {
       'insurance Kenya, Monarch Insurance, motor insurance Kenya, life insurance Kenya, business insurance Kenya',
   },
   '/contact': {
-    title: 'Contact Monarch Insurance Kenya',
+    title: 'Contact us | The Monarch Insurance',
     description:
-      'Contact Monarch Insurance in Kenya for policy support, quotes, and claims guidance via phone, email, or our Nairobi office.',
+      'Call, email or visit The Monarch Insurance. Head office at Chester House, Koinange Street, Nairobi, and a branch in Mombasa.',
     keywords:
-      'contact Monarch Insurance, insurance contacts Kenya, Nairobi insurance office',
+      'contact Monarch Insurance, insurance contacts Kenya, Nairobi insurance office, Monarch branches, Mombasa insurance office',
   },
   '/about': {
     title: 'About Monarch Insurance Kenya',
@@ -75,12 +77,6 @@ const seoByPath = {
       'Learn about Monarch Insurance, our history, and our commitment to dependable insurance protection for people and businesses in Kenya.',
     keywords:
       'about Monarch Insurance, insurance company Kenya, trusted insurer Kenya',
-  },
-  '/branches': {
-    title: 'Monarch Insurance Branches in Kenya',
-    description:
-      'Find Monarch Insurance branches across Kenya and connect with local teams for policy advice, renewals, and claims support.',
-    keywords: 'insurance branches Kenya, Monarch branches, local insurance offices',
   },
   '/faqs': {
     title: 'Insurance FAQs | Monarch Kenya',
@@ -331,6 +327,12 @@ const seoByPath = {
       'Find approved service providers and roadside assistance partners in Kenya through Monarch Insurance service networks.',
     keywords: 'insurance service providers Kenya, roadside assistance Kenya',
   },
+  '/blog': {
+    title: 'Blog | The Monarch Insurance',
+    description:
+      'Guides, customer stories and company news to help you get the most from your cover.',
+    keywords: 'Monarch Insurance blog, insurance guides Kenya, Monarch Insurance news',
+  },
   '/careers': {
     title: 'Insurance Careers | Monarch Kenya',
     description:
@@ -349,7 +351,7 @@ const seoByPath = {
 const withSEO = (path, element) => (
   <>
     <SEO {...(seoByPath[path] || {})} />
-    <main>{element}</main>
+    <main id="main-content">{element}</main>
   </>
 )
 
@@ -358,12 +360,12 @@ function App() {
     <ToastProvider>
     <Router>
       <ScrollToTop />
-      <Navbar />
+      <Header />
       <Routes>
         <Route path="/" element={withSEO('/', <Home />)} />
         <Route path="/contact" element={withSEO('/contact', <ContactPage />)} />
         <Route path="/about" element={withSEO('/about', <AboutPage />)} />
-        <Route path="/branches" element={withSEO('/branches', <BranchesPage />)} />
+        <Route path="/branches" element={<BranchesPage />} />
         <Route path="/faqs" element={withSEO('/faqs', <FAQsPage />)} />
         <Route path="/team" element={withSEO('/team', <TeamPage />)} />
         <Route path="/life-insurance" element={withSEO('/life-insurance', <LifeInsurancePage />)} />
@@ -407,6 +409,8 @@ function App() {
         <Route path="/report-claim" element={withSEO('/report-claim', <ReportClaimPage />)} />
         <Route path="/service-providers" element={withSEO('/service-providers', <ServiceProvidersPage />)} />
         <Route path="/careers" element={withSEO('/careers', <CareersPage />)} />
+        <Route path="/blog" element={withSEO('/blog', <BlogPage />)} />
+        <Route path="/blog/:slug" element={<ArticlePage />} />
         <Route path="/data-privacy" element={withSEO('/data-privacy', <DataPrivacyPage />)} />
         <Route
           path="*"
@@ -417,7 +421,7 @@ function App() {
                 description="The page you requested could not be found. Explore Monarch Insurance products, claims, and support resources."
                 noindex
               />
-              <main>
+              <main id="main-content">
                 <NotFoundPage />
               </main>
             </>
