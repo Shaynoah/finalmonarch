@@ -8,10 +8,12 @@
   color: var(--ab-ink);
   background: #fff;
   font-family: "SN Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  overflow-x: clip;
 }
 
 .ab-wrap {
   width: min(1200px, calc(100% - 80px));
+  max-width: 100%;
   margin: 0 auto;
 }
 

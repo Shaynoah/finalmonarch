@@ -162,6 +162,11 @@
   grid-template-columns: minmax(220px, 250px) minmax(0, 1fr);
   gap: 1.5rem 1.75rem;
   align-items: start;
+  min-width: 0;
+}
+
+.faq-shell > * {
+  min-width: 0;
 }
 
 .faq-topics {
@@ -547,12 +552,16 @@
   .faq-topics {
     position: static;
     padding: 0.85rem;
+    max-width: 100%;
+    min-width: 0;
+    overflow: hidden;
   }
 
   .faq-topic-list {
     flex-direction: row;
     flex-wrap: nowrap;
     overflow-x: auto;
+    max-width: 100%;
     gap: 0.4rem;
     padding-bottom: 0.15rem;
     scrollbar-width: none;

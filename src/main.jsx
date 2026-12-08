@@ -5,7 +5,6 @@ import App from './App'
 import './styles.css'
 import './contact.css'
 import './consent.css'
-import './mobile.css'
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>

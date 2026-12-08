@@ -219,10 +219,15 @@
 
 .cookie-policy-card a { color: #0e4a33; font-weight: 700; }
 
-.cookie-table-wrap { overflow-x: auto; }
+.cookie-table-wrap {
+  overflow-x: auto;
+  max-width: 100%;
+  -webkit-overflow-scrolling: touch;
+}
 
 .cookie-table {
   width: 100%;
+  min-width: 28rem;
   border-collapse: collapse;
   font-size: 14px;
   line-height: 1.45;

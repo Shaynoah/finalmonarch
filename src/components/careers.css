@@ -9,6 +9,7 @@
   color: var(--cr-ink);
   background: #fff;
   font-family: 'SN Pro', Inter, 'Segoe UI', sans-serif;
+  overflow-x: clip;
 }
 
 .cr-page p,
@@ -30,6 +31,7 @@
 
 .cr-wrap {
   width: min(1180px, calc(100% - 48px));
+  max-width: 100%;
   margin: 0 auto;
 }
 

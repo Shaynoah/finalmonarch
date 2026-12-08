@@ -35,6 +35,16 @@
 .mh-wrap {
   width: min(1240px, calc(100% - 48px));
   margin: 0 auto;
+  max-width: 100%;
+}
+
+.mh-product-grid > *,
+.mh-product,
+.mh-product-media,
+.mh-news-grid > *,
+.mh-news-card {
+  min-width: 0;
+  max-width: 100%;
 }
 
 .mh-btn {
@@ -96,6 +106,7 @@
 .mh-hero-slide {
   position: absolute;
   inset: 0;
+  overflow: hidden;
   opacity: 0;
   z-index: 0;
   transition: opacity 1100ms cubic-bezier(0.45, 0, 0.2, 1);
@@ -745,12 +756,15 @@
 
 @media (max-width: 720px) {
   .finder-covers-list {
-    justify-content: center;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    justify-content: stretch;
     gap: 16px 10px;
   }
 
   .finder-cover {
-    min-width: 76px;
+    min-width: 0;
+    width: 100%;
   }
 
   .finder-cover-icon {
@@ -765,6 +779,12 @@
 
   .finder-cover-text {
     font-size: 0.84rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .finder-covers-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -841,6 +861,8 @@
 }
 
 .mh-product-grid li {
+  min-width: 0;
+  max-width: 100%;
   opacity: 0;
   transform: translateY(28px);
 }
@@ -900,10 +922,13 @@
 
 .mh-product .mh-frame,
 .mh-product img {
+  display: block;
   width: 100%;
+  max-width: 100%;
   height: 100%;
   object-fit: cover;
   transform: scale(1.02);
+  transform-origin: center;
   filter: saturate(1.05) contrast(1.03);
   transition:
     transform 700ms cubic-bezier(0.22, 1, 0.36, 1),
@@ -1578,11 +1603,18 @@
 }
 
 @media (max-width: 720px) {
+  .mh-wrap {
+    width: min(1240px, calc(100% - 40px));
+  }
   .mh-hero { height: 620px; }
-  .mh-hero-slide .mh-frame { transform: scale(1.18); }
-  .mh-hero-slide.is-current .mh-frame { transform: scale(1.12); }
+  .mh-hero-slide .mh-frame { transform: scale(1.12); }
+  .mh-hero-slide.is-current .mh-frame { transform: scale(1.06); }
   .mh-hero-slide.is-natural .mh-frame,
   .mh-hero-slide.is-natural.is-current .mh-frame { transform: scale(1); }
+  .mh-product .mh-frame,
+  .mh-product img {
+    transform: scale(1);
+  }
   .mh-hero-shade,
   .mh-hero-shade-right {
     background: linear-gradient(
