@@ -1,0 +1,304 @@
+/* Cross-page mobile and image responsiveness */
+html,
+body,
+#root {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+main,
+article,
+section,
+header,
+footer,
+form,
+figure,
+picture,
+video,
+canvas,
+iframe,
+table {
+  max-width: 100%;
+  min-width: 0;
+}
+
+img,
+picture,
+video,
+canvas,
+iframe {
+  max-width: 100%;
+}
+
+img,
+picture {
+  display: block;
+}
+
+img {
+  height: auto;
+  object-fit: cover;
+}
+
+picture img {
+  width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+  max-width: 100%;
+}
+
+input,
+select,
+textarea {
+  min-width: 0;
+}
+
+.table-wrap,
+.table-container,
+[role="table"] {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+@media (max-width: 768px) {
+  :root {
+    --mobile-page-gutter: 16px;
+  }
+
+  html {
+    scroll-padding-top: 112px;
+  }
+
+  body {
+    min-width: 0;
+  }
+
+  #root {
+    overflow-x: clip;
+  }
+
+  main,
+  article,
+  section {
+    width: 100%;
+  }
+
+  section,
+  [class$="-page"],
+  [class*="-section"] {
+    padding-inline: max(var(--mobile-page-gutter), env(safe-area-inset-left)) max(var(--mobile-page-gutter), env(safe-area-inset-right));
+  }
+
+  .container,
+  [class*="wrap"],
+  [class*="-inner"],
+  [class*="-content"] {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  p,
+  li,
+  a,
+  label,
+  button,
+  input,
+  select,
+  textarea {
+    overflow-wrap: anywhere;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    max-width: 100%;
+  }
+
+  [class*="grid"] {
+    min-width: 0;
+  }
+
+  [class*="-grid"],
+  [class*="-cards"],
+  [class*="-list"] {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  [class*="-row"],
+  [class*="-actions"],
+  [class*="-buttons"] {
+    flex-wrap: wrap;
+  }
+
+  [class*="-hero"],
+  [class*="-banner"],
+  [class*="-cover"] {
+    max-width: 100%;
+  }
+
+  [class*="-hero"] img,
+  [class*="-banner"] img,
+  [class*="-cover"] img,
+  [class*="-image"] img,
+  [class*="-media"] img,
+  [class*="-visual"] img,
+  picture img {
+    width: 100%;
+    max-width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  [class*="hero"] {
+    background-position: center;
+  }
+
+  [class*="-modal"],
+  [role="dialog"] {
+    width: min(100% - 24px, 680px) !important;
+    max-width: calc(100vw - 24px) !important;
+    max-height: calc(100dvh - 24px) !important;
+    overflow: auto;
+  }
+
+  [class*="-modal"] img,
+  [role="dialog"] img {
+    max-height: 70dvh;
+  }
+
+  input,
+  select,
+  textarea {
+    width: 100%;
+  }
+
+  textarea {
+    resize: vertical;
+  }
+
+  table {
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+  }
+
+  th,
+  td {
+    min-width: 120px;
+  }
+
+  iframe,
+  video,
+  canvas {
+    width: 100%;
+    height: auto;
+  }
+
+  .cp-map iframe,
+  .contact-map-container iframe,
+  .contact-map-container-new iframe {
+    aspect-ratio: 16 / 10;
+    min-height: 260px;
+  }
+
+  .footer,
+  [class*="footer"] {
+    max-width: 100%;
+  }
+
+  .footer-grid,
+  [class*="footer-grid"] {
+    grid-template-columns: 1fr 1fr !important;
+  }
+
+  .floating-chat,
+  [class*="floating-chat"] {
+    right: max(12px, env(safe-area-inset-right));
+  }
+
+  .cookie-banner,
+  [class*="cookie"] [role="dialog"] {
+    left: 12px !important;
+    right: 12px !important;
+    bottom: max(12px, env(safe-area-inset-bottom)) !important;
+    max-width: calc(100vw - 24px) !important;
+  }
+}
+
+@media (max-width: 480px) {
+  :root {
+    --mobile-page-gutter: 12px;
+  }
+
+  section,
+  [class$="-page"],
+  [class*="-section"] {
+    padding-inline: max(var(--mobile-page-gutter), env(safe-area-inset-left)) max(var(--mobile-page-gutter), env(safe-area-inset-right));
+  }
+
+  .footer-grid,
+  [class*="footer-grid"] {
+    grid-template-columns: 1fr !important;
+  }
+
+  [class*="-hero"] {
+    min-height: 520px;
+  }
+
+  [class*="-copy"],
+  [class*="-text"] {
+    min-width: 0;
+  }
+
+  .mh-hero {
+    height: 620px !important;
+  }
+
+  .mh-hero-title,
+  .mh-hero h1 {
+    font-size: clamp(34px, 10vw, 42px) !important;
+  }
+
+  .mh-hero-actions,
+  [class*="-actions"] {
+    width: 100%;
+  }
+
+  .mh-btn,
+  [class*="-button"] {
+    max-width: 100%;
+  }
+
+  .mh-wrap {
+    width: calc(100% - 32px) !important;
+  }
+}
+
+@media (max-width: 359px) {
+  :root {
+    --mobile-page-gutter: 10px;
+  }
+
+  h1,
+  .mh-hero-title,
+  .mh-hero h1 {
+    font-size: clamp(30px, 11vw, 38px) !important;
+  }
+
+  [class*="-button"],
+  button,
+  .mh-btn {
+    padding-inline: 14px !important;
+  }
+}
