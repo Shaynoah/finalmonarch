@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import { contact } from '../../data/contact'
 import { mainNav, sectionIsCurrent } from '../../data/navigation'
-import { ChevronIcon, MenuIcon } from './Icons'
+import { ChevronIcon, MenuIcon, UserIcon } from './Icons'
 import Logo from './Logo'
 import MegaMenu from './MegaMenu'
 
@@ -35,6 +35,15 @@ export default function MainBar({ openId, pathname, hash, onToggle, onOpenMobile
           })}
         </nav>
         <div className="main-actions">
+          <a
+            className="header-btn header-btn-buy"
+            href={contact.bimaBot}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <UserIcon />
+            <span>Buy Now</span>
+          </a>
           <Link className="header-btn header-btn-claim" to={contact.claimsRoute}>
             Report a claim
           </Link>

@@ -1,7 +1,8 @@
 import React from 'react'
 import bondForm from '../forms/BOND-APPLICATION-FORM.pdf'
 
-const performanceImage = 'https://res.cloudinary.com/diozv0xm2/image/upload/q_auto/f_auto/v1776416754/perfomance-_UPzI9E8_g45rza.png'
+const performanceImage =
+  'https://res.cloudinary.com/diozv0xm2/image/upload/c_fill,g_auto,w_1400,h_1050,q_auto:best,f_auto/v1796708813/BONDS_PERFOMANCE_wfmzjk.png'
 
 const Performance = () => {
   return (

@@ -1,4 +1,5 @@
 import React from 'react'
+import { Link } from 'react-router-dom'
 
 const sectionCardStyle = {
   background: '#ffffff',
@@ -27,7 +28,7 @@ const DataPrivacy = () => {
   return (
     <section
       style={{
-        padding: '112px 0 48px',
+        padding: '48px 0 48px',
         background: 'linear-gradient(180deg, #f6fbf8 0%, #ffffff 45%)',
       }}
     >
@@ -93,6 +94,10 @@ const DataPrivacy = () => {
             </li>
           </ul>
           <h3 style={{ color: '#11422e', marginBottom: '0.45rem' }}>Cookies and Usage Data</h3>
+          <p style={paragraphStyle}>
+            The cookies this website uses, and how to change your choice, are listed on the{' '}
+            <Link to="/cookie-policy">cookie policy</Link>.
+          </p>
           <ul style={listStyle}>
             <li>
               Information stored on your device, including contact lists, call logs, SMS logs,
@@ -189,7 +194,7 @@ const DataPrivacy = () => {
             </li>
             <li>
               Transfer of Data: data may be transferred and maintained on systems outside your
-              jurisdiction where legal protections may differ. Monarch Insurance takes reasonable
+              jurisdiction where legal protections may differ. The Monarch Insurance takes reasonable
               steps to ensure appropriate controls are in place.
             </li>
             <li>
@@ -275,20 +280,12 @@ const DataPrivacy = () => {
         <div style={sectionCardStyle}>
           <h2 style={{ marginTop: 0, color: '#11422e' }}>11. Contact Information</h2>
           <p style={paragraphStyle}>
-            For any questions or concerns about this policy or data handling, contact our Data
-            Protection Officer (DPO):
+            For any questions or concerns about this policy or data handling, contact us through the
+            channels listed on our contact page.
           </p>
-          <ul style={{ ...listStyle, marginBottom: '0.7rem' }}>
-            <li>
-              Email: <a href="mailto:srobia@monarchinsurance.co.ke">srobia@monarchinsurance.co.ke</a>
-            </li>
-            <li>
-              Phone: <a href="tel:0737138760">0737138760</a>
-            </li>
-          </ul>
           <h3 style={{ color: '#11422e', marginBottom: '0.4rem' }}>Conclusion</h3>
           <p style={{ ...paragraphStyle, marginBottom: 0 }}>
-            At Monarch Insurance Company Limited, we are committed to protecting the privacy and
+            At The Monarch Insurance Company Limited, we are committed to protecting the privacy and
             security of your personal data while providing excellent service in advertising and
             selling insurance products through our channels.
           </p>

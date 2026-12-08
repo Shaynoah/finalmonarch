@@ -36,7 +36,7 @@ export const products: Record<string, Product> = {
     icon: 'heart',
     href: '/life-insurance',
     description:
-      'Monarch Insurance Company offers a comprehensive range of life assurance products designed to meet diverse customer needs.',
+      'The Monarch Insurance Company offers a comprehensive range of life assurance products designed to meet diverse customer needs.',
   },
   'fire-loss-of-profit': {
     id: 'fire-loss-of-profit',

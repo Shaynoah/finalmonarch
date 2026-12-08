@@ -9,7 +9,7 @@ const quickLinks = [
   { to: '/report-claim', label: 'Report a Claim' },
   { to: '/motor-vehicle', label: 'Motor Vehicle Insurance' },
   { to: '/group-life-insurance', label: 'Group Life Insurance' },
-  { to: '/contact', label: 'Contact Monarch Insurance' },
+  { to: '/contact', label: 'Contact The Monarch Insurance' },
 ]
 
 const NotFoundPage = () => {

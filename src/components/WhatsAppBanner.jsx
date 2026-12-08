@@ -1,10 +1,14 @@
 import React from 'react'
+import { whatsAppLink } from '../data/contact'
 
 const WhatsAppBanner = () => {
+  const href = whatsAppLink()
+  if (!href) return null
+
   return (
     <div className="whatsapp-banner-wrapper">
       <a 
-        href="https://wa.me/254738669931" 
+        href={whatsAppLink()} 
         target="_blank" 
         rel="noopener noreferrer"
         className="whatsapp-banner"

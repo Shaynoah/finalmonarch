@@ -1,4 +1,8 @@
 import React from 'react'
+import { branches as officeBranches } from '../data/contact'
+
+const nairobiPhones = officeBranches.find((branch) => branch.id === 'nairobi').phones
+const mombasaPhones = officeBranches.find((branch) => branch.id === 'mombasa').phones
 
 const Branches = () => {
   const branches = [
@@ -10,14 +14,9 @@ const Branches = () => {
         'P. O. Box 44003-00100 Nairobi GPO',
         'Nairobi, Kenya'
       ],
-      phones: [
-        '0724635700',
-        '0705426931',
-        '0738669931',
-        '0102981480'
-      ],
+      phones: nairobiPhones,
       email: 'info@monarchinsurance.co.ke',
-      hours: 'Monday-Friday: 7am to 6pm, Saturdays: 9.00am to 1pm'
+      hours: 'Monday – Friday: 8:00 AM – 5:00 PM, Saturday: 9:00 AM – 1:00 PM'
     },
     {
       id: 'mombasa',
@@ -27,11 +26,9 @@ const Branches = () => {
         'Digo Road/Moi Avenue',
         'Mombasa, Kenya'
       ],
-      phones: [
-        '0785320626'
-      ],
+      phones: mombasaPhones,
       email: 'mombasa@monarchinsurance.co.ke',
-      hours: 'Monday-Friday: 7am to 6pm, Saturdays: 9.00am to 1pm'
+      hours: 'Monday – Friday: 8:00 AM – 5:00 PM, Saturday: 9:00 AM – 1:00 PM'
     }
   ]
 
@@ -77,9 +74,9 @@ const Branches = () => {
                   <div className="branch-info-content">
                     <h3 className="branch-info-label">Phone Numbers</h3>
                     <div className="branch-phones-list">
-                      {branch.phones.map((phone, idx) => (
-                        <a key={idx} href={`tel:${phone.replace(/\s/g, '')}`} className="branch-info-link">
-                          {phone}
+                      {branch.phones.map((phone) => (
+                        <a key={phone.e164} href={phone.tel} className="branch-info-link">
+                          {phone.display}
                         </a>
                       ))}
                     </div>

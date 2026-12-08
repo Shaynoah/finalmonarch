@@ -2,7 +2,7 @@
 
 You do not need to write code. A post is a text file in this folder. The file name is the web address, in lowercase with hyphens, for example `rainy-season-driving.md`.
 
-The six posts already here are drafts. They are placeholders so the layout can be checked. Replace them, or copy one, when a real story is ready. Do not publish a draft.
+Copy one of the published stories when a new one is ready. A new file should stay `status: draft` until the words and photos are final. Do not publish a draft.
 
 ## 1. Copy a file
 
@@ -60,6 +60,8 @@ Leave a blank line after the header. You can use:
 ![What the photo shows](/blog/rainy-season-800.webp)
 Caption: A short caption under the photo.
 ```
+
+A wide photo spans the column. For a tall photo, such as a trophy, add `Frame: portrait` on the next line. It stays centred and narrower, so it does not fill the whole page. Add `Frame: beside` when the photo should sit to the right of the paragraphs that follow it. On a phone that photo stacks above those paragraphs.
 
 ## 4. Add the photos
 

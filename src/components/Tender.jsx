@@ -1,7 +1,8 @@
 import React from 'react'
 import bondForm from '../forms/BOND-APPLICATION-FORM.pdf'
 
-const tenderImage = 'https://res.cloudinary.com/diozv0xm2/image/upload/q_auto/f_auto/v1776416291/tender-Dv41YHgM_qc8k15.png'
+const tenderImage =
+  'https://res.cloudinary.com/diozv0xm2/image/upload/c_fill,g_auto,w_1400,h_1050,q_auto:best,f_auto/v1796708816/BONDS_TENDERS_lqtll2.png'
 
 const Tender = () => {
   return (

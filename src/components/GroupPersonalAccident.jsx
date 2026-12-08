@@ -1,6 +1,7 @@
 import React from 'react'
 import { useLocation, Link } from 'react-router-dom'
 import personalAccidentForm from '../forms/Personal-Accident-Proposal-Form.pdf'
+import { homePersonalCoverMedia } from '../data/homePersonalCoverMedia'
 
 const GroupPersonalAccident = () => {
   const location = useLocation()
@@ -13,13 +14,23 @@ const GroupPersonalAccident = () => {
     title: 'Student Personal Accident Cover',
     subtitle: 'Special tailored accident protection for students.',
     description: 'This is a special tailor made Personal accident insurance scheme that covers students for medical expenses following an accident. In addition, it provides cover against death, loss of limbs, sight, and hearing and such other permanent total or permanent partial disablement arising out of any accident.',
-    tagline: 'Special tailored accident protection for students.'
+    tagline: 'Special tailored accident protection for students.',
+    image: homePersonalCoverMedia.studentAccident,
+    imageAlt: 'Students protected by student personal accident insurance in Kenya',
+    panelTitle: 'Protect Students on and off Campus',
+    panelText:
+      'Cover medical expenses after an accident, plus death, disability and related benefits designed specifically for students.',
   } : isPersonalAccident ? {
     badge: 'Personal Accident',
     title: 'Keep doing the things you love',
     subtitle: 'Protect yourself and your loved ones with comprehensive Personal Accident coverage.',
     description: 'This policy provides cover for accidental death and or bodily injury. It also covers medical expenses arising from an accident as well as in the event that the insured is not able to go back to normal duties over a specified period of time. This cover eases financial burden on family members and dependents in case of accidental unforeseen circumstances. Cover can be arranged on an individual basis as above or as a group under Group Personal Accident.',
-    tagline: 'Keep doing the things you love'
+    tagline: 'Keep doing the things you love',
+    image: homePersonalCoverMedia.studentAccident,
+    imageAlt: 'Personal accident cover for individuals and families in Kenya',
+    panelTitle: 'Stay Protected Every Day',
+    panelText:
+      'Get cover for accidental death, bodily injury and medical expenses so unexpected events do not become a financial burden.',
   } : {
     badge: 'Group Personal Accident',
     title: 'Group Personal Accident Cover',
@@ -44,7 +55,7 @@ const GroupPersonalAccident = () => {
         detail: 'Bodily injury which shall solely and directly be the cause of the Insured requiring medical treatment the refunding of expenses necessarily incurred and paid up to but not exceeding the sum specified in the schedule for any one accident.',
       },
     ],
-    tagline: 'Comprehensive cover for accidental death, disablement, and medical expenses.'
+    tagline: 'Comprehensive cover for accidental death, disablement, and medical expenses.',
   }
 
   return (
@@ -93,6 +104,24 @@ const GroupPersonalAccident = () => {
               )}
             </div>
           </div>
+
+          {content.image ? (
+            <div className="insurance-form-wrapper" style={{ marginTop: '3rem' }}>
+              <div className="insurance-form-image">
+                <img loading="lazy" src={content.image} alt={content.imageAlt} />
+              </div>
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                <div style={{ padding: '2rem' }}>
+                  <h3 style={{ fontSize: '1.75rem', fontWeight: '700', color: 'var(--black)', marginBottom: '1rem' }}>
+                    {content.panelTitle}
+                  </h3>
+                  <p style={{ fontSize: '1.125rem', lineHeight: '1.8', color: 'var(--text-dark)', marginBottom: '1.5rem' }}>
+                    {content.panelText}
+                  </p>
+                </div>
+              </div>
+            </div>
+          ) : null}
 
           <div className="group-personal-accident-form-wrapper">
             {/* Form Buttons Section */}

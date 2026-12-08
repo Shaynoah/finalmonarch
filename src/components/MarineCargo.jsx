@@ -1,7 +1,8 @@
 import React from 'react'
 
-const marineCargoImage =
-  'https://res.cloudinary.com/diozv0xm2/image/upload/q_auto/f_auto/v1776418286/transit2-C-pWFbBF_1_vr3zk1.png'
+import { businessCoverMedia } from '../data/businessCoverMedia'
+
+const marineCargoImage = businessCoverMedia.cargo
 
 const MarineCargo = () => {
   return (

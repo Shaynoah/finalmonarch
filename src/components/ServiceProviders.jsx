@@ -1,4 +1,9 @@
 import React, { useEffect, useRef, useState } from 'react'
+import { headOffice } from '../data/contact'
+
+const roadsidePhones = ['+254738669931', '+254705426931']
+  .map((e164) => headOffice.phones.find((entry) => entry.e164 === e164))
+  .filter(Boolean)
 
 const ServiceProviders = () => {
   const sectionRef = useRef(null)
@@ -10,6 +15,12 @@ const ServiceProviders = () => {
     doctors: false,
     roadsideAssistance: false
   })
+
+  useEffect(() => {
+    if (window.location.hash === '#roadside-assistance') {
+      setOpenSections((current) => ({ ...current, roadsideAssistance: true }))
+    }
+  }, [])
 
   const toggleSection = (section) => {
     setOpenSections(prev => {
@@ -202,7 +213,7 @@ const ServiceProviders = () => {
     {
       name: 'Roadside Assistance Service',
       contactPerson: 'Emergency Contact',
-      phone: '0738669931 / 0705426931',
+      phones: roadsidePhones,
       email: 'info@monarchinsurance.co.ke',
       description: '24/7 roadside assistance for breakdowns, flat tires, battery jump-starts, fuel delivery, and towing services.',
       region: 'Nationwide'
@@ -364,7 +375,7 @@ const ServiceProviders = () => {
             </div>
           </div>
         )}
-        {provider.phone && (
+        {(provider.phone || provider.phones) && (
           <div className="service-provider-detail-item" style={detailItemStyle}>
             <div className="detail-icon-wrapper" style={iconWrapperStyle}>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" style={{ width: '18px', height: '18px' }}>
@@ -373,7 +384,18 @@ const ServiceProviders = () => {
             </div>
             <div className="detail-content" style={contentStyle}>
               <span className="detail-label" style={labelStyle}>Phone</span>
-              <a href={`tel:${provider.phone.replace(/\s/g, '')}`} className="detail-value detail-link" style={linkStyle}>{provider.phone}</a>
+              {provider.phones ? (
+                <span className="detail-value" style={valueStyle}>
+                  {provider.phones.map((entry, index) => (
+                    <React.Fragment key={entry.e164}>
+                      {index > 0 ? ' / ' : null}
+                      <a href={entry.tel} className="detail-link" style={linkStyle}>{entry.display}</a>
+                    </React.Fragment>
+                  ))}
+                </span>
+              ) : (
+                <a href={`tel:${provider.phone.replace(/\s/g, '')}`} className="detail-value detail-link" style={linkStyle}>{provider.phone}</a>
+              )}
             </div>
           </div>
         )}
@@ -967,7 +989,7 @@ const ServiceProviders = () => {
         </div>
 
         {/* Roadside Assistance */}
-        <div className="service-providers-category" style={{ marginBottom: '1.25rem' }}>
+        <div id="roadside-assistance" className="service-providers-category" style={{ marginBottom: '1.25rem' }}>
           <div 
             className="category-header"
             data-section="roadsideAssistance"

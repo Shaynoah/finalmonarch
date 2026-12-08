@@ -2,7 +2,9 @@ import React from 'react'
 import { useLocation } from 'react-router-dom'
 import publicLiabilityForm from '../forms/Public-Liability-Proposal-Form-1.pdf'
 
-const publicLiabilityImage = 'https://res.cloudinary.com/diozv0xm2/image/upload/q_auto/f_auto/v1776416284/public_liability-DA2fR3Q9_nqizyp.png'
+import { businessCoverMedia } from '../data/businessCoverMedia'
+
+const publicLiabilityImage = businessCoverMedia.liability
 
 const PublicLiability = () => {
   const location = useLocation()

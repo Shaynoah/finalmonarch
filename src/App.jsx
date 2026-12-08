@@ -1,9 +1,10 @@
 import React from 'react'
-import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom'
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom'
 import { ToastProvider } from './context/ToastContext'
 import Header from './layout/Header/Header'
 import ScrollToTop from './components/ScrollToTop'
 import FloatingChat from './components/FloatingChat'
+import AgentBimaPromo from './components/AgentBimaPromo'
 import SEO from './components/SEO'
 import Home from './pages/Home'
 import ContactPage from './pages/ContactPage'
@@ -54,41 +55,46 @@ import CareersPage from './pages/CareersPage'
 import BlogPage from './pages/BlogPage'
 import ArticlePage from './pages/ArticlePage'
 import DataPrivacyPage from './pages/DataPrivacyPage'
+import CookiePolicyPage from './pages/CookiePolicyPage'
+import BlankProductPage from './pages/BlankProductPage'
+import ValuablesAllRisksPage from './pages/ValuablesAllRisksPage'
+import CommercialVehiclePage from './pages/CommercialVehiclePage'
+import CookieConsent from './components/CookieConsent'
 import NotFoundPage from './pages/NotFoundPage'
 
 const seoByPath = {
   '/': {
-    title: 'Monarch Insurance Kenya | Trusted Cover',
+    title: 'The Monarch Insurance Kenya | Trusted Cover',
     description:
       'Protect your family, business, and assets with trusted insurance solutions in Kenya with expert advice and responsive claims support.',
     keywords:
-      'insurance Kenya, Monarch Insurance, motor insurance Kenya, life insurance Kenya, business insurance Kenya',
+      'insurance Kenya, The Monarch Insurance, motor insurance Kenya, life insurance Kenya, business insurance Kenya',
   },
   '/contact': {
     title: 'Contact us | The Monarch Insurance',
     description:
       'Call, email or visit The Monarch Insurance. Head office at Chester House, Koinange Street, Nairobi, and a branch in Mombasa.',
     keywords:
-      'contact Monarch Insurance, insurance contacts Kenya, Nairobi insurance office, Monarch branches, Mombasa insurance office',
+      'contact The Monarch Insurance, insurance contacts Kenya, Nairobi insurance office, Monarch branches, Mombasa insurance office',
   },
   '/about': {
-    title: 'About Monarch Insurance Kenya',
+    title: 'About The Monarch Insurance Kenya',
     description:
-      'Learn about Monarch Insurance, our history, and our commitment to dependable insurance protection for people and businesses in Kenya.',
+      'Learn about The Monarch Insurance, our history, and our commitment to dependable insurance protection for people and businesses in Kenya.',
     keywords:
-      'about Monarch Insurance, insurance company Kenya, trusted insurer Kenya',
+      'about The Monarch Insurance, insurance company Kenya, trusted insurer Kenya',
   },
   '/faqs': {
-    title: 'Insurance FAQs | Monarch Kenya',
+    title: 'Insurance FAQs | The Monarch Insurance',
     description:
-      'Get quick answers to common insurance questions about cover, claims, renewals, and policy management with Monarch Insurance Kenya.',
-    keywords: 'insurance FAQs Kenya, policy questions, claims questions',
+      'Find answers on getting insured, motor cover, claims, payments, certificates and digital services with The Monarch Insurance.',
+    keywords: 'insurance FAQs Kenya, motor insurance questions, claims questions, Monarch Insurance help',
   },
   '/team': {
-    title: 'Monarch Insurance Leadership Team',
+    title: 'The Monarch Insurance Leadership Team',
     description:
-      'Meet the Monarch Insurance team driving quality service, risk expertise, and customer-focused insurance solutions in Kenya.',
-    keywords: 'Monarch Insurance team, insurance leadership Kenya, insurance experts',
+      'Meet The Monarch Insurance team driving quality service, risk expertise, and customer-focused insurance solutions in Kenya.',
+    keywords: 'The Monarch Insurance team, insurance leadership Kenya, insurance experts',
   },
   '/life-insurance': {
     title: 'Life Insurance Products Kenya',
@@ -144,7 +150,7 @@ const seoByPath = {
   '/immigration-security': {
     title: 'Immigration Security Bond Kenya',
     description:
-      'Comply with immigration requirements using Immigration Security Bond insurance solutions from Monarch Insurance Kenya.',
+      'Comply with immigration requirements using Immigration Security Bond insurance solutions from The Monarch Insurance Kenya.',
     keywords: 'immigration security bond Kenya, immigration bond insurance',
   },
   '/performance': {
@@ -306,45 +312,81 @@ const seoByPath = {
   '/get-a-quote': {
     title: 'Get Insurance Quote | Monarch Kenya',
     description:
-      'Request an insurance quote from Monarch Insurance Kenya for personal and business covers with fast expert follow-up.',
+      'Request an insurance quote from The Monarch Insurance Kenya for personal and business covers with fast expert follow-up.',
     keywords: 'insurance quote Kenya, get insurance quote online Kenya',
   },
   '/forms': {
     title: 'Insurance Forms | Monarch Kenya',
     description:
-      'Download and access Monarch Insurance forms for policy applications, claims processing, and customer service requests.',
+      'Download and access The Monarch Insurance forms for policy applications, claims processing, and customer service requests.',
     keywords: 'insurance forms Kenya, claim forms Kenya, policy documents',
   },
   '/report-claim': {
     title: 'Report Insurance Claim | Monarch Kenya',
     description:
-      'Report your insurance claim quickly with Monarch Insurance Kenya and get guided support for faster resolution.',
-    keywords: 'report insurance claim Kenya, claim support Monarch Insurance',
+      'Report your insurance claim quickly with The Monarch Insurance Kenya and get guided support for faster resolution.',
+    keywords: 'report insurance claim Kenya, claim support The Monarch Insurance',
   },
   '/service-providers': {
     title: 'Service Providers | Monarch Kenya',
     description:
-      'Find approved service providers and roadside assistance partners in Kenya through Monarch Insurance service networks.',
+      'Find approved service providers and roadside assistance partners in Kenya through The Monarch Insurance service networks.',
     keywords: 'insurance service providers Kenya, roadside assistance Kenya',
   },
   '/blog': {
     title: 'Blog | The Monarch Insurance',
     description:
       'Guides, customer stories and company news to help you get the most from your cover.',
-    keywords: 'Monarch Insurance blog, insurance guides Kenya, Monarch Insurance news',
+    keywords: 'The Monarch Insurance blog, insurance guides Kenya, The Monarch Insurance news',
   },
   '/careers': {
     title: 'Insurance Careers | Monarch Kenya',
     description:
-      'Explore insurance career opportunities at Monarch Insurance Kenya and join a team focused on growth and service excellence.',
+      'A career where you make a difference. Join The Monarch Insurance Kenya — a Friend for Life — and help people protect what matters.',
     keywords: 'insurance jobs Kenya, Monarch careers, underwriting jobs Kenya',
   },
   '/data-privacy': {
     title: 'Data Protection & Privacy Policy | Monarch Kenya',
     description:
-      'Read Monarch Insurance Data Protection and Privacy Policy on personal data collection, processing, security, and customer rights.',
+      'Read The Monarch Insurance Data Protection and Privacy Policy on personal data collection, processing, security, and customer rights.',
     keywords:
       'data privacy policy Kenya, insurance data protection, Monarch privacy policy',
+  },
+  '/cookie-policy': {
+    title: 'Cookie Policy | Monarch Kenya',
+    description:
+      'See which cookies The Monarch Insurance website uses and how to change your choice.',
+    keywords: 'The Monarch Insurance cookie policy, cookie settings Kenya',
+  },
+  '/commercial-vehicle': {
+    title: 'Commercial vehicle insurance | The Monarch Insurance',
+    description: 'Commercial vehicle insurance from The Monarch Insurance.',
+    keywords: 'commercial vehicle insurance Kenya',
+  },
+  '/erection-all-risks': {
+    title: 'Erection all risk | The Monarch Insurance',
+    description: 'Erection all risk cover from The Monarch Insurance.',
+    keywords: 'erection all risk insurance Kenya',
+  },
+  '/personal-accident': {
+    title: 'Individual personal accident | The Monarch Insurance',
+    description: 'Individual personal accident cover from The Monarch Insurance.',
+    keywords: 'individual personal accident insurance Kenya',
+  },
+  '/valuables-all-risks': {
+    title: 'Phones, laptops and valuables | The Monarch Insurance',
+    description: 'Cover for phones, laptops and valuables from The Monarch Insurance.',
+    keywords: 'valuables all risks insurance Kenya',
+  },
+  '/individual-last-expense': {
+    title: 'Individual last expense | The Monarch Insurance',
+    description: 'Individual last expense cover from The Monarch Insurance.',
+    keywords: 'individual last expense insurance Kenya',
+  },
+  '/individual-pension': {
+    title: 'Individual pension plan | The Monarch Insurance',
+    description: 'Individual pension plan from The Monarch Insurance.',
+    keywords: 'individual pension plan Kenya',
   },
 }
 
@@ -375,7 +417,12 @@ function App() {
         <Route path="/group-credit-life" element={withSEO('/group-credit-life', <GroupCreditLifeInsurancePage />)} />
         <Route path="/group-life" element={withSEO('/group-life', <GroupLifePage />)} />
         <Route path="/group-personal-accident" element={withSEO('/group-personal-accident', <GroupPersonalAccidentPage />)} />
-        <Route path="/personal-accident" element={<Navigate to="/group-personal-accident" replace />} />
+        <Route path="/personal-accident" element={withSEO('/personal-accident', <GroupPersonalAccidentPage />)} />
+        <Route path="/commercial-vehicle" element={withSEO('/commercial-vehicle', <CommercialVehiclePage />)} />
+        <Route path="/erection-all-risks" element={withSEO('/erection-all-risks', <BlankProductPage title="Erection all risk" />)} />
+        <Route path="/valuables-all-risks" element={withSEO('/valuables-all-risks', <ValuablesAllRisksPage />)} />
+        <Route path="/individual-last-expense" element={withSEO('/individual-last-expense', <BlankProductPage title="Individual last expense" />)} />
+        <Route path="/individual-pension" element={withSEO('/individual-pension', <BlankProductPage title="Individual pension plan" />)} />
         <Route path="/customs" element={withSEO('/customs', <CustomsPage />)} />
         <Route path="/immigration-security" element={withSEO('/immigration-security', <ImmigrationSecurityPage />)} />
         <Route path="/performance" element={withSEO('/performance', <PerformancePage />)} />
@@ -412,13 +459,14 @@ function App() {
         <Route path="/blog" element={withSEO('/blog', <BlogPage />)} />
         <Route path="/blog/:slug" element={<ArticlePage />} />
         <Route path="/data-privacy" element={withSEO('/data-privacy', <DataPrivacyPage />)} />
+        <Route path="/cookie-policy" element={withSEO('/cookie-policy', <CookiePolicyPage />)} />
         <Route
           path="*"
           element={
             <>
               <SEO
-                title="Page Not Found | Monarch Insurance Kenya"
-                description="The page you requested could not be found. Explore Monarch Insurance products, claims, and support resources."
+                title="Page Not Found | The Monarch Insurance Kenya"
+                description="The page you requested could not be found. Explore The Monarch Insurance products, claims, and support resources."
                 noindex
               />
               <main id="main-content">
@@ -429,6 +477,8 @@ function App() {
         />
       </Routes>
       <FloatingChat />
+      <AgentBimaPromo />
+      <CookieConsent />
     </Router>
     </ToastProvider>
   )

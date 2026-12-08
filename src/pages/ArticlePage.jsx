@@ -60,8 +60,8 @@ export default function ArticlePage() {
     return (
       <>
         <SEO
-          title="Page Not Found | Monarch Insurance Kenya"
-          description="The page you requested could not be found. Explore Monarch Insurance products, claims, and support resources."
+          title="Page Not Found | The Monarch Insurance Kenya"
+          description="The page you requested could not be found. Explore The Monarch Insurance products, claims, and support resources."
           noindex
         />
         <main id="main-content">

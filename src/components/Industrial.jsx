@@ -1,7 +1,8 @@
 import React from 'react'
 import industrialForm from '../forms/INDUSTRIAL-ALL-RISKS-PROPOSAL-FORM.pdf'
+import { businessCoverMedia } from '../data/businessCoverMedia'
 
-const industrialImage = 'https://res.cloudinary.com/diozv0xm2/image/upload/q_auto/f_auto/v1776416269/ind-CyGEUh-W_jh7mzv.png'
+const industrialImage = businessCoverMedia.property
 
 const Industrial = () => {
   return (

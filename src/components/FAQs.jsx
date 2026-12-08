@@ -1,122 +1,296 @@
-import React, { useState, useRef, useEffect } from 'react'
+import React, { useEffect, useId, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
+import { faqCategories, faqTeams } from '../data/faqs'
+import { contact } from '../data/contact'
+import './faqs.css'
 
-const FAQs = () => {
-  const [openIndex, setOpenIndex] = useState(null)
-  const [visibleItems, setVisibleItems] = useState([])
-  const faqRefs = useRef([])
+const BANNER_SRC =
+  'https://res.cloudinary.com/diozv0xm2/image/upload/c_fill,g_auto,w_1920,h_700,q_auto,f_auto/v1795770579/Professional_FAQ_Question_Mark_Blocks_muktow.png'
 
-  const faqs = [
-    {
-      id: 1,
-      question: 'What is General Insurance?',
-      answer: 'General Insurance is non-life insurance: it protects things like your vehicle, home, business stock, or liability—not your life. Motor, fire, marine, and theft cover are common examples; the policy wording sets what is insured and what is excluded.'
-    },
-    {
-      id: 2,
-      question: 'Can I buy General Insurance online? And is it safe to do so?',
-      answer: 'Yes. Use our official Monarch portal only; applications go through the same underwriting principles as other channels. You can review wording, declare risks accurately, and complete your application online.',
-      link: 'https://agent.monarchinsurance.co.ke/',
-      linkLabel: 'Open the online portal'
-    },
-    {
-      id: 3,
-      question: 'What are the eligibility criteria for purchasing General Insurance?',
-      answer: 'Eligibility depends on the product: you need a valid insurable interest (a real financial stake in what you insure), truthful answers on the proposal form, and any documents the product requires (e.g. ID, valuation, or registration). Some risks are declined or need special terms; the portal or our team will confirm what applies before you pay.'
-    },
-    {
-      id: 4,
-      question: 'Can I cancel my life insurance at any time?',
-      answer: 'Yes—you can cancel your life policy at any time. If you cancel within 30 days of whichever is later—when we confirm your cover has started or when you receive your policy documents—that falls within the cooling-off period and we refund premiums you have already paid. If you cancel after that 30-day period, your cover can end as normal, but we do not refund premiums you have already paid.'
-    },
-    {
-      id: 5,
-      question: 'Can I cancel my policy if I am not satisfied with its terms and conditions?',
-      answer: 'Life insurance: cancel within 30 days of receiving your policy document and you receive a full premium refund less withholding tax. General insurance: if you cancel, unused premium is usually refunded on a pro rata basis, as set out in your policy. Always read the schedule and policy wording before you accept cover.'
+const enrichPlainText = (text, keyPrefix) => {
+  const withPortal = text.split(/(online quotation portal)/i).map((chunk, i) =>
+    /online quotation portal/i.test(chunk) ? (
+      <a
+        key={`${keyPrefix}-portal-${i}`}
+        href={contact.quotationPortal}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        {chunk}
+      </a>
+    ) : (
+      <React.Fragment key={`${keyPrefix}-plain-${i}`}>{chunk}</React.Fragment>
+    )
+  )
+
+  return withPortal.flatMap((node, i) => {
+    if (typeof node !== 'string') return [node]
+    return node.split(/(\[Contact Us\]|Contact Us page)/i).map((chunk, j) =>
+      /\[Contact Us\]|Contact Us page/i.test(chunk) ? (
+        <Link key={`${keyPrefix}-contact-${i}-${j}`} to="/contact">
+          Contact Us page
+        </Link>
+      ) : (
+        <React.Fragment key={`${keyPrefix}-text-${i}-${j}`}>{chunk}</React.Fragment>
+      )
+    )
+  })
+}
+
+const linkifyLine = (line, keyPrefix) => {
+  const nodes = []
+  const emailRe = /([a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,})/g
+  let last = 0
+  let match
+
+  while ((match = emailRe.exec(line)) !== null) {
+    if (match.index > last) {
+      nodes.push(...enrichPlainText(line.slice(last, match.index), `${keyPrefix}-t${last}`))
     }
-  ]
-
-  const toggleFAQ = (index) => {
-    setOpenIndex(openIndex === index ? null : index)
+    nodes.push(
+      <a key={`${keyPrefix}-mail-${match.index}`} href={`mailto:${match[1]}`}>
+        {match[1]}
+      </a>
+    )
+    last = match.index + match[0].length
   }
 
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            const index = faqRefs.current.indexOf(entry.target)
-            if (index !== -1 && !visibleItems.includes(index)) {
-              setVisibleItems((prev) => [...prev, index])
-            }
-          }
-        })
-      },
-      { threshold: 0.1 }
+  if (last < line.length) {
+    nodes.push(...enrichPlainText(line.slice(last), `${keyPrefix}-t${last}`))
+  }
+
+  return nodes
+}
+
+const AnswerBody = ({ answer }) => {
+  const lines = answer.split('\n').map((l) => l.trim()).filter(Boolean)
+  const isPaybill = lines.some((l) => /paybill/i.test(l))
+
+  if (isPaybill) {
+    const paybill = lines.find((l) => /paybill/i.test(l))?.replace(/paybill:\s*/i, '') || ''
+    const account = lines.find((l) => /account number/i.test(l))?.replace(/account number:\s*/i, '') || ''
+    return (
+      <div className="faq-pay">
+        <div className="faq-pay-row">
+          <span>PayBill</span>
+          <strong>{paybill}</strong>
+        </div>
+        <div className="faq-pay-row">
+          <span>Account number</span>
+          <strong>{account}</strong>
+        </div>
+      </div>
     )
+  }
 
-    faqRefs.current.forEach((ref) => {
-      if (ref) observer.observe(ref)
-    })
+  return lines.map((line, i) => (
+    <p key={i}>{linkifyLine(line, `a${i}`)}</p>
+  ))
+}
 
-    return () => {
-      faqRefs.current.forEach((ref) => {
-        if (ref) observer.unobserve(ref)
-      })
-    }
+const SearchIcon = () => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+    <circle cx="11" cy="11" r="7" />
+    <path d="m20 20-3.5-3.5" />
+  </svg>
+)
+
+const ChevronIcon = () => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" aria-hidden="true">
+    <path d="m6 9 6 6 6-6" />
+  </svg>
+)
+
+const FAQs = () => {
+  const searchId = useId()
+  const [query, setQuery] = useState('')
+  const [activeCategory, setActiveCategory] = useState(faqCategories[0].id)
+  const [openKey, setOpenKey] = useState(null)
+  const [bannerIn, setBannerIn] = useState(false)
+  const listRef = useRef(null)
+  const q = query.trim().toLowerCase()
+
+  useEffect(() => {
+    const id = requestAnimationFrame(() => setBannerIn(true))
+    return () => cancelAnimationFrame(id)
   }, [])
 
+  const filtered = useMemo(() => {
+    if (!q) {
+      const cat = faqCategories.find((c) => c.id === activeCategory) || faqCategories[0]
+      return [{ ...cat, items: cat.items.map((item, index) => ({ ...item, key: `${cat.id}-${index}` })) }]
+    }
+
+    return faqCategories
+      .map((cat) => {
+        const items = cat.items
+          .map((item, index) => ({ ...item, key: `${cat.id}-${index}` }))
+          .filter(
+            (item) =>
+              item.question.toLowerCase().includes(q) ||
+              item.answer.toLowerCase().includes(q)
+          )
+        return items.length ? { ...cat, items } : null
+      })
+      .filter(Boolean)
+  }, [q, activeCategory])
+
+  const resultCount = filtered.reduce((n, c) => n + c.items.length, 0)
+  const activeMeta = faqCategories.find((c) => c.id === activeCategory)
+
+  useEffect(() => {
+    setOpenKey(null)
+  }, [activeCategory, q])
+
+  const selectCategory = (id) => {
+    setQuery('')
+    setActiveCategory(id)
+    requestAnimationFrame(() => {
+      listRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    })
+  }
+
   return (
-    <section id="faqs" className="faqs-section">
-      <div className="container">
-        <div className="faqs-header">
-          <h1 className="faqs-title">Frequently Asked Questions</h1>
-          <div className="faqs-title-underline"></div>
-          <p className="faqs-subtitle">
-            Find answers to common questions about our insurance services
-          </p>
+    <section id="faqs" className="faq-page">
+      <div className={`faq-banner${bannerIn ? ' is-in' : ''}`}>
+        <img
+          className="faq-banner-image"
+          src={BANNER_SRC}
+          alt=""
+          loading="eager"
+          decoding="async"
+        />
+        <div className="faq-banner-shade" aria-hidden="true" />
+        <div className="faq-banner-content">
+          <h1 className="faq-title">
+            <span className="faq-title-line">Frequently asked</span>
+            <span className="faq-title-accent">Questions</span>
+          </h1>
+        </div>
+      </div>
+
+      <div className="faq-body">
+        <div className="faq-search-wrap">
+          <label className="faq-search" htmlFor={searchId}>
+            <SearchIcon />
+            <input
+              id={searchId}
+              type="search"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Search by keyword — claim, payment, renewal, certificate…"
+              autoComplete="off"
+            />
+            {query && (
+              <button type="button" className="faq-search-clear" onClick={() => setQuery('')}>
+                Clear
+              </button>
+            )}
+          </label>
         </div>
 
-        <div className="faqs-container">
-          {faqs.map((faq, index) => (
-            <div
-              key={faq.id}
-              ref={(el) => (faqRefs.current[index] = el)}
-              className={`faq-item ${openIndex === index ? 'open' : ''} ${visibleItems.includes(index) ? 'visible' : ''}`}
-              style={{ '--delay': `${index * 0.1}s` }}
-            >
-              <div
-                className="faq-question"
-                onClick={() => toggleFAQ(index)}
-              >
-                <div className="faq-number">{String(index + 1).padStart(2, '0')}</div>
-                <h2 className="faq-question-text">{faq.question}</h2>
-                <div className={`faq-icon ${openIndex === index ? 'open' : ''}`}>
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-                    <polyline points="6 9 12 15 18 9"></polyline>
-                  </svg>
+        <div className="faq-shell">
+          <aside className="faq-topics" aria-label="Browse by topic">
+            <p className="faq-topics-label">Browse by topic</p>
+            <nav className="faq-topic-list">
+              {faqCategories.map((cat) => {
+                const active = !q && activeCategory === cat.id
+                return (
+                  <button
+                    key={cat.id}
+                    type="button"
+                    className={`faq-topic ${active ? 'is-active' : ''}`}
+                    onClick={() => selectCategory(cat.id)}
+                    aria-current={active ? 'true' : undefined}
+                  >
+                    <span className="faq-topic-name">{cat.label}</span>
+                  </button>
+                )
+              })}
+            </nav>
+          </aside>
+
+          <div className="faq-main" ref={listRef}>
+            <div className="faq-main-head">
+              {q ? (
+                <>
+                  <h2>Search results</h2>
+                  <p>
+                    {resultCount === 0
+                      ? `No matches for “${query.trim()}”. Try another keyword or browse a topic.`
+                      : `${resultCount} result${resultCount === 1 ? '' : 's'} for “${query.trim()}”`}
+                  </p>
+                </>
+              ) : (
+                <>
+                  <h2>{activeMeta?.label}</h2>
+                  <p>{activeMeta?.description}</p>
+                </>
+              )}
+            </div>
+
+            {filtered.map((cat) => (
+              <div key={cat.id} className="faq-group">
+                {q && <h3 className="faq-group-label">{cat.label}</h3>}
+
+                <div className="faq-list">
+                  {cat.items.map((item) => {
+                    const open = openKey === item.key
+                    return (
+                      <div key={item.key} className={`faq-row ${open ? 'is-open' : ''}`}>
+                        <button
+                          type="button"
+                          className="faq-q"
+                          aria-expanded={open}
+                          onClick={() => setOpenKey(open ? null : item.key)}
+                        >
+                          <span>{item.question}</span>
+                          <span className="faq-chevron" aria-hidden="true">
+                            <ChevronIcon />
+                          </span>
+                        </button>
+                        <div className={`faq-a ${open ? 'is-open' : ''}`}>
+                          <div className="faq-a-inner">
+                            <AnswerBody answer={item.answer} />
+                          </div>
+                        </div>
+                      </div>
+                    )
+                  })}
                 </div>
               </div>
-              <div className={`faq-answer ${openIndex === index ? 'open' : ''}`}>
-                <div className="faq-answer-content">
+            ))}
+
+            {!q && activeCategory === 'support' && (
+              <section className="faq-help" aria-labelledby="faq-help-title">
+                <div className="faq-help-head">
+                  <h2 id="faq-help-title">Still need assistance?</h2>
                   <p>
-                    {faq.answer}{' '}
-                    {faq.link && (
-                      <a href={faq.link} target="_blank" rel="noopener noreferrer">
-                        {faq.linkLabel}
-                      </a>
-                    )}
+                    Can’t find what you’re looking for? Email the right team, or visit our{' '}
+                    <Link to="/contact">Contact Us</Link> page.
                   </p>
                 </div>
-              </div>
-            </div>
-          ))}
-        </div>
 
-        <div className="faqs-footer">
-          <p className="faqs-footer-text">
-            Still have questions? <Link to="/contact" className="faqs-contact-link">Contact us</Link> for more information.
-          </p>
+                <ul className="faq-team-list">
+                  {faqTeams.map((team) => (
+                    <li key={team.label} className="faq-team-row">
+                      <div className="faq-team-copy">
+                        <strong>{team.label}</strong>
+                        <span>{team.detail}</span>
+                      </div>
+                      <div className="faq-team-mails">
+                        {team.emails.map((email) => (
+                          <a key={email} href={`mailto:${email}`}>
+                            {email}
+                          </a>
+                        ))}
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
+          </div>
         </div>
       </div>
     </section>

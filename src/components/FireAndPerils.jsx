@@ -1,9 +1,9 @@
 import React from 'react'
 import { useLocation } from 'react-router-dom'
 import fireAndPerilsForm from '../forms/Fire-and-Perils-Proposal-form.pdf'
+import { businessCoverMedia } from '../data/businessCoverMedia'
 
-const perilsImage =
-  'https://res.cloudinary.com/diozv0xm2/image/upload/q_auto/f_auto/v1776404782/ChatGPT_Image_Mar_9_2026_01_22_55_PM_vyeoyt.png'
+const perilsImage = businessCoverMedia.property
 
 const FireAndPerils = () => {
   const location = useLocation()

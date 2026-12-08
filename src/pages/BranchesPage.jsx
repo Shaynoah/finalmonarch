@@ -1,14 +1,8 @@
 import React from 'react'
-import Branches from '../components/Branches'
-import Footer from '../components/Footer'
+import { Navigate } from 'react-router-dom'
 
 const BranchesPage = () => {
-  return (
-    <>
-      <Branches />
-      <Footer />
-    </>
-  )
+  return <Navigate to="/contact#branches" replace />
 }
 
 export default BranchesPage

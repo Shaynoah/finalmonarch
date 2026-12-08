@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
+import { contact } from '../data/contact'
 
 const protectImage1 = 'https://res.cloudinary.com/diozv0xm2/image/upload/q_auto/f_auto/v1776416265/image5-DRHH24J5_qtucqm.png'
 const protectImage2 = 'https://res.cloudinary.com/diozv0xm2/image/upload/q_auto/f_auto/v1776416265/image6-D4WAXWRn_cfny8t.png'
@@ -100,7 +101,7 @@ const ProtectSection = () => {
                     </div>
                   </div>
                   <p className="cta-description">
-                    Need help? Call <strong>0738 669 931</strong>
+                    Need help? Call <strong>{contact.whatsappDisplay}</strong>
                   </p>
                   <div className="cta-buttons">
                     <a
@@ -110,14 +111,6 @@ const ProtectSection = () => {
                       rel="noopener noreferrer"
                     >
                       <span>GET INSURANCE INSTANTLY</span>
-                    </a>
-                    <a
-                      href="https://agent.monarchinsurance.co.ke/"
-                      className="btn btn-secondary cta-secondary-button"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      <span>NEW AGENT PORTAL</span>
                     </a>
                   </div>
                 </div>

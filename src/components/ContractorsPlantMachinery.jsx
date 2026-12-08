@@ -1,7 +1,9 @@
 import React from 'react'
 import contractorsAllRisksForm from '../forms/CONTRACTORS-ALL-RISKS-INSURANCE-PROPOSAL-FORM.pdf'
 
-const contractsImage = 'https://res.cloudinary.com/diozv0xm2/image/upload/q_auto/f_auto/v1776343490/contracts_vqppyj.png'
+import { businessCoverMedia } from '../data/businessCoverMedia'
+
+const contractsImage = businessCoverMedia.engineering
 
 const ContractorsPlantMachinery = () => {
   return (

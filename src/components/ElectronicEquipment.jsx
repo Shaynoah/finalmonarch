@@ -1,7 +1,9 @@
 import React from 'react'
 import electronicEquipmentForm from '../forms/Electronic-Equipment-Proposal-Form.pdf'
 
-const electronicImage = 'https://res.cloudinary.com/diozv0xm2/image/upload/q_auto/f_auto/v1776343492/elec_xn3ppr.png'
+import { businessCoverMedia } from '../data/businessCoverMedia'
+
+const electronicImage = businessCoverMedia.engineering
 
 const ElectronicEquipment = () => {
   return (

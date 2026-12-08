@@ -625,6 +625,28 @@
   content-visibility: visible;
 }
 
+.bl-figure-portrait {
+  width: min(440px, 100%);
+  margin-right: auto;
+  margin-left: auto;
+}
+
+.bl-beside {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(168px, 42%);
+  gap: 12px 28px;
+  align-items: start;
+  margin: 0 0 20px;
+}
+
+.bl-beside .bl-figure {
+  margin: 0;
+}
+
+.bl-beside-copy > :last-child {
+  margin-bottom: 0;
+}
+
 .bl-product {
   width: min(680px, calc(100% - 32px));
   margin: 32px auto;
@@ -771,6 +793,18 @@
   .bl-help-actions .bl-btn,
   .bl-product-actions .bl-btn {
     width: 100%;
+  }
+
+  .bl-beside {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .bl-beside .bl-figure {
+    order: -1;
+    width: min(440px, 100%);
+    margin-right: auto;
+    margin-left: auto;
   }
 }
 

@@ -2,13 +2,13 @@ import React from 'react'
 import { Helmet } from 'react-helmet-async'
 import { SITE_URL, contact, headOffice } from '../data/contact'
 
-const SITE_NAME = 'Monarch Insurance Kenya'
+const SITE_NAME = 'The Monarch Insurance Kenya'
 const TWITTER_HANDLE = '@MonarchIns'
-const DEFAULT_TITLE = 'Monarch Insurance Kenya | Trusted Cover'
+const DEFAULT_TITLE = 'The Monarch Insurance Kenya | Trusted Cover'
 const DEFAULT_DESCRIPTION =
   'Protect your life, health, business, and assets with trusted insurance solutions in Kenya backed by expert support and responsive claims service.'
 const DEFAULT_KEYWORDS =
-  'insurance Kenya, motor insurance Kenya, business insurance Kenya, life insurance Kenya, Monarch Insurance'
+  'insurance Kenya, motor insurance Kenya, business insurance Kenya, life insurance Kenya, The Monarch Insurance'
 const DEFAULT_OG_IMAGE = `${SITE_URL}/logo.png`
 const CANONICAL_HOSTS = new Set(['www.monarchinsurance.co.ke', 'monarchinsurance.co.ke'])
 

@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
+import { contact } from '../data/contact'
 
 const logoImage = 'https://res.cloudinary.com/diozv0xm2/image/upload/q_auto/f_auto/v1776416275/logo_brgjho.jpg'
 const MOBILE_NAV_BREAKPOINT = 1280
@@ -124,7 +125,7 @@ const Navbar = () => {
     { id: 'home', label: 'Home' },
     { 
       id: 'insurance', 
-      label: 'Insurance Products',
+      label: 'Insurance products',
       hasSubmenu: true,
       isInsuranceCategory: false,
       submenuItems: [
@@ -152,7 +153,7 @@ const Navbar = () => {
     },
     { 
       id: 'pages', 
-      label: 'About Us',
+      label: 'About us',
       hasSubmenu: true,
       submenuItems: [
         {
@@ -190,7 +191,6 @@ const Navbar = () => {
       ]
     },
     { id: 'contact', label: 'Contact' },
-    { id: 'branches', label: 'Branches' },
     { id: 'careers', label: 'Careers' }
   ]
 
@@ -359,17 +359,9 @@ const Navbar = () => {
     // Scroll to top immediately
     window.scrollTo({ top: 0, behavior: 'instant' })
     
-    // Handle routing for contact, branches, careers, and about pages
+    // Handle routing for contact, careers, and about pages
     if (sectionId === 'contact') {
       navigate('/contact')
-      return
-    }
-    
-    if (sectionId === 'branches') {
-      navigate('/branches')
-      setIsMobileMenuOpen(false)
-      setOpenSubmenu(null)
-      setOpenNestedSubmenu(null)
       return
     }
     
@@ -954,7 +946,7 @@ const Navbar = () => {
           <div className="logo-wrapper">
             <img 
               src={logoImage} 
-              alt="Monarch Insurance Logo" 
+              alt="The Monarch Insurance Logo" 
               className="logo-image"
               loading="eager"
               decoding="async"
@@ -980,18 +972,6 @@ const Navbar = () => {
                 <Link
                   to="/contact"
                   className={`nav-link ${location.pathname === '/contact' ? 'active' : ''}`}
-                  onClick={() => {
-                    window.scrollTo({ top: 0, behavior: 'instant' })
-                    resetMenusAfterSubmenuChoice()
-                  }}
-                >
-                  <span className="nav-link-text">{item.label}</span>
-                  <span className="nav-link-underline"></span>
-                </Link>
-              ) : item.id === 'branches' ? (
-                <Link
-                  to="/branches"
-                  className={`nav-link ${location.pathname === '/branches' ? 'active' : ''}`}
                   onClick={() => {
                     window.scrollTo({ top: 0, behavior: 'instant' })
                     resetMenusAfterSubmenuChoice()
@@ -1248,18 +1228,18 @@ const Navbar = () => {
 
         {/* Action Buttons - Far Right */}
         <div className="nav-actions">
-          <a
-            href="http://41.191.226.217:8444/"
+          <Link
+            to={contact.claimsRoute}
             className="nav-claim-button"
-            rel="noopener noreferrer"
             onClick={closeMobileMenu}
           >
-            <span>Submit a Claim</span>
-          </a>
+            <span>Submit a claim</span>
+          </Link>
 
           <a
-            href="http://41.191.226.217:8443/landing"
+            href={contact.quotationPortal}
             className="nav-quote-button"
+            target="_blank"
             rel="noopener noreferrer"
             onClick={() => {
               setIsMobileMenuOpen(false)
@@ -1267,17 +1247,17 @@ const Navbar = () => {
               setOpenNestedSubmenu(null)
             }}
           >
-            <span>Generate a Quote</span>
+            <span>Generate a quote</span>
           </a>
 
           <a
-            href="https://agent.monarchinsurance.co.ke/"
+            href={contact.agentPortal}
             className="nav-intermediary-button"
             target="_blank"
             rel="noopener noreferrer"
             onClick={closeMobileMenu}
           >
-            <span>Intermediary portal</span>
+            <span>Agent Portal</span>
           </a>
         </div>
 

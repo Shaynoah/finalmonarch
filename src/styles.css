@@ -18,34 +18,7 @@
     --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.16);
 }
 
-.life-insurance-overview-page {
-    padding: 8rem 1.5rem 5rem;
-    background: linear-gradient(180deg, #f6f8fc 0%, #ffffff 100%);
-    min-height: calc(100vh - 120px);
-}
-
-.life-insurance-overview-container {
-    max-width: 1120px;
-    margin: 0 auto;
-}
-
-.life-insurance-overview-hero {
-    max-width: 760px;
-    margin-bottom: 2.2rem;
-}
-
-.life-insurance-overview-hero h1 {
-    margin: 0 0 0.65rem;
-    font-size: clamp(1.8rem, 3.4vw, 2.6rem);
-    color: #0f2240;
-}
-
-.life-insurance-overview-hero p {
-    margin: 0;
-    font-size: 1rem;
-    line-height: 1.7;
-    color: #4c5a73;
-}
+/* Legacy life overview cards kept for any leftover product-card usages */
 
 .life-insurance-products-grid {
     display: grid;
@@ -212,139 +185,517 @@
     outline-offset: 2px;
 }
 
-.general-insurance-overview-page {
-    padding: 8rem 1.5rem 5rem;
-    background: linear-gradient(180deg, #f6f8fc 0%, #ffffff 100%);
-    min-height: calc(100vh - 120px);
+.blank-product {
+    min-height: 46vh;
+    padding: 88px 24px 72px;
+    background: #f7f9f7;
 }
 
-.general-insurance-overview-container {
-    max-width: 1120px;
+.blank-product h1 {
+    width: min(1240px, calc(100% - 48px));
+    margin: 0 auto;
+    color: #064b32;
+    font-size: clamp(32px, 4vw, 48px);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+}
+
+.gio-page {
+    --gio-green: #064b32;
+    --gio-brown: #a19064;
+    --gio-mint: #eaf3ee;
+    --gio-text: #17231d;
+    --gio-offwhite: #f7f5f0;
+    padding: 0 0 5.5rem;
+    background: var(--gio-offwhite);
+    color: var(--gio-text);
+}
+
+.gio-wrap {
+    width: min(1180px, calc(100% - 48px));
     margin: 0 auto;
 }
 
-.general-insurance-overview-hero {
-    max-width: 780px;
-    margin-bottom: 2.2rem;
-}
-
-.general-insurance-overview-hero h1 {
-    margin: 0 0 0.65rem;
-    font-size: clamp(1.8rem, 3.4vw, 2.6rem);
-    color: #0f2240;
-}
-
-.general-insurance-overview-hero p {
-    margin: 0;
-    font-size: 1rem;
-    line-height: 1.7;
-    color: #4c5a73;
-}
-
-.general-insurance-categories-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 1.05rem;
-}
-
-.general-insurance-category-card {
+.gio-hero {
     position: relative;
+    isolation: isolate;
+    min-height: clamp(460px, 68vh, 680px);
+    display: grid;
+    align-items: end;
+    padding: 7.5rem 0 3.2rem;
     overflow: hidden;
-    display: flex;
-    flex-direction: column;
-    gap: 0.72rem;
-    padding: 1.12rem;
-    border: 1px solid #d9e5f5;
-    border-radius: 18px;
-    background: linear-gradient(180deg, #ffffff 0%, #f8fbff 100%);
-    box-shadow: 0 10px 24px rgba(15, 34, 64, 0.08);
-    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    background: #053524;
+    color: #fff;
 }
 
-.general-insurance-category-card::before {
-    content: "";
+.gio-hero-visual {
     position: absolute;
-    left: 0;
-    top: 0;
-    width: 100%;
-    height: 4px;
-    background: linear-gradient(90deg, #0f5f43 0%, #1f8b64 100%);
+    inset: 0;
+    z-index: 0;
 }
 
-.general-insurance-category-card:hover {
-    transform: translateY(-5px);
-    border-color: #bcd7ee;
-    box-shadow: 0 16px 30px rgba(15, 34, 64, 0.14);
-}
-
-.general-insurance-category-card h2 {
-    margin: 0;
-    font-size: 1.04rem;
-    line-height: 1.35;
-    color: #0f2240;
-}
-
-.general-insurance-category-title {
-    margin: 0;
-}
-
-.general-insurance-category-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    padding: 0.48rem 0.8rem;
-    border-radius: 999px;
-    border: 1px solid #bfd9ce;
-    background: #eef8f3;
-    color: #0e5b3f;
-    font-size: 0.92rem;
-    font-weight: 700;
-    letter-spacing: 0.01em;
-    line-height: 1.2;
-    user-select: none;
-    pointer-events: none;
-}
-
-.general-insurance-category-icon {
-    width: 1.15rem;
-    height: 1.15rem;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.general-insurance-category-icon svg {
+.gio-hero-visual img {
     width: 100%;
     height: 100%;
+    object-fit: cover;
+    object-position: center 38%;
+    transform: scale(1.06);
+    filter: saturate(1.08) contrast(1.05);
 }
 
-.general-insurance-submenu-list-compact {
+.gio-hero-shade {
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(105deg, rgba(2, 24, 16, 0.82) 0%, rgba(2, 24, 16, 0.55) 38%, rgba(2, 24, 16, 0.18) 72%, rgba(2, 24, 16, 0.42) 100%),
+        linear-gradient(180deg, rgba(2, 24, 16, 0.18) 0%, rgba(2, 24, 16, 0.08) 42%, rgba(2, 24, 16, 0.78) 100%);
+}
+
+.gio-hero-content {
+    position: relative;
+    z-index: 1;
+}
+
+.gio-kicker,
+.gio-family-kicker {
+    margin: 0 0 0.85rem;
+    color: var(--gio-brown);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+}
+
+.gio-hero .gio-kicker {
+    color: rgba(255, 235, 196, 0.92);
+}
+
+.gio-hero h1 {
+    margin: 0 0 1rem;
+    max-width: 15ch;
+    color: #fff;
+    font-size: clamp(2.4rem, 5vw, 4.1rem);
+    font-weight: 650;
+    letter-spacing: -0.045em;
+    line-height: 0.96;
+    text-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+}
+
+.gio-hero-lead {
+    margin: 0 0 2rem;
+    max-width: 44ch;
+    color: rgba(255, 255, 255, 0.88);
+    font-size: 1.08rem;
+    line-height: 1.6;
+}
+
+.gio-hero-lead a {
+    color: #fff;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.gio-hero-panels {
     display: grid;
-    gap: 0.4rem;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.85rem;
+    max-width: 760px;
 }
 
-.general-insurance-submenu-row {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.45rem;
+.gio-hero-panels-three {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    max-width: 620px;
+}
+
+.gio-hero-panel {
+    position: relative;
+    overflow: hidden;
+    display: grid;
+    grid-template-rows: 1fr auto;
+    min-height: 118px;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 18px;
+    color: #fff;
     text-decoration: none;
-    color: #24486f;
-    font-size: 0.83rem;
-    font-weight: 600;
-    line-height: 1.45;
-    transition: color 0.2s ease, transform 0.2s ease;
+    background: rgba(255, 255, 255, 0.08);
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.18);
+    transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
 }
 
-.general-insurance-submenu-row::before {
-    content: "•";
-    color: #0f5f43;
+.gio-hero-panel-media {
+    position: relative;
+    min-height: 72px;
+    overflow: hidden;
+}
+
+.gio-hero-panel-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    filter: saturate(1.05) brightness(0.92);
+    transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.gio-hero-panel-label {
+    position: relative;
+    z-index: 1;
+    padding: 0.7rem 0.85rem 0.8rem;
+    background: linear-gradient(180deg, rgba(3, 28, 18, 0.55), rgba(3, 28, 18, 0.88));
     font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+}
+
+.gio-hero-panel:hover {
+    transform: translateY(-3px);
+    border-color: rgba(255, 255, 255, 0.45);
+    box-shadow: 0 18px 36px rgba(0, 0, 0, 0.24);
+}
+
+.gio-hero-panel:hover .gio-hero-panel-media img {
+    transform: scale(1.08);
+}
+
+.gio-body {
+    padding-top: 3.2rem;
+}
+
+.gio-family {
+    margin-top: 3.4rem;
+    scroll-margin-top: 110px;
+}
+
+.gio-family:first-child {
+    margin-top: 0;
+}
+
+.gio-family-head {
+    margin-bottom: 1.35rem;
+    padding-bottom: 1.1rem;
+    border-bottom: 1px solid rgba(6, 75, 50, 0.12);
+}
+
+.gio-family-title-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: 0.75rem 1.5rem;
+}
+
+.gio-family-title-row h2 {
+    margin: 0;
+    color: var(--gio-green);
+    font-size: clamp(1.8rem, 2.8vw, 2.5rem);
+    font-weight: 650;
+    letter-spacing: -0.04em;
     line-height: 1;
 }
 
-.general-insurance-submenu-row:hover {
-    color: #0f5f43;
-    transform: translateY(-1px);
+.gio-family-lead {
+    margin: 0;
+    max-width: 42ch;
+    color: #4a5a52;
+    font-size: 0.98rem;
+    line-height: 1.5;
+}
+
+.gio-tile-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.1rem;
+}
+
+.gio-tile-grid.is-one {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 560px;
+}
+
+.gio-tile-grid.is-two {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.gio-tile-grid.is-three {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.gio-tile-grid.is-three .gio-tile.is-featured .gio-tile-media,
+.gio-tile-grid.is-two .gio-tile .gio-tile-media,
+.gio-tile-grid.is-one .gio-tile .gio-tile-media {
+    aspect-ratio: 5 / 4;
+    min-height: 280px;
+}
+
+.gio-tile-grid.is-four {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.gio-tile-grid.is-four .gio-tile .gio-tile-media {
+    aspect-ratio: 5 / 4;
+    min-height: 280px;
+}
+
+.lio-page .gio-hero-visual img {
+    object-position: center 28%;
+}
+
+.gio-tile-grid.is-five {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+
+.gio-tile-grid.is-five .gio-tile:nth-child(1) { grid-column: span 2; }
+.gio-tile-grid.is-five .gio-tile:nth-child(2) { grid-column: span 2; }
+.gio-tile-grid.is-five .gio-tile:nth-child(3) { grid-column: span 2; }
+.gio-tile-grid.is-five .gio-tile:nth-child(4),
+.gio-tile-grid.is-five .gio-tile:nth-child(5) { grid-column: span 3; }
+
+.gio-tile {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    border-radius: 22px;
+    color: #fff;
+    text-decoration: none;
+    isolation: isolate;
+    box-shadow:
+        0 1px 0 rgba(255, 255, 255, 0.35) inset,
+        0 16px 36px rgba(6, 75, 50, 0.14);
+    transition:
+        transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.35s ease;
+}
+
+.gio-tile-media {
+    position: relative;
+    display: block;
+    aspect-ratio: 4 / 3;
+    min-height: 250px;
+    overflow: hidden;
+    background: #064b32;
+}
+
+.gio-tile.is-featured .gio-tile-media {
+    min-height: 280px;
+}
+
+.gio-tile-fallback {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background:
+        radial-gradient(circle at 18% 18%, rgba(161, 144, 100, 0.3), transparent 42%),
+        linear-gradient(160deg, #176747, #064b32);
+}
+
+.gio-tile-media img,
+.gio-panel-media img {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transform: scale(1.02);
+    filter: saturate(1.06) contrast(1.04);
+    transition:
+        transform 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+        filter 0.45s ease;
+}
+
+.gio-tile-shade,
+.gio-panel-shade {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.gio-tile-shade {
+    background:
+        linear-gradient(180deg, rgba(6, 28, 20, 0.06) 0%, rgba(6, 28, 20, 0.12) 36%, rgba(3, 28, 18, 0.72) 76%, rgba(2, 22, 14, 0.9) 100%),
+        linear-gradient(90deg, rgba(2, 22, 14, 0.22) 0%, transparent 48%);
+    transition: background 0.45s ease;
+}
+
+.gio-tile-meta {
+    position: absolute;
+    left: 1.2rem;
+    right: 4.5rem;
+    bottom: 1.15rem;
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+}
+
+.gio-tile-eyebrow {
+    width: fit-content;
+    padding: 0.28rem 0.65rem;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.1);
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 0.68rem;
+    font-weight: 650;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.gio-tile-label {
+    font-size: clamp(1.2rem, 1.6vw, 1.5rem);
+    font-weight: 650;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    text-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.gio-tile.is-featured .gio-tile-label {
+    font-size: clamp(1.65rem, 2.4vw, 2.25rem);
+}
+
+.gio-tile-note {
+    display: -webkit-box;
+    overflow: hidden;
+    max-width: 34ch;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    color: rgba(255, 255, 255, 0.84);
+    font-size: 0.88rem;
+    line-height: 1.45;
+}
+
+.gio-tile-arrow {
+    position: absolute;
+    right: 1.05rem;
+    bottom: 1.15rem;
+    z-index: 3;
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+    backdrop-filter: blur(6px);
+    transition:
+        transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+        background 0.35s ease,
+        border-color 0.35s ease;
+}
+
+.gio-tile-arrow svg,
+.gio-panel-links svg {
+    width: 16px;
+    height: 16px;
+    flex: none;
+}
+
+.gio-tile:hover {
+    transform: translateY(-5px);
+    box-shadow:
+        0 1px 0 rgba(255, 255, 255, 0.4) inset,
+        0 24px 48px rgba(6, 75, 50, 0.2);
+}
+
+.gio-tile:hover .gio-tile-media img {
+    transform: scale(1.08);
+    filter: saturate(1.12) contrast(1.06);
+}
+
+.gio-tile:hover .gio-tile-shade {
+    background:
+        linear-gradient(180deg, rgba(6, 28, 20, 0.14) 0%, rgba(6, 28, 20, 0.24) 34%, rgba(3, 28, 18, 0.84) 74%, rgba(2, 22, 14, 0.94) 100%),
+        linear-gradient(90deg, rgba(2, 22, 14, 0.32) 0%, transparent 50%);
+}
+
+.gio-tile:hover .gio-tile-label {
+    transform: translateY(-3px);
+}
+
+.gio-tile:hover .gio-tile-arrow {
+    border-color: transparent;
+    background: var(--gio-brown);
+    transform: translate(3px, -3px);
+}
+
+.gio-panel-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.1rem;
+}
+
+.gio-panel {
+    overflow: hidden;
+    border-radius: 22px;
+    background: #fff;
+    box-shadow:
+        0 1px 0 rgba(255, 255, 255, 0.7) inset,
+        0 16px 36px rgba(6, 75, 50, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.gio-panel:hover {
+    transform: translateY(-3px);
+    box-shadow:
+        0 1px 0 rgba(255, 255, 255, 0.8) inset,
+        0 22px 44px rgba(6, 75, 50, 0.14);
+}
+
+.gio-panel-media {
+    position: relative;
+    isolation: isolate;
+    min-height: 168px;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background: #064b32;
+}
+
+.gio-panel-shade {
+    background: linear-gradient(180deg, rgba(2, 24, 16, 0.04) 0%, rgba(2, 24, 16, 0.18) 42%, rgba(2, 24, 16, 0.82) 100%);
+}
+
+.gio-panel-media h3 {
+    position: absolute;
+    left: 1.05rem;
+    right: 1.05rem;
+    bottom: 0.95rem;
+    z-index: 3;
+    margin: 0;
+    color: #fff;
+    font-size: 1.18rem;
+    font-weight: 650;
+    letter-spacing: -0.025em;
+    text-shadow: 0 8px 18px rgba(0, 0, 0, 0.28);
+}
+
+.gio-panel-links {
+    list-style: none;
+    margin: 0;
+    padding: 0.5rem 0.45rem 0.6rem;
+}
+
+.gio-panel-links a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.72rem 0.8rem;
+    border-radius: 12px;
+    color: #244036;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.gio-panel-links a:hover {
+    background: var(--gio-mint);
+    color: var(--gio-green);
 }
 
 .general-products-prefooter-nav {
@@ -382,59 +733,125 @@
 }
 
 @media (max-width: 768px) {
-    .life-insurance-overview-page {
-        padding: 7rem 1rem 4rem;
-    }
-
-    .life-insurance-overview-hero {
-        margin-bottom: 1.5rem;
-    }
-
-    .life-insurance-products-grid {
-        gap: 1rem;
-    }
-
-    .life-insurance-product-card {
-        border-radius: 15px;
-        padding: 1.1rem;
-    }
-
-    .life-insurance-product-pill {
-        font-size: 0.86rem;
-        padding: 0.44rem 0.72rem;
-    }
-
     .life-products-back-nav {
         padding: 1rem 1rem 0.9rem;
     }
 
-    .general-insurance-overview-page {
-        padding: 7rem 1rem 4rem;
+    .gio-page {
+        padding: 0 0 3.5rem;
     }
 
-    .general-insurance-overview-hero {
-        margin-bottom: 1.5rem;
+    .gio-wrap {
+        width: min(1180px, calc(100% - 32px));
     }
 
-    .general-insurance-categories-grid {
-        gap: 1rem;
+    .gio-hero {
+        min-height: auto;
+        padding: 6.8rem 0 2rem;
+    }
+
+    .gio-hero h1 {
+        max-width: none;
+        font-size: clamp(2rem, 9vw, 2.7rem);
+    }
+
+    .gio-hero-panels,
+    .gio-hero-panels-three {
         grid-template-columns: 1fr;
     }
 
-    .general-insurance-category-card {
-        border-radius: 15px;
-        padding: 1rem;
+    .gio-hero-panel {
+        min-height: 108px;
     }
 
-    .general-insurance-category-pill {
-        font-size: 0.86rem;
-        padding: 0.44rem 0.72rem;
+    .gio-family-title-row {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .gio-tile-grid,
+    .gio-tile-grid.is-one,
+    .gio-tile-grid.is-two,
+    .gio-tile-grid.is-three,
+    .gio-tile-grid.is-four,
+    .gio-tile-grid.is-five,
+    .gio-panel-grid {
+        grid-template-columns: 1fr;
+        max-width: none;
+    }
+
+    .gio-tile-grid.is-four .gio-tile.is-featured,
+    .gio-tile-grid.is-five .gio-tile:nth-child(1),
+    .gio-tile-grid.is-five .gio-tile:nth-child(2),
+    .gio-tile-grid.is-five .gio-tile:nth-child(3),
+    .gio-tile-grid.is-five .gio-tile:nth-child(4),
+    .gio-tile-grid.is-five .gio-tile:nth-child(5) {
+        grid-column: auto;
+        grid-row: auto;
+    }
+
+    .gio-tile-media,
+    .gio-tile.is-featured .gio-tile-media {
+        aspect-ratio: 4 / 3;
+        min-height: 220px;
+        height: auto;
+    }
+
+    .gio-tile-meta {
+        left: 1rem;
+        right: 4.2rem;
+        bottom: 1rem;
+    }
+
+    .gio-tile-eyebrow {
+        display: none;
     }
 
     .general-products-prefooter-nav {
         padding: 0.85rem 0 1rem;
     }
 
+}
+
+@media (min-width: 769px) and (max-width: 1100px) {
+    .gio-hero-panels {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .gio-tile-grid,
+    .gio-tile-grid.is-two,
+    .gio-tile-grid.is-three,
+    .gio-tile-grid.is-four {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        max-width: none;
+    }
+
+    .gio-tile-grid.is-one {
+        grid-template-columns: 1fr;
+        max-width: none;
+    }
+
+    .gio-tile-grid.is-three .gio-tile:nth-child(3) {
+        grid-column: span 2;
+    }
+
+    .gio-tile-grid.is-four .gio-tile.is-featured .gio-tile-media {
+        aspect-ratio: 4 / 3;
+        min-height: 240px;
+        height: auto;
+    }
+
+    .gio-tile-grid.is-five {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .gio-tile-grid.is-five .gio-tile:nth-child(n) {
+        grid-column: auto;
+    }
+
+    .gio-panel-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
 }
 
 /* Final alignment override: keep Protect badge and heading on same left edge */
@@ -797,7 +1214,6 @@ img[loading="lazy"] {
 .reviews-section,
 .why-choose-us-section,
 .cta-section,
-.team-section,
 .about-section-modern {
     content-visibility: auto;
     contain-intrinsic-size: auto 500px;
@@ -895,6 +1311,7 @@ canvas {
    ============================================ */
 .navbar {
     position: fixed;
+    border-bottom: 1px solid #E1E8E5;
     top: 0;
     left: 0;
     will-change: transform, background-color;
@@ -1176,14 +1593,15 @@ canvas {
 
 .nav-claim-button {
     background: transparent;
-    color: var(--primary-green);
-    padding: 0.5rem 1.1rem;
-    font-size: 0.8125rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    border-radius: 50px;
-    border: 1.5px solid var(--primary-green);
+    color: #0E4A33;
+    padding: 0 16px;
+    min-height: 44px;
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: none;
+    letter-spacing: 0;
+    border-radius: 999px;
+    border: 1.5px solid #0E4A33;
     transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     display: inline-flex;
     align-items: center;
@@ -1206,14 +1624,16 @@ canvas {
 }
 
 .nav-quote-button {
-    background: var(--primary-green);
+    background: #0E4A33;
     color: var(--white);
-    padding: 0.5rem 1.25rem;
-    font-size: 0.8125rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    border-radius: 50px;
+    padding: 0 16px;
+    min-height: 44px;
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: none;
+    letter-spacing: 0;
+    border-radius: 999px;
+    border: 1.5px solid #0E4A33;
     box-shadow: 0 4px 16px rgba(17, 66, 46, 0.25);
     transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     display: inline-flex;
@@ -1242,7 +1662,8 @@ canvas {
 }
 
 .nav-quote-button:hover {
-    background: var(--primary-green-dark);
+    background: #0A3524;
+    border-color: #0A3524;
     transform: translateY(-2px);
     box-shadow: 0 6px 20px rgba(17, 66, 46, 0.35);
 }
@@ -1259,14 +1680,15 @@ canvas {
 
 .nav-intermediary-button {
     background: transparent;
-    color: var(--primary-green);
-    padding: 0.5rem 1.25rem;
-    font-size: 0.75rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.03em;
-    border-radius: 50px;
-    border: 1.5px solid var(--primary-green);
+    color: #0E4A33;
+    padding: 0 16px;
+    min-height: 44px;
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: none;
+    letter-spacing: 0;
+    border-radius: 999px;
+    border: 1.5px solid #0E4A33;
     transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     display: inline-flex;
     align-items: center;
@@ -1364,8 +1786,8 @@ canvas {
 .nav-link {
     text-decoration: none;
     color: var(--text-dark);
-    font-weight: 700;
-    font-size: 1rem;
+    font-weight: 500;
+    font-size: 16px;
     position: relative;
     padding: 0.75rem 1rem;
     transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
@@ -1423,26 +1845,23 @@ canvas {
 }
 
 .nav-link.active .nav-link-text {
-    color: var(--primary-green);
-    font-weight: 700;
+    color: #0E4A33;
+    font-weight: 600;
+    transform: none;
 }
 
 .nav-link.active .nav-link-underline {
-    transform: translateX(-50%) scaleX(1);
-    background: linear-gradient(90deg, transparent, var(--primary-green), transparent);
+    left: 0;
+    width: 100%;
+    height: 2px;
+    transform: none;
+    border-radius: 0;
+    background: #0E4A33;
 }
 
 .nav-link.active::before {
-    content: '';
-    position: absolute;
-    top: 50%;
-    left: 0;
-    transform: translateY(-50%);
-    width: 4px;
-    height: 4px;
-    background: var(--primary-green);
-    border-radius: 50%;
-    animation: activeDot 2s ease-in-out infinite;
+    content: none;
+    display: none;
 }
 
 /* Desktop fit pass: keep all navbar items on one row and push CTAs right */
@@ -6877,7 +7296,158 @@ canvas {
     }
 }
 
-/* Map Section for New Contact Design */
+/* Branches + Map Section for Contact */
+.contact-branches-section {
+    margin-top: 50px;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    scroll-margin-top: 100px;
+}
+
+.contact-branch-picker {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+.contact-branch-card {
+    text-align: left;
+    background: #ffffff;
+    border: 1px solid rgba(17, 66, 46, 0.14);
+    border-radius: 12px;
+    padding: 1.1rem 1.2rem;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    color: inherit;
+    font: inherit;
+}
+
+.contact-branch-card:hover {
+    border-color: rgba(17, 66, 46, 0.35);
+    box-shadow: 0 8px 24px rgba(17, 66, 46, 0.08);
+}
+
+.contact-branch-card.is-active {
+    border-color: var(--primary-green);
+    background: rgba(17, 66, 46, 0.04);
+    box-shadow: 0 8px 24px rgba(17, 66, 46, 0.12);
+}
+
+.contact-branch-city {
+    display: inline-flex;
+    align-self: flex-start;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--primary-green);
+    background: rgba(17, 66, 46, 0.08);
+    padding: 0.2rem 0.55rem;
+    border-radius: 999px;
+}
+
+.contact-branch-title {
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: #1a1a1a;
+}
+
+.contact-branch-line {
+    font-size: 0.92rem;
+    color: #555;
+    line-height: 1.4;
+}
+
+.contact-branch-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.85rem;
+    color: #666;
+    margin-top: 0.25rem;
+}
+
+.contact-branch-meta a {
+    color: var(--primary-green);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.contact-branch-meta a:hover {
+    text-decoration: underline;
+}
+
+.contact-branch-panel {
+    display: grid;
+    grid-template-columns: minmax(240px, 0.9fr) minmax(0, 1.4fr);
+    gap: 1.25rem;
+    align-items: stretch;
+}
+
+.contact-branch-details {
+    background: #ffffff;
+    border: 1px solid rgba(17, 66, 46, 0.12);
+    border-radius: 12px;
+    padding: 1.35rem 1.4rem;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.05);
+}
+
+.contact-branch-details h3 {
+    margin: 0 0 1rem;
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--primary-green);
+}
+
+.contact-branch-detail-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.contact-branch-detail {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+}
+
+.contact-branch-detail svg {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    margin-top: 0.15rem;
+    color: var(--primary-green);
+}
+
+.contact-branch-detail p,
+.contact-branch-detail a {
+    margin: 0;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: #333;
+}
+
+.contact-branch-detail a {
+    color: var(--primary-green);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.contact-branch-detail a:hover {
+    text-decoration: underline;
+}
+
+.contact-branch-phones {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
 .contact-map-section-new {
     margin-top: 50px;
     display: flex;
@@ -7008,9 +7578,20 @@ canvas {
 }
 
 /* Responsive Map Styles */
+@media (max-width: 968px) {
+    .contact-branch-panel {
+        grid-template-columns: 1fr;
+    }
+}
+
 @media (max-width: 768px) {
+    .contact-branches-section,
     .contact-map-section-new {
         margin-top: 40px;
+    }
+
+    .contact-branch-picker {
+        grid-template-columns: 1fr;
     }
 
     .map-header-new h2 {
@@ -7074,6 +7655,7 @@ canvas {
         font-size: 0.95rem;
     }
 
+    .contact-branches-section,
     .contact-map-section-new {
         margin-top: 30px;
     }
@@ -7087,7 +7669,14 @@ canvas {
         border-radius: 8px;
     }
 
+    .contact-branch-details {
+        padding: 1.1rem 1.15rem;
+    }
+
     .map-info-overlay-new {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
         padding: 1.5rem;
     }
 
@@ -8282,7 +8871,7 @@ canvas {
    ============================================ */
 .careers-page-section {
     padding: 0;
-    padding-top: 100px;
+    padding-top: 0; /* was navbar clearance; spacer handles this */
     background: #ffffff;
 }
 
@@ -8833,46 +9422,46 @@ canvas {
 
 .social-links {
     display: flex;
-    flex-direction: column;
-    gap: 1rem;
-    margin-bottom: 0;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.625rem;
+    margin: 0;
+    line-height: 1;
 }
 
 .social-link {
-    color: rgba(255, 255, 255, 0.75);
+    color: rgba(255, 255, 255, 0.85);
     text-decoration: none;
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    display: flex;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    display: inline-flex;
     align-items: center;
-    gap: 0.75rem;
-    padding: 0.5rem;
-    border-radius: 8px;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    background: transparent;
     position: relative;
     overflow: hidden;
+    flex-shrink: 0;
 }
 
 .social-link::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));
-    opacity: 0;
-    transition: opacity 0.3s ease;
-}
-
-.social-link:hover::before {
-    opacity: 1;
+    display: none;
 }
 
 .social-icon {
-    width: 20px;
-    height: 20px;
+    width: 18px;
+    height: 18px;
     display: flex;
     align-items: center;
     justify-content: center;
     position: relative;
     z-index: 1;
-    transition: transform 0.3s ease;
+    transition: none;
 }
 
 .social-icon svg {
@@ -8882,18 +9471,18 @@ canvas {
 }
 
 .social-label {
-    position: relative;
-    z-index: 1;
-    font-size: 0.9375rem;
+    display: none;
 }
 
 .social-link:hover {
     color: var(--white);
-    transform: translateX(6px);
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.6);
+    transform: none;
 }
 
 .social-link:hover .social-icon {
-    transform: scale(1.15) rotate(5deg);
+    transform: none;
 }
 
 .footer-contact {
@@ -8902,18 +9491,12 @@ canvas {
     border-top: 1px solid rgba(255, 255, 255, 0.1);
 }
 
-/* Remove any decorative white shapes after Connect section */
 .footer-section:last-child::after,
 .footer-section:last-child::before,
 .footer-contact::after,
 .footer-contact::before {
     display: none !important;
     content: none !important;
-}
-
-/* Ensure no white backgrounds appear as decorative shapes in the Connect section */
-.footer-section:last-child > *:not(.social-links):not(.footer-contact):not(h4) {
-    background: transparent !important;
 }
 
 .contact-item {
@@ -9018,7 +9601,12 @@ canvas {
 }
 
 .footer-bottom {
-    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: nowrap;
+    text-align: left;
     padding-top: 1.5rem;
     border-top: 1px solid rgba(255, 255, 255, 0.15);
     color: rgba(255, 255, 255, 0.7);
@@ -9057,8 +9645,7 @@ canvas {
 .footer-logo-wrapper::before,
 .footer-company-links a::after,
 .footer-section h4::after,
-.footer-section ul li::before,
-.social-link::before {
+.footer-section ul li::before {
     display: none !important;
     content: none !important;
 }
@@ -9076,20 +9663,17 @@ canvas {
 .footer-company-links a,
 .footer-section ul li,
 .footer-section ul li a,
-.social-link,
 .footer-forms-button {
     transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease !important;
 }
 
 .footer-company-links a:hover,
-.footer-section ul li a:hover,
-.social-link:hover {
+.footer-section ul li a:hover {
     transform: none !important;
     padding-left: 0 !important;
 }
 
-.footer-company-links a:hover svg,
-.social-link:hover .social-icon {
+.footer-company-links a:hover svg {
     transform: none !important;
 }
 
@@ -9100,6 +9684,249 @@ canvas {
 .footer-forms-button:hover {
     transform: none !important;
     box-shadow: none !important;
+}
+
+.footer {
+    background: #123f30 !important;
+    border-top: 1px solid rgba(201, 163, 99, 0.45);
+}
+
+.ft-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.75fr) minmax(0, 0.82fr) minmax(0, 0.68fr) minmax(292px, 1.5fr);
+    gap: 36px 28px;
+    padding: 8px 0 28px;
+}
+
+.ft-lockup {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.ft-logo {
+    width: 64px;
+    height: 64px;
+    object-fit: contain;
+    background: #fff;
+    border-radius: 8px;
+}
+
+.ft-name {
+    margin: 0;
+    color: #fff;
+    font-size: 18px;
+    font-weight: 700;
+    white-space: nowrap;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+}
+
+.ft-tag {
+    margin: 4px 0 0;
+    color: #c9a363;
+    font-size: 14px;
+}
+
+.ft-blurb {
+    max-width: 26rem;
+    margin: 18px 0 0;
+    color: rgba(255, 255, 255, 0.82);
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+.ft-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 22px;
+}
+
+.ft-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 42px;
+    padding: 0 18px;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.ft-btn-gold {
+    background: #c9a363;
+    color: #10281f;
+}
+
+.ft-btn-gold:hover { background: #d7b57a; }
+
+.ft-btn-line {
+    border: 1.5px solid rgba(255, 255, 255, 0.75);
+    color: #fff;
+}
+
+.ft-btn-line:hover { background: rgba(255, 255, 255, 0.08); }
+
+.ft-col h2,
+.ft-reach h2 {
+    margin: 0 0 16px;
+    color: #c9a363;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.ft-col ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.ft-col a,
+.ft-reach > a,
+.ft-phones a,
+.ft-phone,
+.ft-email {
+    color: #fff;
+    text-decoration: none;
+    font-size: 15px;
+    line-height: 1.35;
+}
+
+.ft-col a:hover,
+.ft-reach > a:hover,
+.ft-phones a:hover,
+.ft-phone:hover,
+.ft-email:hover { color: #d7b57a; }
+
+.ft-place {
+    margin: 16px 0 4px;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.ft-reach > .ft-place:first-of-type { margin-top: 0; }
+
+.ft-address {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.82);
+    font-size: 15px;
+    line-height: 1.45;
+}
+
+.ft-phones {
+    display: grid;
+    grid-template-columns: auto auto;
+    gap: 4px 18px;
+    justify-content: start;
+    margin-top: 8px;
+}
+
+.ft-phone,
+.ft-email { display: inline-block; margin-top: 8px; }
+
+.ft-reach > a:last-child { display: inline-block; margin-top: 16px; }
+
+.ft-contact {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.ft-contact li {
+    display: grid;
+    grid-template-columns: 28px minmax(0, 1fr);
+    column-gap: 12px;
+    align-items: start;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.35;
+}
+
+.ft-contact-icon {
+    display: flex;
+    width: 24px;
+    height: 24px;
+    margin-top: 1px;
+    color: #fff;
+}
+
+.ft-contact-icon svg {
+    width: 24px;
+    height: 24px;
+}
+
+.ft-contact li > span:last-child {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.ft-contact li strong {
+    color: var(--monarch-brown, #a19064);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.ft-contact a {
+    color: #fff;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.ft-contact a:hover { color: #d7b57a; }
+
+.ft-contact-email {
+    white-space: nowrap;
+}
+
+.ft-socials {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-top: 26px;
+}
+
+.ft-socials a {
+    display: flex;
+    width: 22px;
+    height: 22px;
+    color: #fff;
+}
+
+.ft-socials a:hover { color: #d7b57a; }
+
+.ft-socials svg {
+    width: 22px;
+    height: 22px;
+}
+
+.ft a:focus-visible,
+.ft-btn:focus-visible {
+    outline: 2px solid #c9a363;
+    outline-offset: 3px;
+}
+
+@media (max-width: 1100px) {
+    .ft-grid { grid-template-columns: 1fr 1fr 1fr; }
+    .ft-brand,
+    .ft-reach { grid-column: 1 / -1; }
+}
+
+@media (max-width: 720px) {
+    .ft-grid { grid-template-columns: 1fr; gap: 28px; }
+    .ft-actions .ft-btn { flex: 1; }
 }
 
 /* Footer Mobile Responsive Styles */
@@ -9149,17 +9976,18 @@ canvas {
     }
 
     .social-links {
-        gap: 0.75rem;
+        gap: 0.5rem;
     }
 
     .social-link {
-        padding: 0.625rem 0.875rem;
-        font-size: 0.875rem;
+        width: 38px;
+        height: 38px;
+        padding: 0;
     }
 
     .social-icon {
-        width: 18px;
-        height: 18px;
+        width: 17px;
+        height: 17px;
     }
 
     .footer-reach-us {
@@ -9275,25 +10103,30 @@ canvas {
         transform: none;
     }
 
+    .footer-bottom {
+        flex-wrap: wrap;
+        justify-content: center;
+        text-align: center;
+        gap: 0.75rem;
+    }
+
     .social-links {
         justify-content: center;
-        flex-wrap: wrap;
-        gap: 0.625rem;
+        flex-wrap: nowrap;
+        gap: 0.5rem;
+        width: 100%;
     }
 
     .social-link {
-        padding: 0.5rem 0.75rem;
-        font-size: 0.8125rem;
+        width: 38px;
+        height: 38px;
+        padding: 0;
         flex: 0 0 auto;
     }
 
     .social-icon {
-        width: 16px;
-        height: 16px;
-    }
-
-    .social-label {
-        font-size: 0.8125rem;
+        width: 17px;
+        height: 17px;
     }
 
     .footer-reach-us {
@@ -9375,8 +10208,14 @@ canvas {
     }
 
     .social-link {
-        padding: 0.5rem;
-        font-size: 0.75rem;
+        width: 36px;
+        height: 36px;
+        padding: 0;
+    }
+
+    .social-icon {
+        width: 16px;
+        height: 16px;
     }
 
     .footer-forms-button {
@@ -13971,147 +14810,186 @@ canvas {
    ============================================ */
 
 .team-section {
-    padding: 5rem 0 3rem 0;
-    background: linear-gradient(180deg, #f8f9fa 0%, #ffffff 50%, #f8f9fa 100%);
+    --team-green: #064b32;
+    --team-green-dark: #003d28;
+    --team-brown: #a19064;
+    --team-ink: #17231d;
+    padding: 0 0 3rem 0 !important;
+    margin-top: 0;
+    background: #f7faf8;
     position: relative;
     overflow: visible;
 }
 
 .team-section .container {
-    padding-top: 2rem;
+    padding-top: 2.5rem;
 }
 
-.team-section::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: 
-        radial-gradient(circle at 20% 30%, rgba(17, 66, 46, 0.03) 0%, transparent 50%),
-        radial-gradient(circle at 80% 70%, rgba(17, 66, 46, 0.03) 0%, transparent 50%);
-    pointer-events: none;
-}
-
-.team-header {
-    margin-bottom: 3rem;
+.team-banner {
+    position: relative;
+    display: grid;
+    align-items: end;
+    min-height: clamp(220px, 28vw, 300px);
+    overflow: hidden;
     opacity: 0;
-    transform: translateY(30px);
-    transition: opacity 0.8s ease, transform 0.8s ease;
+    transform: translateY(16px);
+    transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.team-header.visible {
+.team-banner.is-in {
     opacity: 1;
     transform: translateY(0);
 }
 
-.team-header-layout {
-    display: grid;
-    grid-template-columns: auto auto 1fr;
-    gap: 2.5rem;
-    align-items: center;
+.team-banner-image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 30%;
 }
 
-.team-header-left {
-    display: flex;
-    align-items: center;
-    gap: 2rem;
+.team-banner-shade {
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(90deg, rgba(0, 61, 40, 0.68) 0%, rgba(0, 61, 40, 0.48) 38%, rgba(0, 61, 40, 0.2) 68%, rgba(0, 61, 40, 0.08) 100%),
+        linear-gradient(180deg, rgba(0, 41, 28, 0.08) 0%, rgba(0, 41, 28, 0.36) 100%);
+    pointer-events: none;
+}
+
+.team-banner-content {
+    position: relative;
+    z-index: 1;
+    width: min(1240px, calc(100% - 48px));
+    margin: 0 auto;
+    padding: 48px 0 28px;
+    display: grid;
+    gap: 8px;
+    max-width: 40rem;
+    justify-self: center;
+}
+
+.team-kicker {
+    margin: 0;
+    color: #d4c49a;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    text-shadow: 0 1px 10px rgba(0, 20, 14, 0.35);
 }
 
 .team-title {
-    font-size: clamp(2.5rem, 5vw, 4rem);
-    font-weight: 800;
-    line-height: 1.1;
-    color: var(--primary-green);
+    margin: 0;
+    font-size: clamp(2.8rem, 5vw, 4.1rem);
+    font-weight: 700;
+    line-height: 0.95;
+    letter-spacing: -0.03em;
     display: flex;
     flex-direction: column;
-    gap: 0.15rem;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    margin: 0;
-    text-shadow: 0 2px 4px rgba(17, 66, 46, 0.1), 0 1px 2px rgba(17, 66, 46, 0.08);
+    gap: 0.08em;
 }
 
-.team-title .title-line-1,
-.team-title .title-line-2 {
+.team-title .title-line-1 {
     display: block;
-    color: var(--primary-green);
-    position: relative;
+    color: #fff;
+    font-size: 0.52em;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    text-shadow: 0 2px 16px rgba(0, 20, 14, 0.45);
 }
 
-.team-title-separator {
-    width: 3px;
-    height: 90px;
-    background: linear-gradient(180deg, var(--primary-green) 0%, rgba(17, 66, 46, 0.3) 100%);
-    flex-shrink: 0;
-    border-radius: 2px;
-    box-shadow: 0 1px 3px rgba(17, 66, 46, 0.2);
-}
-
-.team-header-right {
-    padding-left: 0.5rem;
-    max-width: 600px;
+.team-title .title-line-2 {
+    display: inline-block;
+    width: fit-content;
+    color: #d4c49a;
+    padding-bottom: 0.12em;
+    border-bottom: 3px solid rgba(212, 196, 154, 0.85);
+    text-transform: none;
+    letter-spacing: -0.04em;
+    text-shadow: 0 2px 16px rgba(0, 20, 14, 0.4);
 }
 
 .team-subtitle {
+    margin: 10px 0 0;
+    max-width: 36rem;
+    color: #fff;
     font-size: 1.0625rem;
-    line-height: 1.75;
-    color: var(--text-dark);
-    margin: 0;
-    font-weight: 400;
+    font-weight: 600;
+    line-height: 1.65;
+    text-shadow: 0 1px 12px rgba(0, 20, 14, 0.4);
 }
 
 /* Team Tabs */
-.team-tabs {
+.team-tabs-wrap {
     display: flex;
-    gap: 2rem;
+    justify-content: center;
     margin-bottom: 2rem;
-    border-bottom: none;
+}
+
+.team-tabs {
+    display: inline-flex;
+    gap: 8px;
+    margin: 0;
+    padding: 6px;
+    border: 1px solid rgba(161, 144, 100, 0.35);
+    border-radius: 999px;
+    background: #fff;
     position: relative;
     justify-content: center;
     align-items: center;
+    width: fit-content;
+    max-width: 100%;
+    box-shadow: 0 8px 24px rgba(0, 41, 28, 0.06);
 }
 
 .team-tab {
-    background: none;
-    border: none;
-    padding: 0.75rem 0;
-    font-size: 1.125rem;
+    appearance: none;
+    background: transparent;
+    border: 1.5px solid transparent;
+    border-radius: 999px;
+    min-height: 44px;
+    padding: 0 22px;
+    font-size: 0.98rem;
     font-weight: 700;
-    color: var(--text-dark);
+    color: var(--team-ink);
     cursor: pointer;
     position: relative;
-    transition: color 0.3s ease;
+    transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
     text-align: center;
+    white-space: nowrap;
 }
 
 .team-tab::after {
-    content: '';
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 100%;
-    height: 3px;
-    background: rgba(0, 0, 0, 0.1);
-    transition: background 0.3s ease, height 0.3s ease;
+    display: none;
 }
 
 .team-tab.active {
-    color: var(--primary-green);
+    color: #fff;
+    background: var(--team-green);
+    border-color: var(--team-green);
 }
 
-.team-tab.active::after {
-    background: var(--primary-green);
-    height: 3px;
+.team-tab:hover:not(.active) {
+    color: var(--team-green);
+    background: #f2f6f4;
+    border-color: rgba(14, 74, 51, 0.18);
 }
 
-.team-tab:hover {
-    color: var(--primary-green);
+.team-tab:focus-visible {
+    outline: 2px solid var(--team-brown);
+    outline-offset: 2px;
 }
 
-.team-tab:hover::after {
-    background: rgba(17, 66, 46, 0.5);
+.team-section-heading {
+    margin: 0 0 0.25rem;
+    color: var(--team-green);
+    font-size: clamp(1.6rem, 2.4vw, 2rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
 }
 
 .team-grid {
@@ -14152,15 +15030,14 @@ canvas {
     left: 0;
     right: 0;
     height: 4px;
-    background: linear-gradient(90deg, var(--primary-green), var(--primary-green-light));
-    transform: scaleX(0);
+    background: linear-gradient(90deg, var(--team-green), var(--team-brown));
+    transform: scaleX(1);
     transform-origin: left;
-    transition: transform 0.4s ease;
 }
 
 .team-card:hover .team-card-inner {
     transform: translateY(-8px);
-    box-shadow: 0 12px 40px rgba(17, 66, 46, 0.15);
+    box-shadow: 0 12px 40px rgba(6, 75, 50, 0.14);
 }
 
 .team-card:hover .team-card-inner::before {
@@ -14176,7 +15053,12 @@ canvas {
     border-radius: 12px;
     overflow: hidden;
     cursor: pointer;
-    background: #f0f0f0;
+    background: #f4f7f5;
+    box-shadow: inset 0 0 0 1px rgba(161, 144, 100, 0.35);
+}
+
+.team-image-wrapper.is-static {
+    cursor: default;
 }
 
 .team-member-image {
@@ -14194,7 +15076,7 @@ canvas {
 .team-image-placeholder {
     width: 100%;
     height: 100%;
-    background: linear-gradient(135deg, var(--primary-green-light), var(--primary-green));
+    background: linear-gradient(160deg, var(--team-green) 0%, #176747 100%);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -14211,7 +15093,7 @@ canvas {
     left: 0;
     right: 0;
     bottom: 0;
-    background: rgba(17, 66, 46, 0.85);
+    background: rgba(6, 75, 50, 0.88);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -14230,13 +15112,13 @@ canvas {
 }
 
 .view-bio-text {
-    color: var(--white);
+    color: #fff;
     font-size: 1.125rem;
     font-weight: 600;
     letter-spacing: 1px;
     text-transform: uppercase;
     padding: 0.75rem 1.5rem;
-    border: 2px solid var(--white);
+    border: 2px solid var(--team-brown);
     border-radius: 8px;
     transition: all 0.3s ease;
     transform: translateY(10px);
@@ -14294,7 +15176,7 @@ canvas {
     transform: translateX(-50%);
     width: 40px;
     height: 2px;
-    background: linear-gradient(90deg, transparent, var(--primary-green), transparent);
+    background: var(--team-brown);
     opacity: 0;
     transition: opacity 0.3s ease, width 0.3s ease;
 }
@@ -14307,7 +15189,7 @@ canvas {
 .team-member-name {
     font-size: 1.25rem;
     font-weight: 700;
-    color: var(--text-dark);
+    color: var(--team-ink);
     margin: 0;
     transition: color 0.3s ease;
     letter-spacing: 0.5px;
@@ -14315,7 +15197,7 @@ canvas {
 }
 
 .team-card:hover .team-member-name {
-    color: var(--primary-green);
+    color: var(--team-green);
 }
 
 .team-member-role-badge {
@@ -14324,8 +15206,8 @@ canvas {
     justify-content: center;
     margin: 0 auto;
     padding: 0.5rem 1rem;
-    background: linear-gradient(135deg, rgba(17, 66, 46, 0.05), rgba(17, 66, 46, 0.08));
-    border: 1px solid rgba(17, 66, 46, 0.1);
+    background: rgba(161, 144, 100, 0.12);
+    border: 1px solid rgba(161, 144, 100, 0.45);
     border-radius: 20px;
     transition: all 0.3s ease;
     position: relative;
@@ -14344,10 +15226,10 @@ canvas {
 }
 
 .team-card:hover .team-member-role-badge {
-    background: linear-gradient(135deg, rgba(17, 66, 46, 0.1), rgba(17, 66, 46, 0.15));
-    border-color: var(--primary-green);
+    background: var(--team-green);
+    border-color: var(--team-green);
     transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(17, 66, 46, 0.15);
+    box-shadow: 0 4px 12px rgba(6, 75, 50, 0.16);
 }
 
 .team-card:hover .team-member-role-badge::before {
@@ -14357,7 +15239,7 @@ canvas {
 .team-member-role {
     font-size: 0.875rem;
     font-weight: 600;
-    color: var(--primary-green);
+    color: var(--team-green-dark);
     margin: 0;
     line-height: 1.4;
     letter-spacing: 0.3px;
@@ -14367,7 +15249,7 @@ canvas {
 }
 
 .team-card:hover .team-member-role {
-    color: var(--primary-green-dark);
+    color: #fff;
 }
 
 .team-card-background {
@@ -14399,11 +15281,12 @@ canvas {
     align-items: center !important;
     justify-content: center !important;
     z-index: 10000 !important;
-    padding: 2rem !important;
-    padding-top: 100px !important;
+    padding: 1.25rem !important;
+    padding-top: calc(var(--site-header-height, 116px) + 1rem) !important;
     opacity: 1 !important;
     overflow: hidden !important;
     visibility: visible !important;
+    box-sizing: border-box !important;
     height: 100vh !important;
     height: 100dvh !important;
     width: 100% !important;
@@ -14425,95 +15308,103 @@ canvas {
 
 .team-modal {
     background: var(--white) !important;
-    border-radius: 24px !important;
-    max-width: 900px !important;
+    border-radius: 18px !important;
+    max-width: 960px !important;
     width: 100% !important;
-    max-height: 85vh !important;
-    overflow-y: auto !important;
+    min-height: 0 !important;
+    max-height: calc(100dvh - var(--site-header-height, 116px) - 2.25rem) !important;
+    overflow: hidden !important;
     position: relative !important;
     box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3) !important;
-    margin: auto !important;
-    flex-shrink: 0 !important;
-    display: block !important;
+    margin: 0 auto !important;
+    flex-shrink: 1 !important;
+    display: flex !important;
+    flex-direction: column !important;
     visibility: visible !important;
     opacity: 1 !important;
     align-self: center !important;
-    margin-top: auto !important;
-    margin-bottom: auto !important;
 }
 
 .team-modal-close {
     position: absolute;
-    top: 1.5rem;
-    right: 1.5rem;
-    width: 40px;
-    height: 40px;
+    top: 0.85rem;
+    right: 0.85rem;
+    width: 34px;
+    height: 34px;
     border: none;
-    background: rgba(17, 66, 46, 0.1);
+    background: #e23b32;
     border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
     z-index: 10;
-    transition: all 0.3s ease;
+    transition: background-color 0.2s ease;
 }
 
 .team-modal-close:hover {
-    background: var(--primary-green);
-    transform: rotate(90deg);
+    background: #c62822;
 }
 
 .team-modal-close svg {
-    width: 20px;
-    height: 20px;
-    stroke: var(--text-dark);
-    transition: stroke 0.3s ease;
+    width: 16px;
+    height: 16px;
+    stroke: #fff;
 }
 
 .team-modal-close:hover svg {
-    stroke: var(--white);
+    stroke: #fff;
 }
 
 .team-modal-content {
     display: grid;
-    grid-template-columns: 300px 1fr;
-    gap: 0;
+    grid-template-columns: 240px minmax(0, 1fr);
+    gap: 1.75rem;
+    align-items: start;
+    min-height: 0;
+    flex: 1 1 auto;
+    overflow: hidden;
+    max-height: 100%;
+    padding: 1.5rem 1.35rem 1.5rem 1.5rem;
 }
 
 .team-modal-image-section {
-    background: linear-gradient(135deg, var(--primary-green-light), var(--primary-green));
-    padding: 3rem 2rem;
+    background: #f4f7f5;
+    padding: 0;
     display: flex;
     align-items: center;
     justify-content: center;
-    border-radius: 24px 0 0 24px;
+    min-height: 0;
+    overflow: hidden;
+    border: 1px solid rgba(161, 144, 100, 0.4);
+    border-radius: 14px;
+    align-self: start;
 }
 
 .team-modal-image {
     width: 100%;
-    max-width: 250px;
-    height: 300px;
+    max-width: none;
+    height: 270px;
     object-fit: cover;
-    object-position: top center;
-    border-radius: 12px;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
-    transform: translate3d(0, 0, 0);
-    will-change: transform;
+    object-position: center 18%;
+    border-radius: 14px;
+    box-shadow: none;
+    transform: none;
+    will-change: auto;
     backface-visibility: hidden;
     -webkit-backface-visibility: hidden;
 }
 
 .team-modal-image-placeholder {
     width: 100%;
-    max-width: 250px;
-    height: 300px;
-    background: rgba(255, 255, 255, 0.2);
-    border-radius: 12px;
+    max-width: none;
+    height: 270px;
+    background: #e8ebed;
+    border-radius: 14px;
     display: flex;
     align-items: center;
     justify-content: center;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+    box-shadow: none;
 }
 
 .modal-placeholder-icon {
@@ -14522,37 +15413,32 @@ canvas {
 }
 
 .team-modal-info {
-    padding: 3rem;
+    min-height: 0;
+    max-height: calc(100dvh - var(--site-header-height, 116px) - 6.5rem);
+    padding: 0.35rem 2.25rem 0.15rem 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
 }
 
 .team-modal-header {
-    margin-bottom: 2rem;
+    margin-bottom: 0.85rem;
 }
 
 .team-modal-name {
-    font-size: 1.75rem;
+    font-size: 1.7rem;
     font-weight: 700;
-    color: var(--text-dark);
-    margin-bottom: 1rem;
+    color: var(--team-ink);
+    margin-bottom: 0.2rem;
     line-height: 1.2;
-    text-transform: uppercase;
-}
-
-.team-modal-role-bar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    background: var(--primary-green);
-    color: var(--white);
-    padding: 0.875rem 1.25rem;
-    border-radius: 4px;
-    margin-bottom: 0;
+    text-transform: none;
 }
 
 .team-modal-role-text {
-    font-size: 1rem;
-    font-weight: 600;
-    color: var(--white);
+    margin: 0;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--team-brown);
+    line-height: 1.35;
 }
 
 .team-modal-role-bar svg {
@@ -14563,14 +15449,15 @@ canvas {
 }
 
 .team-modal-bio-content {
-    margin-bottom: 2rem;
+    margin-bottom: 0;
 }
 
 .team-modal-bio-section {
-    font-size: 0.9375rem;
-    line-height: 1.8;
-    color: var(--text-dark);
-    margin-bottom: 1.25rem;
+    font-size: 0.95rem;
+    line-height: 1.65;
+    color: #2c3330;
+    margin-bottom: 0.85rem;
+    white-space: pre-line;
 }
 
 .team-modal-bio-section:last-child {
@@ -14578,10 +15465,10 @@ canvas {
 }
 
 .team-modal-bio-section strong {
-    font-weight: 600;
-    color: var(--text-dark);
-    display: block;
-    margin-bottom: 0.25rem;
+    font-weight: 700;
+    color: #1c2420;
+    display: inline;
+    margin-right: 0.3rem;
 }
 
 .team-modal-contact {
@@ -14621,55 +15508,49 @@ canvas {
 /* Responsive Design for Team Section */
 @media (max-width: 968px) {
     .team-section {
-        padding: 7rem 0 2.5rem 0;
+        padding: 0 0 2.5rem 0 !important;
     }
 
     .team-section .container {
-        padding-top: 1rem;
+        padding-top: 1.75rem;
     }
 
-    .team-header {
-        margin-bottom: 2rem;
+    .team-banner {
+        min-height: clamp(210px, 40vw, 280px);
     }
 
-    .team-header-layout {
-        grid-template-columns: 1fr;
-        gap: 1.75rem;
+    .team-banner-content {
+        width: min(1240px, calc(100% - 40px));
+        padding: 40px 0 24px;
     }
 
-    .team-header-left {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 1.25rem;
-    }
-
-    .team-title-separator {
-        width: 60px;
-        height: 4px;
-        border-radius: 2px;
-    }
-
-    .team-header-right {
-        padding-left: 0;
-        max-width: 100%;
+    .team-banner-shade {
+        background:
+            linear-gradient(90deg, rgba(0, 61, 40, 0.74) 0%, rgba(0, 61, 40, 0.55) 45%, rgba(0, 61, 40, 0.28) 100%),
+            linear-gradient(180deg, rgba(0, 41, 28, 0.1) 0%, rgba(0, 41, 28, 0.4) 100%);
     }
 
     .team-title {
-        font-size: clamp(1.75rem, 5vw, 2.5rem);
+        font-size: clamp(2.5rem, 8vw, 3.2rem);
     }
 
     .team-subtitle {
-        font-size: 0.9375rem;
-        line-height: 1.7;
+        max-width: none;
+        font-size: 1rem;
+        line-height: 1.6;
     }
 
-    .team-tabs {
-        gap: 1.5rem;
+    .team-tabs-wrap {
         margin-bottom: 1.5rem;
     }
 
+    .team-tabs {
+        gap: 6px;
+    }
+
     .team-tab {
-        font-size: 1rem;
+        font-size: 0.95rem;
+        padding: 0 18px;
     }
 
     .team-grid {
@@ -14694,7 +15575,7 @@ canvas {
 
 @media (max-width: 640px) {
     .team-section {
-        padding: 6rem 0 2rem 0;
+        padding: 0 0 2rem 0 !important;
         overflow: visible;
     }
 
@@ -14702,52 +15583,41 @@ canvas {
         padding-top: 1.5rem;
     }
 
-    .team-header {
-        margin-bottom: 1.5rem;
-        padding-top: 0;
+    .team-banner {
+        min-height: 220px;
     }
 
-    .team-header-layout {
-        gap: 1.25rem;
-    }
-
-    .team-header-left {
-        gap: 1rem;
-        width: 100%;
+    .team-banner-content {
+        width: calc(100% - 32px);
+        padding: 36px 0 22px;
+        gap: 8px;
     }
 
     .team-title {
-        font-size: clamp(1.5rem, 6vw, 2rem);
-        line-height: 1.2;
-        word-wrap: break-word;
-        overflow-wrap: break-word;
-        letter-spacing: 0.75px;
-    }
-
-    .team-title .title-line-1,
-    .team-title .title-line-2 {
-        display: block;
-        width: 100%;
-    }
-
-    .team-title-separator {
-        width: 50px;
-        height: 3px;
+        font-size: clamp(2.25rem, 10vw, 2.7rem);
+        line-height: 0.96;
     }
 
     .team-subtitle {
-        font-size: 0.875rem;
-        line-height: 1.65;
+        font-size: 0.9375rem;
+        line-height: 1.6;
     }
 
-    .team-tabs {
-        gap: 1.25rem;
+    .team-tabs-wrap {
         margin-bottom: 1.25rem;
     }
 
+    .team-tabs {
+        width: 100%;
+        gap: 6px;
+    }
+
     .team-tab {
-        font-size: 0.9375rem;
-        padding: 0.625rem 0;
+        flex: 1;
+        font-size: 0.875rem;
+        padding: 0 12px;
+        white-space: normal;
+        line-height: 1.25;
     }
 
     .team-grid {
@@ -14770,39 +15640,41 @@ canvas {
     }
 
     .team-modal-overlay {
-        padding: 1rem;
-        align-items: center !important;
+        padding: 0.75rem !important;
+        padding-top: calc(var(--site-header-height, 88px) + 0.75rem) !important;
+        align-items: flex-start !important;
         justify-content: center !important;
     }
 
     .team-modal {
-        max-width: calc(100% - 2rem);
-        max-height: calc(100vh - 2rem);
-        margin: auto !important;
+        max-width: calc(100% - 1.5rem);
+        max-height: calc(100dvh - var(--site-header-height, 88px) - 1.5rem) !important;
+        margin: 0 auto !important;
         align-self: center !important;
     }
 
     .team-modal-content {
         grid-template-columns: 1fr;
+        gap: 0.9rem;
+        padding: 1.1rem 1rem 1.15rem;
     }
 
     .team-modal-image-section {
-        border-radius: 24px 24px 0 0;
-        padding: 2rem;
+        width: min(210px, 62%);
     }
 
     .team-modal-image,
     .team-modal-image-placeholder {
-        max-width: 200px;
-        height: 250px;
+        height: 220px;
     }
 
     .team-modal-info {
-        padding: 2rem 1.5rem;
+        max-height: calc(100dvh - var(--site-header-height, 88px) - 18rem);
+        padding: 0 2rem 0.15rem 0;
     }
 
     .team-modal-name {
-        font-size: 1.75rem;
+        font-size: 1.35rem;
     }
 
     .team-member-name {
@@ -15076,7 +15948,7 @@ canvas {
    ============================================ */
 
 .group-life-insurance-page {
-    padding-top: 100px;
+    padding-top: 0; /* was navbar clearance; spacer handles this */
     min-height: 100vh;
     background: #f8f9fa;
 }
@@ -15903,7 +16775,7 @@ canvas {
    ============================================ */
 
 .education-page {
-    padding-top: 100px;
+    padding-top: 0; /* was navbar clearance; spacer handles this */
     background: #ffffff;
 }
 
@@ -16500,7 +17372,7 @@ canvas {
    ============================================ */
 
 .group-personal-accident-page {
-    padding-top: 100px;
+    padding-top: 0; /* was navbar clearance; spacer handles this */
     background: #f8f9fa;
 }
 
@@ -16945,7 +17817,7 @@ canvas {
 .endowment-assurance-page,
 .group-credit-life-page,
 .group-life-page {
-    padding-top: 100px;
+    padding-top: 0;
     background: #f8f9fa;
 }
 
@@ -17178,7 +18050,7 @@ canvas {
     .endowment-assurance-page,
     .group-credit-life-page,
     .group-life-page {
-        padding-top: 70px;
+        padding-top: 0;
     }
 
     .group-retirement-benefit-schemes-hero,
@@ -17286,7 +18158,7 @@ canvas {
     .endowment-assurance-page,
     .group-credit-life-page,
     .group-life-page {
-        padding-top: 60px;
+        padding-top: 0;
     }
 
     .group-retirement-benefit-schemes-hero,
@@ -17391,7 +18263,7 @@ canvas {
 .surety-undertaking-page,
 .tender-page,
 .comesa-yellow-card-page {
-    padding-top: 100px;
+    padding-top: 0; /* was navbar clearance; spacer handles this */
     background: #f8f9fa;
 }
 
@@ -17799,7 +18671,7 @@ canvas {
    ============================================ */
 
 .domestic-package-page {
-    padding-top: 100px;
+    padding-top: 0; /* was navbar clearance; spacer handles this */
     background: #f8f9fa;
 }
 
@@ -18021,7 +18893,7 @@ canvas {
 .electronic-equipment-page,
 .machinery-breakdown-page,
 .golfers-insurance-page {
-    padding-top: 100px;
+    padding-top: 0; /* was navbar clearance; spacer handles this */
     background: #f8f9fa;
 }
 
@@ -18464,7 +19336,7 @@ canvas {
 .consequential-loss-page,
 .fire-and-perils-page,
 .industrial-page {
-    padding-top: 100px;
+    padding-top: 0; /* was navbar clearance; spacer handles this */
     background: #f8f9fa;
 }
 
@@ -18805,7 +19677,7 @@ canvas {
 .professional-indemnity-page,
 .public-liability-page,
 .work-injury-page {
-    padding-top: 100px;
+    padding-top: 0; /* was navbar clearance; spacer handles this */
     background: #f8f9fa;
 }
 
@@ -19168,7 +20040,7 @@ canvas {
 .goods-in-transit-page,
 .marine-hull-page,
 .marine-cargo-page {
-    padding-top: 100px;
+    padding-top: 0; /* was navbar clearance; spacer handles this */
     background: #f8f9fa;
 }
 
@@ -19472,7 +20344,7 @@ canvas {
    ============================================ */
 
 .agricultural-forestry-page {
-    padding-top: 100px;
+    padding-top: 0; /* was navbar clearance; spacer handles this */
     background: #f8f9fa;
 }
 
@@ -19706,7 +20578,7 @@ canvas {
    ============================================ */
 
 .driving-schools-page {
-    padding-top: 100px;
+    padding-top: 0; /* was navbar clearance; spacer handles this */
     background: #f8f9fa;
 }
 
@@ -19940,7 +20812,7 @@ canvas {
    ============================================ */
 
 .general-cartage-page {
-    padding-top: 100px;
+    padding-top: 0; /* was navbar clearance; spacer handles this */
     background: #f8f9fa;
 }
 
@@ -20128,7 +21000,7 @@ canvas {
 
 /* Institutional Fleet Page */
 .institutional-fleet-page {
-    padding-top: 100px;
+    padding-top: 0; /* was navbar clearance; spacer handles this */
     background: #f8f9fa;
 }
 
@@ -20267,7 +21139,7 @@ canvas {
 
 /* Chauffeur-Driven PSV Page */
 .chauffeur-driven-psv-page {
-    padding-top: 100px;
+    padding-top: 0; /* was navbar clearance; spacer handles this */
     background: #f8f9fa;
 }
 
@@ -20550,7 +21422,7 @@ canvas {
    ============================================ */
 
 .motor-vehicle-page {
-    padding-top: 100px;
+    padding-top: 0; /* was navbar clearance; spacer handles this */
     background: #f8f9fa;
 }
 
@@ -20811,7 +21683,7 @@ canvas {
    ============================================ */
 
 .motor-cycle-page {
-    padding-top: 100px;
+    padding-top: 0; /* was navbar clearance; spacer handles this */
     background: #f8f9fa;
 }
 
@@ -21045,7 +21917,7 @@ canvas {
    ============================================ */
 
 .burglary-page {
-    padding-top: 100px;
+    padding-top: 0; /* was navbar clearance; spacer handles this */
     background: #f8f9fa;
 }
 
@@ -21279,7 +22151,7 @@ canvas {
    ============================================ */
 
 .get-a-quote-page {
-    padding-top: 100px;
+    padding-top: 0; /* was navbar clearance; spacer handles this */
     background: #f8f9fa;
     min-height: 100vh;
 }
@@ -21688,7 +22560,7 @@ canvas {
    ============================================ */
 
 .forms-page {
-    padding-top: 100px;
+    padding-top: 0; /* was navbar clearance; spacer handles this */
     background: #f8f9fa;
     min-height: 100vh;
 }
@@ -22040,308 +22912,8 @@ canvas {
     }
 }
 
-/* ============================================
-   Mobile Padding for All Pages
-   Ensures consistent padding between navbar and page content
-   ============================================ */
-@media (max-width: 768px) {
-    /* Ensure all pages have adequate padding-top in mobile view */
-    .group-life-insurance-page,
-    .education-page,
-    .group-personal-accident-page,
-    .group-retirement-benefit-schemes-page,
-    .group-mortgage-protection-page,
-    .endowment-assurance-page,
-    .group-credit-life-page,
-    .group-life-page,
-    .customs-page,
-    .immigration-security-page,
-    .performance-page,
-    .surety-undertaking-page,
-    .tender-page,
-    .comesa-yellow-card-page,
-    .domestic-package-page,
-    .contractors-all-risks-page,
-    .contractors-plant-machinery-page,
-    .electronic-equipment-page,
-    .machinery-breakdown-page,
-    .golfers-insurance-page,
-    .consequential-loss-page,
-    .fire-and-perils-page,
-    .industrial-page,
-    .carriers-page,
-    .professional-indemnity-page,
-    .public-liability-page,
-    .work-injury-page,
-    .goods-in-transit-page,
-    .marine-hull-page,
-    .marine-cargo-page,
-    .agricultural-forestry-page,
-    .driving-schools-page,
-    .general-cartage-page,
-    .institutional-fleet-page,
-    .chauffeur-driven-psv-page,
-    .motor-vehicle-page,
-    .motor-cycle-page,
-    .burglary-page,
-    .get-a-quote-page,
-    .forms-page,
-    .team-page,
-    .about-page,
-    .contact-page,
-    .branches-page,
-    .faqs-page,
-    .service-providers-page,
-    .careers-page-section {
-        padding-top: 120px !important;
-    }
-}
+/* Navbar clearance comes from .header-spacer — keep page tops at 0. */
 
-/* Careers mobile-specific navbar spacing */
-@media (max-width: 768px) {
-    .careers-page-section {
-        padding-top: 92px !important;
-    }
-}
-
-@media (max-width: 480px) {
-    .careers-page-section {
-        padding-top: 84px !important;
-    }
-}
-
-/* Life insurance product pages: tighter navbar spacing */
-.group-life-insurance-page,
-.group-life-page,
-.group-mortgage-protection-page,
-.group-credit-life-page {
-    padding-top: 88px !important;
-}
-
-@media (max-width: 768px) {
-    .group-life-insurance-page,
-    .group-life-page,
-    .group-mortgage-protection-page,
-    .group-credit-life-page {
-        padding-top: 82px !important;
-    }
-}
-
-@media (max-width: 480px) {
-    .group-life-insurance-page,
-    .group-life-page,
-    .group-mortgage-protection-page,
-    .group-credit-life-page {
-        padding-top: 76px !important;
-    }
-}
-
-/* General insurance pages: tighter navbar spacing */
-.general-insurance-overview-page,
-.contractors-all-risks-page,
-.contractors-plant-machinery-page,
-.machinery-breakdown-page,
-.electronic-equipment-page,
-.consequential-loss-page,
-.fire-and-perils-page,
-.industrial-page,
-.group-personal-accident-page,
-.domestic-package-page,
-.golfers-insurance-page,
-.burglary-page,
-.goods-in-transit-page,
-.surety-undertaking-page,
-.motor-vehicle-page,
-.institutional-fleet-page,
-.motor-cycle-page,
-.work-injury-page,
-.marine-cargo-page,
-.marine-hull-page,
-.public-liability-page,
-.professional-indemnity-page,
-.carriers-page,
-.tender-page,
-.immigration-security-page,
-.performance-page,
-.customs-page,
-.chauffeur-driven-psv-page,
-.driving-schools-page,
-.general-cartage-page,
-.agricultural-forestry-page,
-.comesa-yellow-card-page {
-    padding-top: 88px !important;
-}
-
-@media (max-width: 768px) {
-    .general-insurance-overview-page,
-    .contractors-all-risks-page,
-    .contractors-plant-machinery-page,
-    .machinery-breakdown-page,
-    .electronic-equipment-page,
-    .consequential-loss-page,
-    .fire-and-perils-page,
-    .industrial-page,
-    .group-personal-accident-page,
-    .domestic-package-page,
-    .golfers-insurance-page,
-    .burglary-page,
-    .goods-in-transit-page,
-    .surety-undertaking-page,
-    .motor-vehicle-page,
-    .institutional-fleet-page,
-    .motor-cycle-page,
-    .work-injury-page,
-    .marine-cargo-page,
-    .marine-hull-page,
-    .public-liability-page,
-    .professional-indemnity-page,
-    .carriers-page,
-    .tender-page,
-    .immigration-security-page,
-    .performance-page,
-    .customs-page,
-    .chauffeur-driven-psv-page,
-    .driving-schools-page,
-    .general-cartage-page,
-    .agricultural-forestry-page,
-    .comesa-yellow-card-page {
-        padding-top: 82px !important;
-    }
-}
-
-@media (max-width: 480px) {
-    .general-insurance-overview-page,
-    .contractors-all-risks-page,
-    .contractors-plant-machinery-page,
-    .machinery-breakdown-page,
-    .electronic-equipment-page,
-    .consequential-loss-page,
-    .fire-and-perils-page,
-    .industrial-page,
-    .group-personal-accident-page,
-    .domestic-package-page,
-    .golfers-insurance-page,
-    .burglary-page,
-    .goods-in-transit-page,
-    .surety-undertaking-page,
-    .motor-vehicle-page,
-    .institutional-fleet-page,
-    .motor-cycle-page,
-    .work-injury-page,
-    .marine-cargo-page,
-    .marine-hull-page,
-    .public-liability-page,
-    .professional-indemnity-page,
-    .carriers-page,
-    .tender-page,
-    .immigration-security-page,
-    .performance-page,
-    .customs-page,
-    .chauffeur-driven-psv-page,
-    .driving-schools-page,
-    .general-cartage-page,
-    .agricultural-forestry-page,
-    .comesa-yellow-card-page {
-        padding-top: 76px !important;
-    }
-}
-
-/* General insurance landing page needs extra top clearance */
-.general-insurance-overview-page {
-    padding-top: 104px !important;
-}
-
-@media (max-width: 768px) {
-    .general-insurance-overview-page {
-        padding-top: 118px !important;
-    }
-}
-
-@media (max-width: 480px) {
-    .general-insurance-overview-page {
-        padding-top: 110px !important;
-    }
-}
-
-/* Final mobile tightening for life insurance product pages */
-@media (max-width: 768px) {
-    .life-insurance-overview-page {
-        padding-top: 96px !important;
-    }
-
-    .group-life-insurance-page,
-    .group-life-page,
-    .group-mortgage-protection-page,
-    .group-credit-life-page {
-        padding-top: 74px !important;
-    }
-}
-
-@media (max-width: 480px) {
-    .life-insurance-overview-page {
-        padding-top: 90px !important;
-    }
-
-    .group-life-insurance-page,
-    .group-life-page,
-    .group-mortgage-protection-page,
-    .group-credit-life-page {
-        padding-top: 68px !important;
-    }
-}
-
-@media (max-width: 480px) {
-    /* Ensure all pages have adequate padding-top in small mobile view */
-    .group-life-insurance-page,
-    .education-page,
-    .group-personal-accident-page,
-    .group-retirement-benefit-schemes-page,
-    .group-mortgage-protection-page,
-    .endowment-assurance-page,
-    .group-credit-life-page,
-    .group-life-page,
-    .customs-page,
-    .immigration-security-page,
-    .performance-page,
-    .surety-undertaking-page,
-    .tender-page,
-    .comesa-yellow-card-page,
-    .domestic-package-page,
-    .contractors-all-risks-page,
-    .contractors-plant-machinery-page,
-    .electronic-equipment-page,
-    .machinery-breakdown-page,
-    .golfers-insurance-page,
-    .consequential-loss-page,
-    .fire-and-perils-page,
-    .industrial-page,
-    .carriers-page,
-    .professional-indemnity-page,
-    .public-liability-page,
-    .work-injury-page,
-    .goods-in-transit-page,
-    .marine-hull-page,
-    .marine-cargo-page,
-    .agricultural-forestry-page,
-    .driving-schools-page,
-    .general-cartage-page,
-    .institutional-fleet-page,
-    .chauffeur-driven-psv-page,
-    .motor-vehicle-page,
-    .motor-cycle-page,
-    .burglary-page,
-    .get-a-quote-page,
-    .forms-page,
-    .team-page,
-    .about-page,
-    .contact-page,
-    .branches-page,
-    .faqs-page,
-    .service-providers-page,
-    .careers-page-section {
-        padding-top: 120px !important;
-    }
-}
 
 /* —— Global toast notifications (bottom-right) —— */
 @keyframes toast-in {
@@ -23100,87 +23672,60 @@ canvas {
     }
 }
 
-/* Final override: remove extra mobile gap under fixed navbar on life/general product pages */
-@media (max-width: 768px) {
-    .life-insurance-overview-page,
-    .general-insurance-overview-page,
-    .careers-page-section {
-        padding-top: 102px !important;
-    }
-
-    .group-life-insurance-page,
-    .group-life-page,
-    .group-mortgage-protection-page,
-    .group-credit-life-page,
-    .contractors-all-risks-page,
-    .contractors-plant-machinery-page,
-    .machinery-breakdown-page,
-    .electronic-equipment-page,
-    .consequential-loss-page,
-    .fire-and-perils-page,
-    .industrial-page,
-    .group-personal-accident-page,
-    .domestic-package-page,
-    .golfers-insurance-page,
-    .burglary-page,
-    .goods-in-transit-page,
-    .surety-undertaking-page,
-    .motor-vehicle-page,
-    .institutional-fleet-page,
-    .motor-cycle-page,
-    .work-injury-page,
-    .marine-cargo-page,
-    .marine-hull-page,
-    .public-liability-page,
-    .professional-indemnity-page,
-    .carriers-page,
-    .tender-page,
-    .immigration-security-page,
-    .performance-page,
-    .customs-page,
-    .get-a-quote-page {
-        padding-top: 84px !important;
-    }
-}
-
-@media (max-width: 480px) {
-    .life-insurance-overview-page,
-    .general-insurance-overview-page,
-    .careers-page-section {
-        padding-top: 96px !important;
-    }
-
-    .group-life-insurance-page,
-    .group-life-page,
-    .group-mortgage-protection-page,
-    .group-credit-life-page,
-    .contractors-all-risks-page,
-    .contractors-plant-machinery-page,
-    .machinery-breakdown-page,
-    .electronic-equipment-page,
-    .consequential-loss-page,
-    .fire-and-perils-page,
-    .industrial-page,
-    .group-personal-accident-page,
-    .domestic-package-page,
-    .golfers-insurance-page,
-    .burglary-page,
-    .goods-in-transit-page,
-    .surety-undertaking-page,
-    .motor-vehicle-page,
-    .institutional-fleet-page,
-    .motor-cycle-page,
-    .work-injury-page,
-    .marine-cargo-page,
-    .marine-hull-page,
-    .public-liability-page,
-    .professional-indemnity-page,
-    .carriers-page,
-    .tender-page,
-    .immigration-security-page,
-    .performance-page,
-    .customs-page,
-    .get-a-quote-page {
-        padding-top: 76px !important;
-    }
+/* Final override: header spacer owns navbar clearance */
+.life-insurance-overview-page,
+.general-insurance-overview-page,
+.gio-page,
+.careers-page-section,
+.group-life-insurance-page,
+.group-life-page,
+.group-mortgage-protection-page,
+.group-credit-life-page,
+.education-page,
+.group-personal-accident-page,
+.group-retirement-benefit-schemes-page,
+.endowment-assurance-page,
+.contractors-all-risks-page,
+.contractors-plant-machinery-page,
+.machinery-breakdown-page,
+.electronic-equipment-page,
+.consequential-loss-page,
+.fire-and-perils-page,
+.industrial-page,
+.domestic-package-page,
+.golfers-insurance-page,
+.burglary-page,
+.goods-in-transit-page,
+.surety-undertaking-page,
+.motor-vehicle-page,
+.institutional-fleet-page,
+.motor-cycle-page,
+.work-injury-page,
+.marine-cargo-page,
+.marine-hull-page,
+.public-liability-page,
+.professional-indemnity-page,
+.carriers-page,
+.tender-page,
+.immigration-security-page,
+.performance-page,
+.customs-page,
+.comesa-yellow-card-page,
+.chauffeur-driven-psv-page,
+.driving-schools-page,
+.general-cartage-page,
+.agricultural-forestry-page,
+.get-a-quote-page,
+.forms-page,
+.team-page,
+.about-page,
+.contact-page,
+.branches-page,
+.faqs-page,
+.faqs-section,
+.report-claim-section,
+.service-providers-page,
+.service-providers-section,
+.route-main.inner-route .branches-section {
+    padding-top: 0 !important;
 }

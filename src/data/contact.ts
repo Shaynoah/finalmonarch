@@ -1,7 +1,7 @@
 import { getOpenStatus } from '../lib/openStatus'
 
 /**
- * Single source for Monarch Insurance contact details.
+ * Single source for The Monarch Insurance contact details.
  *
  * TODO: whatsappReplyTime — no typical reply time was provided.
  * TODO: emailReplyTime — no email reply time was provided.
@@ -61,7 +61,8 @@ export const contact = {
   claimsRoute: '/report-claim',
   quotationPortal: 'https://quotations.monarchinsurance.co.ke',
   agentPortal: 'https://agent.monarchinsurance.co.ke',
-  whatsappGreeting: 'Hello Monarch Insurance, I would like some help.',
+  bimaBot: 'https://bima.monarchinsurance.co.ke/',
+  whatsappGreeting: 'Hello The Monarch Insurance, I would like some help.',
   hoursLabel: 'Monday – Friday: 8:00 AM – 5:00 PM, Saturday: 9:00 AM – 1:00 PM',
   officeHours: [
     { days: 'Monday – Friday', time: '8:00 AM – 5:00 PM' },

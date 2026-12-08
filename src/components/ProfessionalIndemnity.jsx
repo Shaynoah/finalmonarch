@@ -1,8 +1,9 @@
 import React from 'react'
 import { useLocation } from 'react-router-dom'
 import professionalIndemnityForm from '../forms/PROFESSIONAL-INDEMNITY-PROPOSAL-FORM-.pdf'
+import { businessCoverMedia } from '../data/businessCoverMedia'
 
-const indemnityImage = 'https://res.cloudinary.com/diozv0xm2/image/upload/q_auto/f_auto/v1776416271/indemnity_w25cpu.png'
+const indemnityImage = businessCoverMedia.liability
 
 const ProfessionalIndemnity = () => {
   const location = useLocation()

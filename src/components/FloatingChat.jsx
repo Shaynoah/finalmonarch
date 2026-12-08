@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react'
+import { headOffice, whatsAppLink } from '../data/contact'
 
 const FloatingChat = () => {
   const [isOpen, setIsOpen] = useState(false)
@@ -9,13 +10,15 @@ const FloatingChat = () => {
   }
 
   const handleCall = () => {
-    window.location.href = 'tel:0738669931'
+    window.location.href = headOffice.phones[0].tel
   }
 
 
+  const whatsappHref = whatsAppLink()
+
   const handleWhatsApp = () => {
-    // Format: https://wa.me/254738669931 (Kenya country code + number without leading 0)
-    window.open('https://wa.me/254738669931', '_blank')
+    if (!whatsappHref) return
+    window.open(whatsappHref, '_blank', 'noopener,noreferrer')
   }
 
   // Close menu when clicking outside
@@ -50,8 +53,8 @@ const FloatingChat = () => {
               <div className="icon-ripple"></div>
             </button>
           </div>
-          <div className="chat-menu-divider"></div>
-          <div className="chat-menu-item" onClick={handleWhatsApp} style={{ '--delay': '0.2s' }}>
+          {whatsappHref ? <div className="chat-menu-divider"></div> : null}
+          {whatsappHref ? <div className="chat-menu-item" onClick={handleWhatsApp} style={{ '--delay': '0.2s' }}>
             <span className="chat-menu-text">Chat on Whatsapp</span>
             <button className="chat-menu-icon whatsapp-icon" aria-label="WhatsApp">
               <svg viewBox="0 0 24 24" fill="currentColor">
@@ -59,7 +62,7 @@ const FloatingChat = () => {
               </svg>
               <div className="icon-ripple"></div>
             </button>
-          </div>
+          </div> : null}
         </div>
       )}
 

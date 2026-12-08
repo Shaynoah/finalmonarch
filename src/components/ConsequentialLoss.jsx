@@ -1,8 +1,9 @@
 import React from 'react'
 import { useLocation } from 'react-router-dom'
 import fireAndPerilsForm from '../forms/Fire-and-Perils-Proposal-form.pdf'
+import { businessCoverMedia } from '../data/businessCoverMedia'
 
-const consLossImage = 'https://res.cloudinary.com/diozv0xm2/image/upload/q_auto/f_auto/v1776343489/consloss_trijtn.png'
+const consLossImage = businessCoverMedia.property
 
 const ConsequentialLoss = () => {
   const location = useLocation()

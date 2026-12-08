@@ -26,7 +26,7 @@ const GroupCreditLifeInsurance = () => {
                 outstanding loan balance and helps shield families from debt pressure.
               </p>
               <p className="group-credit-life-info-description">
-                Monarch Insurance structures these policies for lenders such as banks, SACCOs,
+                The Monarch Insurance structures these policies for lenders such as banks, SACCOs,
                 and microfinance institutions. Loan arrears are not covered, and premiums are
                 typically paid by the policyholder.
               </p>

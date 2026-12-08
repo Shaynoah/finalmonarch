@@ -19,7 +19,7 @@ export type Block =
   | { type: 'h3'; text: string }
   | { type: 'ul'; items: string[] }
   | { type: 'quote'; text: string }
-  | { type: 'image'; alt: string; src: string; caption: string }
+  | { type: 'image'; alt: string; src: string; caption: string; frame: 'wide' | 'portrait' | 'beside' }
 
 export type Post = {
   title: string
@@ -149,11 +149,21 @@ export function parseBlocks(markdown: string): Block[] {
     if (image) {
       flush()
       let caption = ''
-      if (lines[index + 1]?.startsWith('Caption: ')) {
-        caption = lines[index + 1].slice('Caption: '.length).trim()
-        index += 1
+      let frame: 'wide' | 'portrait' | 'beside' = 'wide'
+      for (let step = 0; step < 2; step += 1) {
+        const next = lines[index + 1]
+        if (next?.startsWith('Caption: ')) {
+          caption = next.slice('Caption: '.length).trim()
+          index += 1
+        } else if (next?.startsWith('Frame: ')) {
+          const value = next.slice('Frame: '.length).trim()
+          frame = value === 'portrait' || value === 'beside' ? value : 'wide'
+          index += 1
+        } else {
+          break
+        }
       }
-      blocks.push({ type: 'image', alt: image[1].trim(), src: image[2].trim(), caption })
+      blocks.push({ type: 'image', alt: image[1].trim(), src: image[2].trim(), caption, frame })
       index += 1
       continue
     }

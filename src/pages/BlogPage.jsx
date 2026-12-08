@@ -1,7 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
-import { contact, headOffice } from '../data/contact'
-import { useOpenStatus } from '../hooks/useOpenStatus'
 import { getPosts, getTopicCounts } from '../lib/blog'
 import { TOPIC_SLUG, TOPICS, topicFromParam } from '../lib/blogModel'
 import {
@@ -10,13 +8,10 @@ import {
   gridPosts,
   nextShown,
   selectFeatured,
-  showHelpBand,
 } from '../lib/blogView'
 import { FeaturedPost, PostCard } from '../components/blog/PostCard'
 import '../blog.css'
 import Footer from '../components/Footer'
-
-const phone = headOffice.phones.find((entry) => entry.main) || headOffice.phones[0]
 
 function BlogSkeleton() {
   return (
@@ -32,29 +27,6 @@ function BlogSkeleton() {
   )
 }
 
-function HelpBand() {
-  const status = useOpenStatus(contact.hours)
-  return (
-    <aside className="bl-help">
-      <div>
-        <h2>Had an accident or need to claim?</h2>
-        <p className="bl-status">
-          <span className={`bl-dot${status.open ? ' is-open' : ''}`} aria-hidden="true" />
-          <span>{status.label}</span>
-        </p>
-      </div>
-      <div className="bl-help-actions">
-        <Link className="bl-btn bl-btn-gold" to={contact.claimsRoute}>
-          Report a claim
-        </Link>
-        <a className="bl-btn bl-btn-line" href={phone.tel}>
-          Call {phone.display}
-        </a>
-      </div>
-    </aside>
-  )
-}
-
 export default function BlogPage() {
   const [params, setParams] = useSearchParams()
   const preview = params.get('preview') === '1'
@@ -64,7 +36,6 @@ export default function BlogPage() {
   const total = TOPICS.reduce((sum, name) => sum + counts[name], 0)
   const featured = topic ? null : selectFeatured(getPosts({ preview }))
   const grid = gridPosts(posts, topic)
-  const help = showHelpBand(topic)
   const [shown, setShown] = useState(POSTS_PER_PAGE)
   const pendingFocus = useRef(null)
   const loading = false
@@ -104,10 +75,7 @@ export default function BlogPage() {
                 <li aria-current="page">Blog</li>
               </ol>
             </nav>
-            <h1 className="bl-h1">The Monarch blog</h1>
-            <p className="bl-intro-lead">
-              Guides, customer stories and company news to help you get the most from your cover.
-            </p>
+            <h1 className="bl-h1">Our Blog</h1>
             <div className="bl-topics" role="group" aria-label="Topics">
               <button type="button" className="bl-topic-btn" aria-pressed={topic === null} onClick={() => chooseTopic(null)}>
                 All <span className="bl-topic-count">{total}</span>
@@ -141,24 +109,11 @@ export default function BlogPage() {
               </div>
             ) : (
               <div className="bl-grid">
-                {visible.flatMap((post, index) => {
-                  const card = <PostCard key={post.slug} post={post} id={`blog-card-${index}`} />
-                  if (help && index === 5) return [card, <HelpBand key="help" />]
-                  return [card]
-                })}
-                {help && visible.length > 0 && visible.length < 6 ? <HelpBand /> : null}
+                {visible.map((post, index) => (
+                  <PostCard key={post.slug} post={post} id={`blog-card-${index}`} />
+                ))}
               </div>
             )}
-            {help && empty ? (
-              <div className="bl-grid bl-help-follow">
-                <HelpBand />
-              </div>
-            ) : null}
-            {help && !empty && visible.length === 0 ? (
-              <div className="bl-grid">
-                <HelpBand />
-              </div>
-            ) : null}
             {!empty && grid.length > POSTS_PER_PAGE ? (
               <div className="bl-more">
                 {shown < grid.length ? (

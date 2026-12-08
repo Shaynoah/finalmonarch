@@ -226,6 +226,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 8px;
   min-height: 44px;
   padding: 0 18px;
   border-radius: 999px;
@@ -235,6 +236,23 @@
   text-decoration: none;
   white-space: nowrap;
   transition: background-color 150ms ease-out, border-color 150ms ease-out, color 150ms ease-out;
+}
+
+.header-btn svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+
+.header-btn-buy {
+  color: #fff;
+  background: #0e4a33;
+  border: 1.5px solid #a19064;
+}
+
+.header-btn-buy:hover {
+  background: #0a3a28;
+  border-color: #b3a277;
 }
 
 .header-btn-claim {
@@ -283,29 +301,97 @@
   left: 0;
   right: 0;
   top: 100%;
-  background: #ffffff;
+  background:
+    linear-gradient(180deg, #ffffff 0%, #f7f9f7 100%);
   border-bottom: 1px solid #e1e8e5;
-  box-shadow: 0 18px 32px rgba(14, 74, 51, 0.12);
+  box-shadow: 0 22px 40px rgba(14, 74, 51, 0.14);
 }
 
 .mega-inner {
-  display: flex;
-  justify-content: space-between;
-  gap: 32px;
   padding-top: 28px;
   padding-bottom: 32px;
 }
 
-.mega-kicker {
-  margin: 0 0 8px;
-  color: #4b5a56;
-  font-size: 14px;
+.mega-main {
+  min-width: 0;
 }
 
-.mega-links {
+.mega-main-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 1.5rem;
+  margin-bottom: 1.2rem;
+  padding-bottom: 0.9rem;
+  border-bottom: 1px solid rgba(6, 75, 50, 0.12);
+}
+
+.mega-kicker {
+  margin: 0;
+  color: #a19064;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.mega-overview {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex: none;
+  color: #0e4a33;
+  font-size: 0.92rem;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.mega-overview:hover {
+  color: #0a3524;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.mega-groups {
   display: grid;
-  grid-template-columns: repeat(2, minmax(180px, 280px));
-  gap: 0 32px;
+  gap: 1.25rem 1.5rem;
+}
+
+.mega-groups-1 { grid-template-columns: minmax(0, 320px); }
+.mega-groups-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.mega-groups-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.mega-groups-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+.mega-group {
+  min-width: 0;
+}
+
+.mega-group-title {
+  display: inline-block;
+  margin: 0 0 0.75rem;
+  padding-bottom: 0.45rem;
+  border-bottom: 2px solid rgba(161, 144, 100, 0.55);
+  color: #053524;
+  font-size: 1.08rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  text-decoration: none;
+  line-height: 1.15;
+}
+
+.mega-group-title.is-static {
+  pointer-events: none;
+}
+
+a.mega-group-title:hover {
+  color: #0e4a33;
+  border-bottom-color: #a19064;
+}
+
+.mega-group-links {
+  display: grid;
+  gap: 0.15rem;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -313,76 +399,40 @@
 
 .mega-link {
   display: flex;
-  align-items: center;
-  min-height: 44px;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding: 0.55rem 0.65rem;
+  margin: 0 -0.65rem;
+  border-radius: 10px;
   color: #16302a;
-  font-size: 16px;
+  font-size: 0.95rem;
   text-decoration: none;
+  transition: background 0.18s ease, color 0.18s ease;
 }
 
-.mega-link.is-strong,
-.mega-link.is-current {
+.mega-link-label {
   font-weight: 600;
+  line-height: 1.25;
+}
+
+.mega-link-note {
+  color: #5a6b64;
+  font-size: 0.78rem;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.mega-link.is-strong .mega-link-label,
+.mega-link.is-current .mega-link-label {
+  color: #0e4a33;
 }
 
 .mega-link:hover,
 .mega-link.is-current {
+  background: rgba(6, 75, 50, 0.06);
   color: #0e4a33;
-  text-decoration: underline;
-  text-underline-offset: 4px;
 }
 
-.mega-card {
-  width: 320px;
-  flex: none;
-  padding: 20px 22px;
-  background: #eef4f1;
-  border-radius: 12px;
-}
-
-.mega-card-title {
-  margin: 0 0 6px;
-  color: #111a17;
-  font-size: 16px;
-  font-weight: 600;
-}
-
-.mega-card-text {
-  margin: 0 0 16px;
-  color: #16302a;
-  font-size: 15px;
-}
-
-.mega-quote,
-.mega-call {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 44px;
-  padding: 0 16px;
-  border-radius: 999px;
-  font-size: 15px;
-  font-weight: 600;
-  text-decoration: none;
-}
-
-.mega-quote {
-  color: #002b26;
-  background: #a19064;
-}
-
-.mega-quote:hover {
-  background: #b3a277;
-}
-
-.mega-call {
-  color: #ffffff;
-  background: #0e4a33;
-}
-
-.mega-call:hover {
-  background: #0a3524;
-}
 
 .mobile-menu {
   position: fixed;
@@ -421,16 +471,41 @@
 
 .mobile-menu-body {
   overflow: auto;
-  padding: 20px;
+  padding: 18px 16px 28px;
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 28px;
+}
+
+.mobile-block {
+  display: grid;
+  gap: 12px;
+}
+
+.mobile-block-title {
+  margin: 0;
+  color: #a19064;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.mobile-block-lead {
+  margin: -4px 0 4px;
+  color: #4a5a52;
+  font-size: 14px;
+  line-height: 1.45;
 }
 
 .mobile-actions {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 12px;
+  gap: 10px;
+}
+
+.mobile-actions .header-btn-buy {
+  grid-column: 1 / -1;
 }
 
 .mobile-actions .header-btn {
@@ -440,39 +515,102 @@
   padding: 0 12px;
 }
 
-.mobile-section-button {
+.mobile-sections {
+  display: grid;
+  gap: 8px;
+}
+
+.mobile-section {
+  overflow: hidden;
+  border: 1px solid #e1e8e5;
+  background: #f7f9f7;
+}
+
+.mobile-section-button,
+.mobile-group-button {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 12px;
   width: 100%;
-  min-height: 56px;
-  padding: 0;
   border: 0;
-  border-bottom: 1px solid #e1e8e5;
   background: transparent;
   color: #111a17;
-  font-size: 17px;
-  font-weight: 600;
   text-align: left;
   cursor: pointer;
 }
 
-.mobile-section-button svg {
+.mobile-section-button {
+  min-height: 56px;
+  padding: 0 16px;
+  background: #fff;
+  color: #053524;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.mobile-section-button svg,
+.mobile-group-button svg {
   width: 18px;
   height: 18px;
+  flex: none;
   transition: transform 150ms ease-out;
 }
 
-.mobile-section.is-open .mobile-section-button svg {
+.mobile-section.is-open .mobile-section-button svg,
+.mobile-group.is-open .mobile-group-button svg {
   transform: rotate(180deg);
 }
 
 .mobile-section-panel {
   display: flex;
   flex-direction: column;
-  margin-left: 8px;
-  padding-left: 12px;
-  border-left: 2px solid #a19064;
+  gap: 6px;
+  padding: 8px 10px 12px;
+  border-top: 1px solid #e1e8e5;
+}
+
+.mobile-overview {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 46px;
+  margin-bottom: 4px;
+  padding: 0 12px;
+  border: 1px solid rgba(161, 144, 100, 0.35);
+  background: rgba(161, 144, 100, 0.1);
+  color: #053524;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.mobile-overview svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+
+.mobile-group {
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid #e8eeeb;
+}
+
+.mobile-group-button {
+  min-height: 48px;
+  padding: 0 14px;
+  color: #16302a;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.mobile-group-panel {
+  display: flex;
+  flex-direction: column;
+  padding: 0 6px 8px 14px;
+  border-top: 1px solid #eef2f0;
 }
 
 .mobile-link,
@@ -481,40 +619,74 @@
   align-items: center;
   min-height: 44px;
   color: #16302a;
-  font-size: 16px;
+  font-size: 15px;
   text-decoration: none;
 }
 
+.mobile-link {
+  padding-right: 8px;
+}
+
 .mobile-link.is-strong {
-  font-weight: 600;
+  font-weight: 700;
+  color: #053524;
+}
+
+.mobile-link[aria-current='page'] {
+  font-weight: 700;
+  color: #002b26;
+}
+
+@media (max-width: 1180px) {
+  .mega-groups-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 980px) {
+  .mega-groups-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 .mobile-company {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1fr;
+  gap: 0;
+  border: 1px solid #e1e8e5;
+  background: #fff;
 }
 
 .mobile-company-link {
-  color: #3f504b;
+  min-height: 48px;
+  padding: 0 16px;
+  color: #16302a;
+  font-size: 15px;
+  font-weight: 600;
+  border-bottom: 1px solid #eef2f0;
+}
+
+.mobile-company-link:last-child {
+  border-bottom: 0;
 }
 
 .mobile-company-link[aria-current='page'] {
-  font-weight: 600;
+  font-weight: 700;
   color: #002b26;
-  text-decoration: underline;
-  text-decoration-color: #002b26;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 4px;
+  background: #f3f7f4;
 }
 
 .mobile-portal {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  min-height: 44px;
+  min-height: 48px;
+  padding: 0 16px;
+  border: 1px solid rgba(14, 74, 51, 0.18);
+  background: #eaf3ee;
   color: #0e4a33;
-  font-size: 16px;
-  font-weight: 600;
+  font-size: 15px;
+  font-weight: 700;
   text-decoration: none;
 }
 
@@ -526,10 +698,20 @@
 .mobile-reach {
   display: flex;
   flex-direction: column;
+  gap: 2px;
   padding: 16px 18px;
   background: #a19064;
   color: #002b26;
   border-radius: 12px;
+}
+
+.mobile-reach-label {
+  margin: 0 0 8px;
+  color: rgba(0, 43, 38, 0.72);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
 }
 
 .mobile-reach a {
@@ -600,6 +782,10 @@
   .main-nav {
     gap: 18px;
   }
+
+  .main-actions .header-btn-claim {
+    display: none;
+  }
 }
 
 @media (max-width: 359px) {
@@ -617,6 +803,7 @@
   .header-btn,
   .mobile-menu,
   .mobile-section-button svg,
+  .mobile-group-button svg,
   .topbar-slot {
     transition: none;
   }
@@ -637,8 +824,8 @@ html {
   padding-top: 48px !important;
 }
 
+/* Header spacer already clears the fixed navbar — do not add a second offset. */
 .faqs-section,
-.team-section,
 .report-claim-section,
 .careers-page-section,
 .group-life-insurance-page,
@@ -683,8 +870,14 @@ html {
 .forms-page,
 .life-insurance-overview-page,
 .general-insurance-overview-page,
-.cp-help,
+.gio-page,
 .service-providers-section,
+.team-page,
+.about-page,
+.contact-page,
+.branches-page,
+.faqs-page,
+.service-providers-page,
 .route-main.inner-route .branches-section {
-  padding-top: 48px !important;
+  padding-top: 0 !important;
 }

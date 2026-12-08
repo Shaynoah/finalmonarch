@@ -22,7 +22,6 @@ import {
   nextShown,
   selectFeatured,
   shareLinks,
-  showHelpBand,
 } from './blogView.ts'
 
 const draft = (overrides: Partial<Post> = {}): Post => ({
@@ -127,6 +126,20 @@ Draft body.
   assert.throws(() => parsePostFile(raw, 'cover-test', productIds), /coverAlt/)
 })
 
+test('a beside photo keeps the paragraphs that follow it', () => {
+  const blocks = parseBlocks(`![The trophy](/blog/trophy.webp)
+Caption: The cup.
+Frame: beside
+
+The words beside it.
+`)
+  const image = blocks[0]
+  assert.equal(image.type, 'image')
+  assert.equal(image.type === 'image' ? image.frame : '', 'beside')
+  assert.equal(image.type === 'image' ? image.caption : '', 'The cup.')
+  assert.equal(blocks[1].type, 'p')
+})
+
 test('the body blocks used by the article layout can be read', () => {
   const blocks = parseBlocks(`Draft line.
 
@@ -148,45 +161,46 @@ Caption: A caption.
   assert.equal(image && image.type === 'image' ? image.caption : '', 'A caption.')
 })
 
-test('the sample posts are drafts with the agreed topics', () => {
+test('the published posts are the real stories', () => {
   const dir = path.resolve('content/blog')
   const files = fs.readdirSync(dir).filter((file) => file.endsWith('.md') && file !== 'README.md')
   const posts = files.map((file) =>
     parsePostFile(fs.readFileSync(path.join(dir, file), 'utf8'), file.replace(/\.md$/, ''), productIds),
   )
 
-  assert.equal(posts.length, 6)
-  assert.equal(posts.every((post) => post.status === 'draft'), true)
+  const published = posts.filter((post) => post.status === 'published')
+  assert.equal(posts.filter((post) => post.status === 'draft').length, 0)
+  assert.equal(published.length, 4)
   assert.equal(posts.every((post) => post.summary.length <= 150), true)
-  assert.equal(posts.every((post) => post.body.startsWith('Draft: final article to come.')), true)
   assert.equal(posts.every((post) => post.readingTime >= 1), true)
-  assert.equal(posts.filter((post) => post.featured).length, 1)
-
-  const listed = queryPosts(posts, { production: false })
-  assert.equal(listed[0].slug, 'find-the-right-cover-faster')
-  assert.equal(listed[0].topic, 'Company news')
-  assert.equal(queryPosts(posts, { production: true }).length, 0)
-
-  const guides = posts.filter((post) => post.topic === 'Guides')
-  assert.equal(guides.length, 5)
-  assert.equal(
-    guides.every((post) => post.takeaways && post.takeaways.length >= 2 && post.takeaways.length <= 4),
-    true,
+  assert.deepEqual(
+    published.filter((post) => post.featured).map((post) => post.slug),
+    ['innovation-that-earns-trust-cio100-awards-2026'],
   )
   assert.deepEqual(
-    guides.map((post) => post.product).sort(),
-    ['fire-loss-of-profit', 'life-insurance', 'motorcycle', 'private-motor', undefined].sort(),
+    queryPosts(posts, { production: true }).map((post) => post.slug),
+    [
+      'innovation-that-earns-trust-cio100-awards-2026',
+      'beyond-the-policy-making-insurance-matter',
+      'care-goes-beyond-what-we-give',
+      'second-runner-up-insurtech-forum-nairobi',
+    ],
   )
 
-  const accident = posts.find((post) => post.slug === 'first-hour-after-a-road-accident')
-  assert.ok(accident)
+  const award = posts.find((post) => post.slug === 'second-runner-up-insurtech-forum-nairobi')
+  assert.ok(award)
+  assert.equal(award.date, '2026-06-18')
   assert.deepEqual(
-    queryRelated(posts, accident, 3, { production: false }).map((post) => post.topic),
-    ['Guides', 'Guides', 'Guides'],
+    queryRelated(posts, award, 3, { production: true }).map((post) => post.slug),
+    [
+      'innovation-that-earns-trust-cio100-awards-2026',
+      'beyond-the-policy-making-insurance-matter',
+      'care-goes-beyond-what-we-give',
+    ],
   )
 })
 
-test('the blog page uses the topic in the address, pages of 9, and the help band on All and Guides', () => {
+test('the blog page uses the topic in the address and pages of 9', () => {
   const posts = [
     draft({ slug: 'news', topic: 'Company news', date: '2026-11-05', featured: true, status: 'published' }),
     ...Array.from({ length: 10 }, (_, index) =>
@@ -204,11 +218,6 @@ test('the blog page uses the topic in the address, pages of 9, and the help band
   assert.equal(gridPosts(queryPosts(posts, { production: true, topic: 'Guides' }), 'Guides').length, 10)
   assert.equal(nextShown(9, 24), 18)
   assert.equal(nextShown(18, 24), 24)
-  assert.equal(showHelpBand(null), true)
-  assert.equal(showHelpBand('Guides'), true)
-  assert.equal(showHelpBand('Community'), false)
-  assert.equal(showHelpBand('Company news'), false)
-  assert.equal(showHelpBand('Customer stories'), false)
   assert.equal(topicFromParam('community'), 'Community')
   assert.equal(emptyTopicCopy('Community').title, 'No community posts yet')
 })

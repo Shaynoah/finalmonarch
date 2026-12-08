@@ -1,0 +1,329 @@
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.cookie-banner-wrap {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  z-index: 9000;
+  display: flex;
+  justify-content: center;
+  padding: 0 16px;
+  pointer-events: none;
+}
+
+.cookie-banner {
+  pointer-events: auto;
+  width: min(960px, 100%);
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 12px 40px rgba(17, 35, 29, 0.18);
+  padding: 18px 20px 16px;
+  color: #17231d;
+}
+
+.cookie-banner p {
+  margin: 0 0 14px;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.cookie-banner a {
+  color: #0e4a33;
+  font-weight: 700;
+}
+
+.cookie-banner-actions,
+.cookie-dialog-actions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.cookie-btn {
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 10px;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.cookie-btn:focus-visible,
+.cookie-switch:focus-visible,
+.cookie-banner a:focus-visible,
+.cookie-policy a:focus-visible,
+.cp-map-consent button:focus-visible {
+  outline: 2px solid #0e4a33;
+  outline-offset: 2px;
+}
+
+.cookie-btn-solid {
+  background: #0e4a33;
+  color: #fff;
+  border: 1.5px solid #0e4a33;
+}
+
+.cookie-btn-solid:hover { background: #083828; }
+
+.cookie-btn-line {
+  background: #fff;
+  color: #0e4a33;
+  border: 1.5px solid #0e4a33;
+}
+
+.cookie-btn-line:hover { background: #f3f7f5; }
+
+.cookie-dialog-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(17, 35, 29, 0.48);
+}
+
+.cookie-dialog {
+  width: min(560px, 100%);
+  max-height: min(640px, calc(100dvh - 40px));
+  overflow: auto;
+  background: #fff;
+  border-radius: 16px;
+  padding: 22px 22px 18px;
+  box-shadow: 0 16px 48px rgba(17, 35, 29, 0.22);
+  color: #17231d;
+}
+
+.cookie-dialog h2 {
+  margin: 0 0 8px;
+  color: #0e4a33;
+  font-size: 1.45rem;
+}
+
+.cookie-dialog-lead {
+  margin: 0 0 16px;
+  line-height: 1.5;
+}
+
+.cookie-switches {
+  list-style: none;
+  margin: 0 0 18px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.cookie-switches li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: center;
+}
+
+.cookie-switches p {
+  margin: 0;
+  font-weight: 700;
+}
+
+.cookie-switches span {
+  display: block;
+  margin-top: 2px;
+  color: #3c4f46;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.cookie-switch {
+  position: relative;
+  width: 48px;
+  height: 28px;
+  border: 0;
+  border-radius: 999px;
+  background: #c9d4ce;
+  padding: 0;
+  cursor: pointer;
+}
+
+.cookie-switch.is-on { background: #0e4a33; }
+.cookie-switch:disabled { cursor: not-allowed; opacity: 1; }
+
+.cookie-switch-knob {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform 0.15s ease;
+}
+
+.cookie-switch.is-on .cookie-switch-knob { transform: translateX(20px); }
+
+.cookie-policy {
+  padding: 48px 0;
+  background: linear-gradient(180deg, #f6fbf8 0%, #ffffff 45%);
+  color: #17231d;
+}
+
+.cookie-policy-wrap { max-width: 980px; }
+
+.cookie-policy-hero {
+  background: linear-gradient(135deg, #11422e 0%, #0f5f43 100%);
+  color: #fff;
+  border-radius: 14px;
+  padding: 1.5rem 1.3rem;
+  margin-bottom: 1rem;
+}
+
+.cookie-policy-hero h1 {
+  margin: 0 0 0.35rem;
+  font-size: 2rem;
+  font-weight: 800;
+}
+
+.cookie-policy-hero p { margin: 0; line-height: 1.6; }
+
+.cookie-policy-card {
+  background: #fff;
+  border: 1px solid #dfe7e2;
+  border-radius: 12px;
+  padding: 1.1rem 1.2rem;
+  margin-bottom: 1rem;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+}
+
+.cookie-policy-card h2 {
+  margin: 0 0 0.7rem;
+  color: #11422e;
+}
+
+.cookie-policy-card p {
+  margin: 0 0 0.75rem;
+  line-height: 1.7;
+}
+
+.cookie-policy-card a { color: #0e4a33; font-weight: 700; }
+
+.cookie-table-wrap { overflow-x: auto; }
+
+.cookie-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.cookie-table th,
+.cookie-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid #e4ece8;
+  text-align: left;
+  vertical-align: top;
+}
+
+.cookie-table th {
+  color: #0e4a33;
+  font-size: 13px;
+}
+
+.cookie-policy-steps {
+  margin: 0;
+  padding-left: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  line-height: 1.65;
+}
+
+.cookie-table-provider {
+  display: block;
+  margin-top: 2px;
+  color: #3c4f46;
+  font-size: 13px;
+}
+
+.cookie-policy-note {
+  margin: 0.8rem 0 0;
+  color: #3c4f46;
+  font-size: 14px;
+}
+
+.cookie-policy-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.cookie-policy-list li {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.cookie-policy-list span { color: #3c4f46; font-size: 14px; }
+
+.cp-map-consent {
+  width: 100%;
+  min-height: 480px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 36px 20px 28px;
+  background: #e6ede9;
+}
+
+.cp-map-consent-card {
+  width: min(420px, 100%);
+  background: #fff;
+  border-radius: 12px;
+  padding: 16px 16px 14px;
+  text-align: center;
+  box-shadow: 0 8px 24px rgba(17, 35, 29, 0.08);
+}
+
+.cp-map-consent-card p {
+  margin: 0 0 12px;
+  color: #17231d;
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+.cp-map-consent-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+body.cookie-banner-open {
+  padding-bottom: var(--cookie-banner-offset, 0px);
+}
+
+body.cookie-banner-open .floating-chat-container {
+  bottom: calc(30px + var(--cookie-banner-offset, 0px));
+}
+
+@media (max-width: 720px) {
+  .cookie-banner-actions,
+  .cookie-dialog-actions,
+  .cp-map-consent-actions {
+    grid-template-columns: 1fr;
+  }
+}

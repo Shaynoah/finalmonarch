@@ -12,7 +12,7 @@ const Reviews = () => {
       name: 'Sarah Mwangi',
       role: 'Business Owner',
       rating: 5,
-      text: 'Monarch Insurance handled my claim incredibly fast. Their resolution speed is top-tier, and they truly value their clients\' time. Highly recommend!',
+      text: 'The Monarch Insurance handled my claim incredibly fast. Their resolution speed is top-tier, and they truly value their clients\' time. Highly recommend!',
       image: '👩‍💼'
     },
     {

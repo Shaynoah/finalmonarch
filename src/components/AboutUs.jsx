@@ -1,213 +1,270 @@
-import React, { useState, useEffect, useRef } from 'react'
+import { useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
+import './about.css'
 
-const AboutUs = () => {
-  const [isVisible, setIsVisible] = useState(false)
-  const sectionRefs = useRef([])
-
-  const coreValues = [
-    { 
-      icon: (
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
-          <circle cx="12" cy="7" r="4"/>
-        </svg>
-      ),
-      label: 'Professionalism',
-      description: 'We are committed to upholding the highest standards of professionalism in all our business engagements, guided by principles of integrity, accountability, and Good Corporate Governance.'
-    },
-    { 
-      icon: (
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-          <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
-        </svg>
-      ),
-      label: 'Quality Customer Care',
-      description: 'We are dedicated to delivering service excellence that consistently exceeds our customers\' expectations, through responsiveness, reliability, and a customer-centric approach'
-    },
-    { 
-      icon: (
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-          <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
-          <polyline points="22 4 12 14.01 9 11.01"/>
-        </svg>
-      ),
-      label: 'Accountability',
-      description: 'We value integrity and are committed to be responsible managers of resources and risks entrusted to us by our Clients and Shareholders in order to give a fair return for their investments.'
-    },
-    { 
-      icon: (
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-          <circle cx="12" cy="12" r="10"/>
-          <path d="M12 6v6l4 2"/>
-        </svg>
-      ),
-      label: 'Recognition & Respect for Diversity & the Individual',
-      description: 'We are committed to upholding dignity and respect for every individual, recognizing the unique contributions of our employees and rewarding performance fairly. We foster a culture of inclusivity and mutual respect, embracing diversity across age, culture, race, religion, and gender.'
-    },
-    { 
-      icon: (
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-          <circle cx="12" cy="12" r="10"/>
-          <line x1="2" y1="12" x2="22" y2="12"/>
-          <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
-        </svg>
-      ),
-      label: 'Social Responsibility',
-      description: 'We are committed to being a socially responsible organization, conducting our business in a manner that preserves the environment, supports social and economic development, and contributes meaningfully to national progress.'
-    },
-    { 
-      icon: (
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-          <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
-          <circle cx="9" cy="7" r="4"/>
-          <path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>
-        </svg>
-      ),
-      label: 'Teamwork and Collaboration',
-      description: 'We foster a spirit of teamwork and collaboration across all levels of the organization, recognizing that shared goals and collective effort drive our success.'
-    }
-  ]
-
-  useEffect(() => {
-    setIsVisible(true)
-    
-    // Intersection Observer for scroll animations
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('animate-in')
-          }
-        })
-      },
-      { threshold: 0.1, rootMargin: '0px 0px -100px 0px' }
-    )
-
-    sectionRefs.current.forEach((ref) => {
-      if (ref) observer.observe(ref)
-    })
-
-    return () => {
-      sectionRefs.current.forEach((ref) => {
-        if (ref) observer.unobserve(ref)
-      })
-    }
-  }, [])
-
+function Glyph({ children }) {
   return (
-    <section id="about" className="about-section-modern">
-      <div className="container">
-        {/* Hero Section */}
-        <div className="about-hero-section">
-          <div className="about-hero-content">
-            <div className="about-intro-text">
-              {/* <p className="about-founding-text">
-                Founded in 1979, Monarch is an Insurance powerhouse that prides itself.
-              </p> */}
-            </div>
-            
-            <h1 className="about-main-heading">
-              <span className="heading-line-1">Protecting You</span>
-              <span className="heading-line-2">Is Our Business</span>
-            </h1>
-            
-            <p className="about-description-text">
-            For over 45 years, Monarch Insurance Company Limited has carved a niche as a
-trusted composite insurer, offering exceptional underwriting services in both
-General and Life Insurance. Our consistent growth is anchored in innovative,
-tailor-made solutions designed to meet the diverse needs of our clients. With a
-shareholders’ equity of Kshs. 600 million and an asset base exceeding Kshs. 2
-billion, Monarch Insurance stands out for its financial strength, stability, and
-unwavering commitment to service excellence.
-            </p>
-          </div>
-        </div>
-
-        {/* Mission, Vision & Core Values Section */}
-        <div className="about-mv-values-section">
-          {/* Mission & Vision */}
-          <div className="mission-vision-container">
-            <div 
-              className="mission-card"
-              ref={(el) => (sectionRefs.current[0] = el)}
-            >
-              <div className="mv-header-inline">
-                <div className="mv-icon-wrapper">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                    <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
-                    <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
-                    <line x1="12" y1="22.08" x2="12" y2="12"/>
-                  </svg>
-                </div>
-                <h2 className="mv-title">Our Mission</h2>
-              </div>
-              <p className="mv-description">
-                A one Stop provider for innovative, unique, and affordable products and services 
-                that exceed our customers' expectations
-              </p>
-            </div>
-
-            <div 
-              className="vision-card"
-              ref={(el) => (sectionRefs.current[1] = el)}
-            >
-              <div className="mv-header-inline">
-                <div className="mv-icon-wrapper">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
-                    <circle cx="12" cy="12" r="3"/>
-                  </svg>
-                </div>
-                <h2 className="mv-title">Our Vision</h2>
-              </div>
-              <p className="mv-description">
-                To be a World Class Insurer of Choice
-              </p>
-            </div>
-          </div>
-
-          {/* Core Values */}
-          <div 
-            className="core-values-section"
-            ref={(el) => (sectionRefs.current[2] = el)}
-          >
-            <div className="values-header">
-              <h2 className="values-title">Our Core Values</h2>
-            </div>
-            
-            <div className="values-grid">
-              {coreValues.map((value, index) => (
-                <div 
-                  key={index} 
-                  className="value-card"
-                >
-                  <div className="value-header-inline">
-                    <div className="value-icon">
-                      {value.icon}
-                    </div>
-                    <h3 className="value-label">{value.label}</h3>
-                  </div>
-                  <p className="value-description">{value.description}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-
-        {/* Meet Our Team Button */}
-        <div className="about-team-button-section">
-          <Link to="/team" className="btn-meet-team">
-            <span>Meet Our Team</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-              <line x1="5" y1="12" x2="19" y2="12"/>
-              <polyline points="12 5 19 12 12 19"/>
-            </svg>
-          </Link>
-        </div>
-      </div>
-    </section>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      {children}
+    </svg>
   )
 }
 
-export default AboutUs
+const values = [
+  {
+    label: 'Professionalism',
+    icon: (
+      <>
+        <path d="M8 14.2 4.8 11.4a1.7 1.7 0 0 1 0-2.4L8 5.6" />
+        <path d="M16 14.2 19.2 11.4a1.7 1.7 0 0 0 0-2.4L16 5.6" />
+        <path d="M8.2 13.2h7.6" />
+        <path d="M9 16.2c.8.9 1.8 1.4 3 1.4s2.2-.5 3-1.4" />
+        <path d="M4.5 17.4c1.4-1 2.8-1.5 4.4-1.5" />
+        <path d="M19.5 17.4c-1.4-1-2.8-1.5-4.4-1.5" />
+      </>
+    ),
+  },
+  {
+    label: 'Quality Customer Care',
+    icon: (
+      <>
+        <circle cx="8" cy="8" r="2" />
+        <circle cx="16" cy="8" r="2" />
+        <path d="M4.2 18.2a3.4 3.4 0 0 1 3.4-3.2h.8" />
+        <path d="M19.8 18.2a3.4 3.4 0 0 0-3.4-3.2h-.8" />
+        <path d="M9.2 18.2a2.8 2.8 0 0 1 5.6 0" />
+      </>
+    ),
+  },
+  {
+    label: 'Accountability',
+    icon: (
+      <path d="M12 3.2 5.4 6.1v5.4c0 3.8 2.6 6.4 6.6 7.8 4-1.4 6.6-4 6.6-7.8V6.1L12 3.2z" />
+    ),
+  },
+  {
+    label: 'Teamwork',
+    icon: (
+      <>
+        <circle cx="12" cy="6.2" r="2" />
+        <circle cx="5.4" cy="8.2" r="1.55" />
+        <circle cx="18.6" cy="8.2" r="1.55" />
+        <path d="M8.4 19.2c0-2.1 1.6-3.4 3.6-3.4s3.6 1.3 3.6 3.4" />
+        <path d="M3.2 19.2c.3-1.7 1.3-2.8 2.8-3" />
+        <path d="M20.8 19.2c-.3-1.7-1.3-2.8-2.8-3" />
+      </>
+    ),
+  },
+  {
+    label: 'Integrity',
+    icon: (
+      <>
+        <path d="M12 3.2v15.2" />
+        <path d="M7.2 19.6h9.6" />
+        <path d="M4.8 7.2h14.4" />
+        <path d="M4.8 7.2 2.8 13a3.1 3.1 0 0 0 4 0L4.8 7.2z" />
+        <path d="M19.2 7.2 17.2 13a3.1 3.1 0 0 0 4 0l-2-5.8z" />
+      </>
+    ),
+  },
+]
+
+function useReveal(ref) {
+  useEffect(() => {
+    const node = ref.current
+    if (!node) return undefined
+    const nodes = node.querySelectorAll('.ab-reveal')
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      nodes.forEach((item) => item.classList.add('is-in'))
+      return undefined
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) entry.target.classList.add('is-in')
+        })
+      },
+      { threshold: 0.16 },
+    )
+    nodes.forEach((item) => observer.observe(item))
+    return () => observer.disconnect()
+  }, [ref])
+}
+
+const masks = {
+  hero: {
+    clip: 'M0.22,0 C0,0.36 0,0.64 0.22,1 L1,1 L1,0 Z',
+    edge: 'M22,0 C0,36 0,64 22,100',
+  },
+  mission: {
+    clip: 'M0.12,0 C0.26,0.34 0.26,0.66 0.12,1 L1,1 L1,0 Z',
+    edge: 'M12,0 C26,34 26,66 12,100',
+  },
+  vision: {
+    clip: 'M0.28,0 C0.16,0.34 0.16,0.66 0.28,1 L1,1 L1,0 Z',
+    edge: 'M28,0 C16,34 16,66 28,100',
+  },
+  partner: {
+    clip: 'M0.3,0 C0.02,0.32 0.08,0.7 0.22,1 L1,1 L1,0 Z',
+    edge: 'M30,0 C2,32 8,70 22,100',
+  },
+  partnerSoft: {
+    clip: 'M0,0.07 C0.32,0 0.68,0 1,0.05 L1,1 L0,1 Z',
+    edge: 'M0,7 C32,0 68,0 100,5',
+  },
+}
+
+function PhotoMask({ src, alt, position, variant }) {
+  const mask = masks[variant]
+  return (
+    <div className="ab-photo-wrap">
+      <div className={`ab-photo ab-photo-${variant}`}>
+        <img src={src} alt={alt} style={{ objectPosition: position }} />
+        <span className="ab-photo-fade" aria-hidden="true" />
+      </div>
+      <svg className="ab-photo-edge" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        <path d={mask.edge} />
+      </svg>
+    </div>
+  )
+}
+
+export default function AboutUs() {
+  const pageRef = useRef(null)
+  useReveal(pageRef)
+
+  return (
+    <div className="ab-page" ref={pageRef}>
+      <svg className="ab-clip-defs" width="0" height="0" aria-hidden="true">
+        <defs>
+          {Object.entries(masks).map(([name, mask]) => (
+            <clipPath id={`ab-clip-${name}`} key={name} clipPathUnits="objectBoundingBox">
+              <path d={mask.clip} />
+            </clipPath>
+          ))}
+        </defs>
+      </svg>
+      <section className="ab-hero" aria-labelledby="about-heading">
+        <img
+          className="ab-hero-bg"
+          src="https://res.cloudinary.com/diozv0xm2/image/upload/q_auto/f_auto/v1795766254/Golden-Hour_Cityscape_with_Greenery_r8fnyi.png"
+          alt=""
+          aria-hidden="true"
+          loading="eager"
+        />
+        <div className="ab-hero-shade" aria-hidden="true" />
+        <div className="ab-wrap ab-hero-grid ab-reveal">
+          <div className="ab-hero-copy">
+            <p className="ab-eyebrow">About The Monarch Insurance</p>
+            <h1 id="about-heading">
+              <span className="ab-line-green">Protecting You</span>
+              <span className="ab-line-brown">Is Our Business</span>
+            </h1>
+            <p>
+              For over 45 years, The Monarch Insurance Company Limited has carved a niche as a trusted composite insurer, offering exceptional underwriting services in both General and Life Insurance.
+            </p>
+          </div>
+        </div>
+        <svg className="ab-wave" viewBox="0 0 1440 56" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 22C320 10 640 30 960 18C1200 10 1340 16 1440 12V56H0Z" />
+          <path className="ab-wave-line" vectorEffect="non-scaling-stroke" d="M0 16C320 4 640 24 960 12C1200 4 1340 10 1440 6" />
+        </svg>
+      </section>
+
+      <section className="ab-purpose" aria-label="Mission and vision">
+        <div className="ab-wrap">
+          <div className="ab-purpose-grid">
+            <article className="ab-purpose-panel ab-purpose-mission ab-reveal">
+              <img
+                className="ab-purpose-media"
+                src="https://res.cloudinary.com/diozv0xm2/image/upload/q_auto/f_auto/v1795766705/Joyful_Family_Portrait_in_the_Park_vn6j3m.png"
+                alt="A joyful family portrait in the park"
+                loading="lazy"
+              />
+              <div className="ab-purpose-shade" aria-hidden="true" />
+              <div className="ab-purpose-body">
+                <h3>Our Mission</h3>
+                <p>
+                  A one Stop provider for innovative, unique, and affordable products and services that exceed our customers' expectations.
+                </p>
+              </div>
+            </article>
+
+            <article className="ab-purpose-panel ab-purpose-vision ab-reveal">
+              <img
+                className="ab-purpose-media"
+                src="https://res.cloudinary.com/diozv0xm2/image/upload/q_auto/f_auto/v1795766701/Golden_Sunrise_Mountain_Road_woepdz.png"
+                alt="A golden sunrise over a mountain road"
+                loading="lazy"
+              />
+              <div className="ab-purpose-shade" aria-hidden="true" />
+              <div className="ab-purpose-body">
+                <h3>Our Vision</h3>
+                <p>To be a World Class Insurer of Choice.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section className="ab-values" aria-labelledby="about-values">
+        <div className="ab-wrap">
+          <header className="ab-values-head ab-reveal">
+            <h2 id="about-values">Our Core Values</h2>
+            <span className="ab-values-rule" aria-hidden="true" />
+          </header>
+          <ul className="ab-values-row ab-reveal">
+            {values.map((value, index) => (
+              <li key={value.label} style={{ '--ab-step': index }}>
+                <span className="ab-orb" aria-hidden="true">
+                  <Glyph>{value.icon}</Glyph>
+                </span>
+                <span className="ab-values-index" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+                <span className="ab-values-label">{value.label}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="ab-leaders" aria-labelledby="about-leaders">
+        <div className="ab-wrap ab-leaders-grid ab-reveal">
+          <div className="ab-leaders-copy">
+            <h2 id="about-leaders">Meet our leadership</h2>
+            <p>The board and senior management who guide The Monarch Insurance.</p>
+            <Link className="ab-leaders-more" to="/team">
+              Meet the team
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="ab-close" aria-labelledby="about-partner">
+        <div className="ab-wrap ab-close-row ab-reveal">
+          <div className="ab-close-copy">
+            <h2 id="about-partner">Partner with a Trusted Insurer</h2>
+            <p>Experience stability, service excellence and innovative insurance solutions tailored to your needs.</p>
+            <Link className="ab-btn" to="/contact">
+              Contact Us
+              <Glyph>
+                <path d="M5 12h14M13 6l6 6-6 6" />
+              </Glyph>
+            </Link>
+          </div>
+        </div>
+        <svg className="ab-close-accent" viewBox="0 0 520 56" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 36C110 34 170 10 270 16C390 24 460 48 520 56H0Z" />
+          <path className="ab-close-accent-line" vectorEffect="non-scaling-stroke" d="M0 31C110 29 170 5 270 11C390 19 460 43 520 51" />
+        </svg>
+        <div className="ab-close-photo">
+          <PhotoMask
+            src="https://res.cloudinary.com/diozv0xm2/image/upload/q_auto/f_auto/v1795767693/Professional_Handshake_in_Modern_Office_xy7un8.png"
+            alt="A professional handshake in a modern office"
+            position="center 42%"
+            variant="partner"
+          />
+        </div>
+      </section>
+    </div>
+  )
+}

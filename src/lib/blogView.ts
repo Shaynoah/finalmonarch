@@ -7,10 +7,6 @@ export function topicHref(topic: Topic | null) {
   return `/blog?topic=${TOPIC_SLUG[topic]}`
 }
 
-export function showHelpBand(topic: Topic | null) {
-  return topic === null || topic === 'Guides'
-}
-
 export function emptyTopicCopy(topic: Topic) {
   return {
     title: `No ${topic.toLowerCase()} posts yet`,

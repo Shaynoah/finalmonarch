@@ -1,23 +1,23 @@
-import React from 'react'
-import Hero from '../components/Hero'
-import Insurance from '../components/Insurance'
-import WhyChooseUs from '../components/WhyChooseUs'
-import ProtectSection from '../components/ProtectSection'
-import Reviews from '../components/Reviews'
-import CTA from '../components/CTA'
 import Footer from '../components/Footer'
+import HeroCarousel from '../components/home/HeroCarousel'
+import InsuranceSearch from '../components/home/InsuranceSearch'
+import ProductGrid from '../components/home/ProductGrid'
+import StatisticsBand from '../components/home/StatisticsBand'
+import LatestNews from '../components/home/LatestNews'
+import '../components/home/home.css'
 
 const Home = () => {
   return (
-    <>
-      <Hero />
-      <ProtectSection />
-      <Insurance />
-      <WhyChooseUs />
-      <Reviews />
-      <CTA />
+    <div className="mh">
+      <HeroCarousel />
+      <div className="mh-assist">
+        <InsuranceSearch />
+      </div>
+      <ProductGrid />
+      <StatisticsBand />
+      <LatestNews />
       <Footer />
-    </>
+    </div>
   )
 }
 

@@ -1,8 +1,9 @@
 import React from 'react'
 import { useLocation } from 'react-router-dom'
 import domesticPackageForm from '../forms/Domestic-Package-Proposal-Form.pdf'
+import { homePersonalCoverMedia } from '../data/homePersonalCoverMedia'
 
-const domeImage = 'https://res.cloudinary.com/diozv0xm2/image/upload/q_auto/f_auto/v1776343492/dome_iovjhn.png'
+const domeImage = homePersonalCoverMedia.home
 
 const DomesticPackage = () => {
   const location = useLocation()

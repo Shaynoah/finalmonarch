@@ -9,7 +9,7 @@
     "build": "npm run generate:sitemap && vite build && react-snap",
     "build:netlify": "npm run generate:sitemap && vite build",
     "preview": "vite preview",
-    "test": "node --experimental-strip-types --test src/lib/openStatus.test.ts src/lib/blog.test.ts"
+    "test": "node --experimental-strip-types --test src/lib/openStatus.test.ts src/lib/blog.test.ts src/lib/consent.test.ts"
   },
   "dependencies": {
     "@marsidev/react-turnstile": "^1.5.1",
@@ -32,6 +32,8 @@
     "include": [
       "/",
       "/blog",
+      "/blog/care-goes-beyond-what-we-give",
+      "/blog/second-runner-up-insurtech-forum-nairobi",
       "/contact",
       "/group-life-insurance",
       "/group-retirement-benefit-schemes",

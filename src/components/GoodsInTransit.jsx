@@ -2,7 +2,9 @@ import React from 'react'
 import { useLocation } from 'react-router-dom'
 import goodsInTransitForm from '../forms/Goods-In-Transit-Proposal-Form.pdf'
 
-const transit2Image = 'https://res.cloudinary.com/diozv0xm2/image/upload/q_auto/f_auto/v1776416294/transit2-C-pWFbBF_iadlrq.png'
+import { businessCoverMedia } from '../data/businessCoverMedia'
+
+const transit2Image = businessCoverMedia.cargo
 
 const GoodsInTransit = () => {
   const location = useLocation()

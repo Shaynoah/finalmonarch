@@ -1,5 +1,8 @@
 import React from 'react'
 import contractorsAllRisksForm from '../forms/CONTRACTORS-ALL-RISKS-INSURANCE-PROPOSAL-FORM.pdf'
+import { businessCoverMedia } from '../data/businessCoverMedia'
+
+const contractorsImage = businessCoverMedia.engineering
 
 const ContractorsAllRisks = () => {
   return (
@@ -24,6 +27,22 @@ const ContractorsAllRisks = () => {
               <p className="contractors-all-risks-info-description">
                 Provides cover against loss arising out of the erection and installation of machinery plant and steel structures, including physical damage to the contract works, equipment and machinery, and liability for third party bodily injury or property damage arising out of these operations.
               </p>
+            </div>
+          </div>
+
+          <div className="insurance-form-wrapper" style={{ marginTop: '3rem' }}>
+            <div className="insurance-form-image">
+              <img loading="lazy" src={contractorsImage} alt="Construction site protected by contractors all risks insurance in Kenya" />
+            </div>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+              <div style={{ padding: '2rem' }}>
+                <h3 style={{ fontSize: '1.75rem', fontWeight: '700', color: 'var(--black)', marginBottom: '1rem' }}>
+                  Protect Your Contract Works
+                </h3>
+                <p style={{ fontSize: '1.125rem', lineHeight: '1.8', color: 'var(--text-dark)', marginBottom: '1.5rem' }}>
+                  Safeguard contract works, plant and equipment with engineering cover built for construction projects, including third-party liability arising from site operations.
+                </p>
+              </div>
             </div>
           </div>
 

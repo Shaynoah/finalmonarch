@@ -2,7 +2,9 @@ import React from 'react'
 import { useLocation } from 'react-router-dom'
 import workInjuryForm from '../forms/WIBA-PROPOSAL-FORM.pdf'
 
-const workInjuryImage = 'https://res.cloudinary.com/diozv0xm2/image/upload/q_auto/f_auto/v1776416259/workinjury-DcNIHYcW_ahaouh.png'
+import { businessCoverMedia } from '../data/businessCoverMedia'
+
+const workInjuryImage = businessCoverMedia.workplace
 
 const WorkInjury = () => {
   const location = useLocation()
