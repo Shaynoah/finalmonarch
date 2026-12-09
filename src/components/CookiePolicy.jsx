@@ -11,7 +11,7 @@ const CookiePolicy = () => {
     <section className="cookie-policy">
       <div className="container cookie-policy-wrap">
         <header className="cookie-policy-hero">
-          <h1>Cookie policy</h1>
+          <h1>Cookie Policy</h1>
           <p>How The Monarch Insurance uses cookies on this website, and how you can change that choice.</p>
         </header>
 

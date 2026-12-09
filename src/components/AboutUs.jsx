@@ -230,7 +230,7 @@ export default function AboutUs() {
       <section className="ab-leaders" aria-labelledby="about-leaders">
         <div className="ab-wrap ab-leaders-grid ab-reveal">
           <div className="ab-leaders-copy">
-            <h2 id="about-leaders">Meet our leadership</h2>
+            <h2 id="about-leaders">Meet Our Leadership</h2>
             <p>The board and senior management who guide The Monarch Insurance.</p>
             <Link className="ab-leaders-more" to="/team">
               Meet the team

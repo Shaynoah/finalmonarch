@@ -20,6 +20,8 @@ The discussion was particularly relevant as Monarch earned a place among the CIO
 
 ## Technology that stays accountable
 
+![Monarch at the CIO100 Symposium and Awards 2026 in Diani.](https://res.cloudinary.com/diozv0xm2/image/upload/v1796808769/DAY_01-190_3_1_bgzkaz.png)
+
 In insurance, technology is never abstract. It sits at the intersection of customers, capital, claims and compliance. While faster processes and smarter systems create opportunities for better service delivery, innovation must also protect customers, support sound decisions and stand up to scrutiny.
 
 This is the thinking behind Monarch's approach to technology. Across digital channels, data capabilities and emerging Artificial Intelligence applications, the company is guided by a simple principle: innovation must remain accountable. Speed matters. Scale matters. But so does ensuring that the technology behind every decision can be trusted.

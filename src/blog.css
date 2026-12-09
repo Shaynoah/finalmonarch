@@ -491,7 +491,7 @@
 .bl-article-top,
 .bl-takeaways,
 .bl-end-share {
-  width: min(760px, calc(100% - 32px));
+  width: min(1180px, calc(100% - 48px));
   margin-right: auto;
   margin-left: auto;
 }
@@ -519,7 +519,7 @@
 }
 
 .bl-hero {
-  width: min(1040px, calc(100% - 32px));
+  width: min(1180px, calc(100% - 48px));
   margin: 28px auto;
 }
 
@@ -558,7 +558,7 @@
 }
 
 .bl-body {
-  width: min(680px, calc(100% - 32px));
+  width: min(1180px, calc(100% - 48px));
   margin: 28px auto 0;
   color: #16302a;
   font-size: 18px;
@@ -648,7 +648,7 @@
 }
 
 .bl-product {
-  width: min(680px, calc(100% - 32px));
+  width: min(1180px, calc(100% - 48px));
   margin: 32px auto;
   padding: 28px 32px;
   border-radius: 16px;

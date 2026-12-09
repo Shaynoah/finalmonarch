@@ -9787,6 +9787,45 @@ canvas {
 
 .ft-btn-line:hover { background: rgba(255, 255, 255, 0.08); }
 
+.ft-col a.ft-portal-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 16px;
+    padding: 9px 15px;
+    border: 1px solid #c9a363;
+    border-radius: 10px;
+    background: #c9a363;
+    color: #10281f;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1;
+    transition: background-color 180ms ease, border-color 180ms ease, transform 180ms ease;
+}
+
+.ft-col a.ft-portal-btn svg {
+    width: 15px;
+    height: 15px;
+    flex: none;
+    transition: transform 180ms ease;
+}
+
+.ft-col a.ft-portal-btn:hover {
+    background: #d7b57a;
+    border-color: #d7b57a;
+    color: #10281f;
+    transform: translateY(-1px);
+}
+
+.ft-col a.ft-portal-btn:hover svg {
+    transform: translate(1px, -1px);
+}
+
+.ft-col a.ft-portal-btn:focus-visible {
+    outline: 2px solid #c9a363;
+    outline-offset: 3px;
+}
+
 .ft-col h2,
 .ft-reach h2 {
     margin: 0 0 16px;

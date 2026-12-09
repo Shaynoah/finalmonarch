@@ -2,26 +2,30 @@ import { Link } from 'react-router-dom'
 
 function RichText({ text }) {
   const parts = []
-  const pattern = /\[([^\]]+)]\(([^)]+)\)/g
+  const pattern = /\[([^\]]+)]\(([^)]+)\)|\*\*([^*]+)\*\*/g
   let last = 0
   let match = pattern.exec(text)
   let key = 0
   while (match) {
     if (match.index > last) parts.push(text.slice(last, match.index))
-    const label = match[1]
-    const href = match[2]
-    if (href.startsWith('/')) {
-      parts.push(
-        <Link key={key} to={href}>
-          {label}
-        </Link>,
-      )
+    if (match[3] !== undefined) {
+      parts.push(<strong key={key}>{match[3]}</strong>)
     } else {
-      parts.push(
-        <a key={key} href={href} target="_blank" rel="noopener noreferrer">
-          {label}
-        </a>,
-      )
+      const label = match[1]
+      const href = match[2]
+      if (href.startsWith('/')) {
+        parts.push(
+          <Link key={key} to={href}>
+            {label}
+          </Link>,
+        )
+      } else {
+        parts.push(
+          <a key={key} href={href} target="_blank" rel="noopener noreferrer">
+            {label}
+          </a>,
+        )
+      }
     }
     key += 1
     last = match.index + match[0].length
@@ -78,7 +82,7 @@ export default function BlogBody({ blocks }) {
   const nodes = []
   for (let index = 0; index < blocks.length; index += 1) {
     const block = blocks[index]
-    if (block.type === 'image' && block.frame === 'beside') {
+    if (block.type === 'image') {
       const grouped = []
       let cursor = index + 1
       while (cursor < blocks.length && !isSectionBreak(blocks[cursor])) {

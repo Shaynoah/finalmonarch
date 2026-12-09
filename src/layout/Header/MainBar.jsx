@@ -45,10 +45,10 @@ export default function MainBar({ openId, pathname, hash, onToggle, onOpenMobile
             <span>Buy Now</span>
           </a>
           <Link className="header-btn header-btn-claim" to={contact.claimsRoute}>
-            Report a claim
+            Report a Claim
           </Link>
           <a className="header-btn header-btn-quote" href={contact.quotationPortal} target="_blank" rel="noopener noreferrer">
-            Get a quote
+            Get a Quote
           </a>
         </div>
         <button type="button" className="menu-button" aria-label="Open menu" onClick={onOpenMobile}>

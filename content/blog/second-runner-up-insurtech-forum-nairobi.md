@@ -4,14 +4,14 @@ slug: second-runner-up-insurtech-forum-nairobi
 summary: The Monarch Insurance placed second runner-up at the InsurTech Forum Nairobi AI Challenge with an AI governance prototype.
 topic: Company news
 date: 2026-06-18
-cover: /blog/insurtech-stage.webp
+cover: https://res.cloudinary.com/diozv0xm2/image/upload/v1796809051/WhatsApp_Image_2026-11-11_at_09.07.57_fiytax.jpg
 coverAlt: The Monarch Insurance team on stage at the InsurTech Forum Nairobi, receiving the second runner-up trophy.
 status: published
 ---
 
 Innovation in insurance is no longer just about adopting new technologies. It is about finding smarter ways to serve customers, strengthen operations and prepare for an industry that is rapidly evolving.
 
-![A gold trophy for The Monarch Insurance, marked second runner-up at the InsurTech Forum Nairobi 2026 AI Innovation Challenge.](/blog/insurtech-trophy-800.webp)
+![A gold trophy for The Monarch Insurance, marked second runner-up at the InsurTech Forum Nairobi 2026 AI Innovation Challenge.](https://res.cloudinary.com/diozv0xm2/image/upload/v1796809449/WhatsApp_Image_2026-11-11_at_10.24.55_arj7oq.jpg)
 Caption: Second runner-up at the InsurTech Forum Nairobi 2026 AI Innovation Challenge.
 Frame: beside
 
@@ -43,7 +43,7 @@ This thinking aligns with The Monarch Insurance's continued interest in explorin
 
 ## Recognizing the team behind the innovation
 
-![Three The Monarch Insurance colleagues stand together holding the second runner-up trophy.](/blog/insurtech-team.webp)
+![Three The Monarch Insurance colleagues stand together holding the second runner-up trophy.](https://res.cloudinary.com/diozv0xm2/image/upload/v1796809620/WhatsApp_Image_2026-11-12_at_11.33.09_ck2zax.jpg)
 Caption: Team Monarch with the second runner-up trophy.
 Frame: beside
 

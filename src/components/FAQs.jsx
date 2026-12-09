@@ -214,7 +214,7 @@ const FAQs = () => {
             <div className="faq-main-head">
               {q ? (
                 <>
-                  <h2>Search results</h2>
+                  <h2>Search Results</h2>
                   <p>
                     {resultCount === 0
                       ? `No matches for “${query.trim()}”. Try another keyword or browse a topic.`
@@ -264,7 +264,7 @@ const FAQs = () => {
             {!q && activeCategory === 'support' && (
               <section className="faq-help" aria-labelledby="faq-help-title">
                 <div className="faq-help-head">
-                  <h2 id="faq-help-title">Still need assistance?</h2>
+                  <h2 id="faq-help-title">Still Need Assistance?</h2>
                   <p>
                     Can’t find what you’re looking for? Email the right team, or visit our{' '}
                     <Link to="/contact">Contact Us</Link> page.

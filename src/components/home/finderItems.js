@@ -24,11 +24,11 @@ export const finderItems = [
 
 /** Quick shortcuts under the homepage finder. */
 export const coverShortcuts = [
-  { id: 'private', label: 'Private', href: '/motor-vehicle' },
-  { id: 'life', label: 'Life & pensions', href: '/life-insurance' },
-  { id: 'home', label: 'Home', href: '/domestic-package' },
+  { id: 'private', label: 'Motor Private', href: '/motor-vehicle' },
+  { id: 'life', label: 'Life & Pensions', href: '/life-insurance' },
+  { id: 'home', label: 'Home & Personal Cover', href: '/domestic-package' },
   { id: 'bonds', label: 'Bonds', href: '/general-insurance#bonds' },
-  { id: 'contact', label: 'Contact us', href: '/contact' },
+  { id: 'contact', label: 'Contact Us', href: '/contact' },
   { id: 'bimabot', label: 'Bima Bot', href: contact.bimaBot, external: true },
 ]
 

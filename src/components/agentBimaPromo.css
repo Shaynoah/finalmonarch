@@ -78,53 +78,51 @@
 }
 
 .abp-footer {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
   align-items: center;
+  gap: 8px;
   padding: 14px 16px 16px;
-  background: #003d28;
-  border-top: 1px solid rgba(161, 144, 100, 0.35);
+  background: #fff;
+  border-top: 1px solid rgba(6, 75, 50, 0.12);
+}
+
+.abp-speak {
+  margin: 0;
+  color: #41554d;
+  font-size: 13px;
+  text-align: center;
 }
 
 .abp-phone {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  color: #fff;
-  font-size: 15px;
+  color: #064b32;
   font-weight: 700;
   text-decoration: none;
 }
 
-.abp-phone svg {
-  width: 18px;
-  height: 18px;
-  flex: none;
-  color: #d4c49a;
-}
-
 .abp-phone:hover {
-  color: #d4c49a;
+  text-decoration: underline;
 }
 
 .abp-cta {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 42px;
-  padding: 0 16px;
+  min-height: 44px;
+  padding: 0 28px;
   border-radius: 999px;
-  background: #a19064;
+  background: #064b32;
   color: #fff;
   font-size: 14px;
   font-weight: 700;
   text-decoration: none;
   white-space: nowrap;
+  transition: background-color 180ms ease;
 }
 
 .abp-cta:hover {
-  background: #8d7c52;
+  background: #043825;
 }
 
 .abp-sr-only {

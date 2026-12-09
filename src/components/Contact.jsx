@@ -189,7 +189,7 @@ const Contact = () => {
         <div className="cp-banner-shade" aria-hidden="true" />
         <div className="cp-banner-content">
           <h1 className="cp-banner-title">
-            <span className="cp-banner-accent">Contact us</span>
+            <span className="cp-banner-accent">Contact Us</span>
           </h1>
         </div>
       </div>
@@ -241,7 +241,7 @@ const Contact = () => {
 
           <div className="cp-message-panel">
             <header className="cp-message-copy">
-              <h2 id="cp-message-title">Send us a message</h2>
+              <h2 id="cp-message-title">Send Us a Message</h2>
               <p>Tell us what you need and how you’d like us to help.</p>
             </header>
 
@@ -362,7 +362,7 @@ const Contact = () => {
 
       <section id="branches" className="cp-branches">
         <div className="cp-wrap">
-          <h2>Our branches</h2>
+          <h2>Our Branches</h2>
           <p>Choose a branch for its address, phone numbers, hours and directions.</p>
           <div className="cp-branch-layout">
             <div className="cp-branch-list">

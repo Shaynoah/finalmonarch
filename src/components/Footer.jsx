@@ -25,6 +25,17 @@ const MailIcon = () => (
   </svg>
 )
 
+const MINOR_WORDS = new Set(['and', 'of', 'a', 'the', 'to', 'in', 'on', 'for', '&'])
+
+const titleCase = (text) =>
+  text
+    .split(' ')
+    .map((word, index) => {
+      if (index > 0 && MINOR_WORDS.has(word.toLowerCase())) return word.toLowerCase()
+      return word.charAt(0).toUpperCase() + word.slice(1)
+    })
+    .join(' ')
+
 const FooterLink = ({ href, children }) => {
   const goTop = () => {
     if (!href.includes('#')) window.scrollTo({ top: 0, behavior: 'instant' })
@@ -44,26 +55,25 @@ const Footer = () => {
   const insuranceLinks = [
     { href: '/motor-vehicle', label: 'Motor' },
     { href: '/general-insurance#bonds', label: 'Bonds' },
-    { href: '/professional-indemnity', label: 'Professional indemnity' },
+    { href: '/professional-indemnity', label: 'Professional Indemnity' },
     { href: '/domestic-package', label: 'Domestic Package' },
-    { href: '/group-life', label: 'Group life assurance' },
+    { href: '/group-life', label: 'Group Life Assurance' },
     { href: '/individual-last-expense', label: 'Individual Last Expense' },
   ]
 
   const serviceLinks = [
-    { href: '/report-claim', label: 'Report a claim' },
-    { href: '/get-a-quote', label: 'Get a quote' },
-    { href: '/service-providers#roadside-assistance', label: 'Roadside assistance' },
-    { href: '/service-providers', label: 'Service providers' },
-    { href: '/forms', label: 'Forms and downloads' },
-    { href: contact.agentPortal, label: 'New Agent Portal' },
+    { href: '/report-claim', label: 'Report a Claim' },
+    { href: '/get-a-quote', label: 'Get a Quote' },
+    { href: '/service-providers#roadside-assistance', label: 'Roadside Assistance' },
+    { href: '/service-providers', label: 'Service Providers' },
+    { href: '/forms', label: 'Forms and Downloads' },
   ]
 
   const companyLinks = [
     ...siteCompanyLinks.slice(0, 1),
-    { href: '/team', label: 'Our team' },
+    { href: '/team', label: 'Our Team' },
     ...siteCompanyLinks.slice(1),
-    { href: '/data-privacy', label: 'Data privacy' },
+    { href: '/data-privacy', label: 'Data Privacy' },
   ]
 
   const socialLinks = [
@@ -171,10 +181,10 @@ const Footer = () => {
                 <p className="ft-tag">A friend for life.</p>
               </div>
             </div>
-            <p className="ft-blurb">Life and general insurance for families and businesses in Kenya.</p>
+            <p className="ft-blurb">General and Life insurance for families and businesses in Kenya.</p>
             <div className="ft-actions">
-              <Link className="ft-btn ft-btn-gold" to="/get-a-quote" onClick={() => window.scrollTo({ top: 0, behavior: 'instant' })}>Get a quote</Link>
-              <Link className="ft-btn ft-btn-line" to="/report-claim" onClick={() => window.scrollTo({ top: 0, behavior: 'instant' })}>Report a claim</Link>
+              <Link className="ft-btn ft-btn-gold" to="/get-a-quote" onClick={() => window.scrollTo({ top: 0, behavior: 'instant' })}>Get a Quote</Link>
+              <Link className="ft-btn ft-btn-line" to="/report-claim" onClick={() => window.scrollTo({ top: 0, behavior: 'instant' })}>Report a Claim</Link>
             </div>
           </div>
 
@@ -182,7 +192,7 @@ const Footer = () => {
             <h2>Insurance</h2>
             <ul>
               {insuranceLinks.map((item) => (
-                <li key={item.href}><FooterLink href={item.href}>{item.label}</FooterLink></li>
+                <li key={item.href}><FooterLink href={item.href}>{titleCase(item.label)}</FooterLink></li>
               ))}
             </ul>
           </nav>
@@ -191,18 +201,29 @@ const Footer = () => {
             <h2>Services</h2>
             <ul>
               {serviceLinks.map((item) => (
-                <li key={item.label}><FooterLink href={item.href}>{item.label}</FooterLink></li>
+                <li key={item.label}><FooterLink href={item.href}>{titleCase(item.label)}</FooterLink></li>
               ))}
             </ul>
+            <a
+              className="ft-portal-btn"
+              href={contact.agentPortal}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span>Agent Portal</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                <path d="M7 17 17 7M9 7h8v8" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </a>
           </nav>
 
           <nav className="ft-col" aria-label="Help">
             <h2>Help</h2>
             <ul>
               {companyLinks.map((item) => (
-                <li key={item.href}><FooterLink href={item.href}>{item.label}</FooterLink></li>
+                <li key={item.href}><FooterLink href={item.href}>{titleCase(item.label)}</FooterLink></li>
               ))}
-              <li><FooterLink href="/cookie-policy">Cookie policy</FooterLink></li>
+              <li><FooterLink href="/cookie-policy">Cookie Policy</FooterLink></li>
             </ul>
           </nav>
 

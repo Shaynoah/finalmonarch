@@ -1,14 +1,14 @@
 const MOTOR_HERO =
-  'https://res.cloudinary.com/diozv0xm2/image/upload/c_limit,w_2400,q_auto:best,f_auto/v1796550396/MOTOR_INSURANCE_PSV_krbc8a.png'
+  'https://res.cloudinary.com/diozv0xm2/image/upload/c_fill,g_auto,w_2200,h_1100,q_auto:best,f_auto/v1796550396/MOTOR_INSURANCE_PSV_krbc8a.png'
+
+const EMOTOR_HERO =
+  'https://res.cloudinary.com/diozv0xm2/image/upload/v1796818693/electric_b456fc.jpg'
 
 const AIBK_HERO =
   'https://res.cloudinary.com/diozv0xm2/image/upload/c_fill,g_auto,w_2200,h_1100,q_auto:best,f_auto/v1796131873/2A2A9327_1_fx0ps6.jpg'
 
 const CIO100_HERO =
   'https://res.cloudinary.com/diozv0xm2/image/upload/c_fill,g_face,w_2200,h_1100,q_auto:best,f_auto/v1796215276/DAY_01-173_ni1tod.png'
-
-const INSURTECH_HERO =
-  'https://res.cloudinary.com/diozv0xm2/image/upload/c_fill,g_center,w_1600,h_900,q_auto:best,f_auto/v1796216432/insurtech-stage-1200_w8lcm1.jpg'
 
 /**
  * Final photographs replace `src`. An empty src shows the branded frame.
@@ -23,19 +23,19 @@ export const heroMedia = {
   motor: {
     src: MOTOR_HERO,
     alt: 'A smiling driver giving a thumbs up from his car window',
-    position: 'center 34%',
+    position: 'center 25%',
+    zoom: false,
+  },
+  emotor: {
+    src: EMOTOR_HERO,
+    alt: 'Electric motorbike protected by Monarch E-Motor Bikes insurance',
+    position: 'center center',
     zoom: false,
   },
   cio100: {
     src: CIO100_HERO,
     alt: 'Denis Njatha presenting at the CIO100 Symposium and Awards 2026 in Diani',
     position: 'center 28%',
-  },
-  insurtech: {
-    src: INSURTECH_HERO,
-    alt: 'The Monarch Insurance team on stage at the InsurTech Forum Nairobi, receiving the second runner-up trophy',
-    position: 'center center',
-    zoom: false,
   },
 }
 

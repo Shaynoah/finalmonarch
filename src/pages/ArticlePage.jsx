@@ -148,7 +148,7 @@ export default function ArticlePage() {
 
           {post.topic === 'Guides' && post.takeaways ? (
             <section className="bl-takeaways" aria-label="Key takeaways">
-              <h2>Key takeaways</h2>
+              <h2>Key Takeaways</h2>
               <ul>
                 {post.takeaways.map((item) => (
                   <li key={item}>
@@ -186,7 +186,7 @@ export default function ArticlePage() {
 
         {related.length ? (
           <section className="bl-related" aria-label="Keep reading">
-            <h2>Keep reading</h2>
+            <h2>Keep Reading</h2>
             <div className="bl-grid">
               {related.map((item) => (
                 <PostCard key={item.slug} post={item} />

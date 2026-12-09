@@ -118,8 +118,8 @@ const CookieConsent = () => {
         <div className="cookie-banner-wrap">
           <section className="cookie-banner" ref={bannerRef} aria-label="Cookie consent">
             <p>
-              We use a cookie to remember this choice. Maps, and any analytics or marketing tools, stay off until you allow them.{' '}
-              <Link to="/cookie-policy">Cookie policy</Link>
+              Essential cookies help our website work properly. With your permission, we also use cookies &amp; similar technologies for maps, analytics &amp; marketing. You can accept, reject or customize your preferences at any time.{' '}
+              <Link to="/cookie-policy">Cookie Policy</Link>
             </p>
             <div className="cookie-banner-actions">
               <button type="button" className="cookie-btn cookie-btn-solid" onClick={() => choose(acceptAllChoices())}>Accept all</button>

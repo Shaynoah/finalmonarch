@@ -115,7 +115,38 @@
 }
 
 .topbar-portal {
+  gap: 8px;
+  margin-left: 4px;
+  padding: 7px 16px;
+  border-radius: 999px;
+  background: #002b26;
+  color: #f3dfb8;
   font-weight: 600;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  transition: background-color 180ms ease, color 180ms ease, transform 180ms ease;
+}
+
+.topbar-portal svg {
+  width: 14px;
+  height: 14px;
+  transition: transform 180ms ease;
+}
+
+.topbar-portal:hover {
+  background: #064b32;
+  color: #fff;
+  text-decoration: none;
+  transform: translateY(-1px);
+}
+
+.topbar-portal:hover svg {
+  transform: translate(1px, -1px);
+}
+
+.topbar-portal:focus-visible {
+  outline: 2px solid #002b26;
+  outline-offset: 3px;
 }
 
 .topbar-rule {
@@ -144,7 +175,8 @@
 
 .mainbar-inner {
   display: grid;
-  grid-template-columns: 1fr auto 1fr;
+  grid-template-columns: 1fr auto auto;
+  column-gap: 24px;
   align-items: center;
   height: 116px;
   min-height: 116px;
@@ -189,7 +221,7 @@
   border-bottom: 2px solid transparent;
   background: transparent;
   color: #16302a;
-  font-size: 16px;
+  font-size: 18px;
   font-weight: 500;
   cursor: pointer;
   transition: color 150ms ease-out, border-color 150ms ease-out;

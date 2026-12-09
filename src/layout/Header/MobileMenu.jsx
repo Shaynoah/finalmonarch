@@ -110,7 +110,7 @@ export default function MobileMenu({ open, onClose, pathname, hash, panelRef }) 
               onClick={onClose}
             >
               <UserIcon />
-              <span>Buy now</span>
+              <span>Buy Now</span>
             </a>
             <a
               className="header-btn header-btn-quote"
@@ -118,10 +118,10 @@ export default function MobileMenu({ open, onClose, pathname, hash, panelRef }) 
               target="_blank"
               rel="noopener noreferrer"
             >
-              Get a quote
+              Get a Quote
             </a>
             <Link className="header-btn header-btn-claim" to={contact.claimsRoute} onClick={onClose}>
-              Report a claim
+              Report a Claim
             </Link>
           </div>
         </section>

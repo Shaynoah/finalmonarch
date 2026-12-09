@@ -9,20 +9,6 @@ const EXIT = 420
 
 const slides = [
   {
-    id: 'brand',
-    media: heroMedia.brand,
-    align: 'left',
-    kicker: 'From AIBK 2026',
-    line1: 'Building Trust.',
-    line2: 'Inspiring Courage.',
-    text: 'As Platinum Sponsor of AIBK’s 20th Annual Regional Conference, we stood with East Africa’s brokers to ask what it will take to make insurance matter.',
-    cta: 'Read Our Story',
-    href: '/blog/beyond-the-policy-making-insurance-matter',
-    secondary: 'Get a Quote',
-    secondaryHref: contact.quotationPortal,
-    secondaryExternal: true,
-  },
-  {
     id: 'motor',
     media: heroMedia.motor,
     align: 'left',
@@ -37,6 +23,34 @@ const slides = [
     secondaryExternal: true,
   },
   {
+    id: 'emotor',
+    media: heroMedia.emotor,
+    align: 'left',
+    kicker: 'E-Motor Bikes',
+    line1: 'Ride Electric.',
+    line2: 'Stay Protected.',
+    text: 'Reliable insurance built for electric motorbikes and riders across Kenya — covering your bike, your ride, and your peace of mind.',
+    cta: 'Explore Motorcycle Cover',
+    href: '/motor-cycle',
+    secondary: 'Get a Quote',
+    secondaryHref: contact.quotationPortal,
+    secondaryExternal: true,
+  },
+  {
+    id: 'brand',
+    media: heroMedia.brand,
+    align: 'left',
+    kicker: 'From AIBK 2026',
+    line1: 'Building Trust.',
+    line2: 'Inspiring Courage.',
+    text: 'As Platinum Sponsor of AIBK’s 20th Annual Regional Conference, we stood with East Africa’s brokers to ask what it will take to make insurance matter.',
+    cta: 'Read Our Story',
+    href: '/blog/beyond-the-policy-making-insurance-matter',
+    secondary: 'Get a Quote',
+    secondaryHref: contact.quotationPortal,
+    secondaryExternal: true,
+  },
+  {
     id: 'cio100',
     media: heroMedia.cio100,
     align: 'left',
@@ -46,17 +60,6 @@ const slides = [
     text: 'Named among the CIO100 Top 100 finalists, Monarch joined Africa’s technology leaders in Diani to ask how AI can make insurance faster — without losing trust.',
     cta: 'Read Our Story',
     href: '/blog/innovation-that-earns-trust-cio100-awards-2026',
-  },
-  {
-    id: 'insurtech',
-    media: heroMedia.insurtech,
-    align: 'right',
-    kicker: 'InsurTech Forum Nairobi',
-    line1: 'Innovation With',
-    line2: 'Accountability.',
-    text: 'Second runner-up at the InsurTech Forum Nairobi AI Challenge — Team Monarch’s Liability Watchtower put trusted AI at the centre of insurance innovation.',
-    cta: 'Read Our Story',
-    href: '/blog/second-runner-up-insurtech-forum-nairobi',
   },
 ]
 
@@ -89,6 +92,7 @@ export default function HeroCarousel() {
   const [leaving, setLeaving] = useState(null)
   const [phase, setPhase] = useState('in')
   const [hidden, setHidden] = useState(false)
+  const [paused, setPaused] = useState(false)
   const lock = useRef(false)
   const reduce = useRef(false)
   const touch = useRef(null)
@@ -127,10 +131,10 @@ export default function HeroCarousel() {
   goRef.current = go
 
   useEffect(() => {
-    if (hidden) return undefined
+    if (hidden || paused) return undefined
     const id = window.setTimeout(() => goRef.current(index + 1), DURATION)
     return () => window.clearTimeout(id)
-  }, [index, hidden])
+  }, [index, hidden, paused])
 
   const slide = slides[index]
 
@@ -140,6 +144,10 @@ export default function HeroCarousel() {
       className="mh-hero"
       aria-roledescription="carousel"
       aria-label="Featured cover"
+      onClick={(event) => {
+        if (event.target.closest('a, button')) return
+        setPaused((prev) => !prev)
+      }}
       onKeyDown={(event) => {
         if (event.key === 'ArrowRight') go(index + 1)
         if (event.key === 'ArrowLeft') go(index - 1)
@@ -200,6 +208,8 @@ export default function HeroCarousel() {
         </div>
       </div>
 
+      <span key={`fold-${index}`} className="mh-fold" aria-hidden="true" />
+
       <button type="button" className="mh-hero-arrow mh-hero-arrow-left" aria-label="Previous slide" onClick={() => go(index - 1)}>
         <Arrow direction="left" />
       </button>
@@ -215,11 +225,9 @@ export default function HeroCarousel() {
             role="tab"
             aria-label={item.line1}
             aria-selected={dotIndex === index}
-            className={dotIndex === index ? 'is-active' : ''}
+            className={`mh-dot${dotIndex === index ? ' is-active' : ''}`}
             onClick={() => go(dotIndex)}
-          >
-            {dotIndex === index ? <span className="mh-progress-fill" /> : null}
-          </button>
+          />
         ))}
       </div>
 

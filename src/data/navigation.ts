@@ -22,74 +22,32 @@ export type NavSection = {
 }
 
 export const companyLinks: NavLinkItem[] = [
-  { href: '/about', label: 'About us' },
+  { href: '/about', label: 'About Us' },
   { href: '/careers', label: 'Careers' },
   { href: '/blog', label: 'Blog' },
   { href: '/faqs', label: 'FAQs' },
-  { href: '/contact', label: 'Contact us' },
+  { href: '/contact', label: 'Contact Us' },
 ]
 
-export const agentPortalLabel = 'New Agent Portal'
+export const agentPortalLabel = 'Agent Portal'
 
 export const mainNav: NavSection[] = [
   {
-    id: 'life',
-    label: 'Life & pensions',
-    overview: {
-      href: '/life-insurance',
-      label: 'Browse all life & pensions',
-      strong: true,
-    },
-    groups: [
-      {
-        title: 'Loan & mortgage',
-        href: '/life-insurance#loan-mortgage',
-        items: [
-          { href: '/group-credit-life', label: 'Group credit assurance' },
-          { href: '/group-mortgage-protection', label: 'Group mortgage protection' },
-        ],
-      },
-      {
-        title: 'Life protection',
-        href: '/life-insurance#life-protection',
-        items: [
-          { href: '/group-life', label: 'Group life assurance' },
-          { href: '/group-life-insurance', label: 'Group last expense' },
-          { href: '/individual-last-expense', label: 'Individual last expense' },
-        ],
-      },
-      {
-        title: 'Pensions & savings',
-        href: '/life-insurance#pensions-savings',
-        items: [{ href: '/individual-pension', label: 'Individual pension plan' }],
-      },
-    ],
-    active: [
-      '/life-insurance',
-      '/group-life',
-      '/group-life-insurance',
-      '/group-mortgage-protection',
-      '/group-credit-life',
-      '/individual-last-expense',
-      '/individual-pension',
-    ],
-  },
-  {
     id: 'general',
-    label: 'General insurance',
+    label: 'General Insurance',
     overview: {
       href: '/general-insurance',
-      label: 'Browse all general insurance',
+      label: 'Browse All General Insurance',
       strong: true,
     },
     groups: [
       {
-        title: 'Motor insurance',
+        title: 'Motor Insurance',
         href: '/general-insurance#motor-insurance',
         items: [
-          { href: '/motor-vehicle', label: 'Private car' },
-          { href: '/commercial-vehicle', label: 'Commercial vehicle' },
-          { href: '/chauffeur-driven-psv', label: 'PSV (chauffeur driven)' },
+          { href: '/motor-vehicle', label: 'Private Car' },
+          { href: '/commercial-vehicle', label: 'Commercial Vehicle' },
+          { href: '/chauffeur-driven-psv', label: 'PSV (Chauffeur Driven)' },
           { href: '/motor-cycle', label: 'Motorcycle' },
         ],
       },
@@ -97,35 +55,35 @@ export const mainNav: NavSection[] = [
         title: 'Bonds',
         href: '/general-insurance#bonds',
         items: [
-          { href: '/tender', label: 'Bid & tender bonds' },
-          { href: '/performance', label: 'Performance bonds' },
-          { href: '/immigration-security', label: 'Immigration bonds' },
-          { href: '/immigration-security?variant=nea-bonds', label: 'NEA bonds' },
+          { href: '/tender', label: 'Bid & Tender Bonds' },
+          { href: '/performance', label: 'Performance Bonds' },
+          { href: '/immigration-security', label: 'Immigration Bonds' },
+          { href: '/immigration-security?variant=nea-bonds', label: 'NEA Bonds' },
         ],
       },
       {
-        title: 'Business cover',
+        title: 'Business Cover',
         href: '/general-insurance#business-cover',
         items: [
-          { href: '/professional-indemnity', label: 'Professional indemnity' },
-          { href: '/fire-and-perils', label: 'Fire & allied perils' },
+          { href: '/professional-indemnity', label: 'Professional Indemnity' },
+          { href: '/fire-and-perils', label: 'Fire & Allied Perils' },
           { href: '/work-injury?variant=wiba', label: 'WIBA' },
-          { href: '/marine-cargo', label: 'Marine cargo' },
+          { href: '/marine-cargo', label: 'Marine Cargo' },
           {
             href: '/general-insurance#business-cover',
-            label: 'All business covers',
+            label: 'All Business Covers',
             strong: true,
           },
         ],
       },
       {
-        title: 'Home & personal',
+        title: 'Home & Personal',
         href: '/general-insurance#home-personal',
         items: [
-          { href: '/domestic-package', label: 'Home (domestic package)' },
-          { href: '/personal-accident', label: 'Personal accident' },
-          { href: '/valuables-all-risks', label: 'Phones, laptops & valuables' },
-          { href: '/golfers-insurance', label: "Golfers' cover" },
+          { href: '/domestic-package', label: 'Home (Domestic Package)' },
+          { href: '/personal-accident', label: 'Personal Accident' },
+          { href: '/valuables-all-risks', label: 'Phones, Laptops & Valuables' },
+          { href: '/golfers-insurance', label: "Golfers' Cover" },
         ],
       },
     ],
@@ -164,6 +122,48 @@ export const mainNav: NavSection[] = [
       '/institutional-fleet',
       '/chauffeur-driven-psv',
       '/general-cartage',
+    ],
+  },
+  {
+    id: 'life',
+    label: 'Life & Pensions',
+    overview: {
+      href: '/life-insurance',
+      label: 'Browse All Life & Pensions',
+      strong: true,
+    },
+    groups: [
+      {
+        title: 'Loan & Mortgage',
+        href: '/life-insurance#loan-mortgage',
+        items: [
+          { href: '/group-credit-life', label: 'Group Credit Assurance' },
+          { href: '/group-mortgage-protection', label: 'Group Mortgage Protection' },
+        ],
+      },
+      {
+        title: 'Life Protection',
+        href: '/life-insurance#life-protection',
+        items: [
+          { href: '/group-life', label: 'Group Life Assurance' },
+          { href: '/group-life-insurance', label: 'Group Last Expense' },
+          { href: '/individual-last-expense', label: 'Individual Last Expense' },
+        ],
+      },
+      {
+        title: 'Pensions & Savings',
+        href: '/life-insurance#pensions-savings',
+        items: [{ href: '/individual-pension', label: 'Individual Pension Plan' }],
+      },
+    ],
+    active: [
+      '/life-insurance',
+      '/group-life',
+      '/group-life-insurance',
+      '/group-mortgage-protection',
+      '/group-credit-life',
+      '/individual-last-expense',
+      '/individual-pension',
     ],
   },
 ]

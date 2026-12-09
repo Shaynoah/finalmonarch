@@ -250,7 +250,7 @@ export default function Careers() {
           <header className="cr-section-head cr-section-head-wide cr-reveal">
             <div>
               <p className="cr-kicker cr-kicker-dark">How we work</p>
-              <h2 id="cr-principles-title">The way we work</h2>
+              <h2 id="cr-principles-title">The Way We Work</h2>
             </div>
             <p>
               These principles shape how we show up for customers, for each other, and for the work
@@ -278,7 +278,7 @@ export default function Careers() {
         <div className="cr-wrap">
           <header className="cr-section-head cr-reveal">
             <p className="cr-kicker cr-kicker-dark">Open roles</p>
-            <h2 id="cr-roles-title">Current opportunities</h2>
+            <h2 id="cr-roles-title">Current Opportunities</h2>
             <p>
               Expand an opening to read the full role, then apply directly to our recruitment team.
             </p>
@@ -297,7 +297,7 @@ export default function Careers() {
           <header className="cr-section-head cr-section-head-wide cr-reveal">
             <div>
               <p className="cr-kicker cr-kicker-dark">From the team</p>
-              <h2 id="cr-voices-title">Employee testimonials</h2>
+              <h2 id="cr-voices-title">Employee Testimonials</h2>
             </div>
             <p>Hear from colleagues across Monarch about what it means to work here.</p>
           </header>

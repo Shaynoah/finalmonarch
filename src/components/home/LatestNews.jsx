@@ -16,9 +16,9 @@ export default function LatestNews() {
         <div className="mh-news-head">
           <SectionHeading
             id="mh-news-title"
-            title="Latest news & insights"
+            title="Latest News & Insights"
           />
-          <Link className="mh-text-link" to="/blog">View all news</Link>
+          <Link className="mh-text-link" to="/blog">View All News</Link>
         </div>
         {posts.length === 0 ? (
           <p className="mh-news-empty">No stories have been published yet.</p>
@@ -46,7 +46,7 @@ export default function LatestNews() {
                       </h3>
                       {post.summary ? <p className="mh-news-excerpt">{post.summary}</p> : null}
                       <Link className="mh-more" to={`/blog/${post.slug}`}>
-                        Read More
+                        Read Our Story
                         <svg viewBox="0 0 24 24" aria-hidden="true">
                           <path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
                         </svg>

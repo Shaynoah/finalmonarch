@@ -6,31 +6,31 @@ import { useInView } from './useInView'
 const products = [
   {
     name: 'Motor Insurance',
-    text: 'Private cars, commercial vehicles, PSV and motorcycles.',
+    text: 'Private Cars, Commercial Vehicles, PSV and Motorcycles.',
     href: '/general-insurance#motor-insurance',
     media: 'motor',
   },
   {
     name: 'Life & Pensions',
-    text: 'Loan protection, life cover and pension plans.',
+    text: 'Loan & Mortgage, Life Cover and Pension Plans.',
     href: '/life-insurance',
     media: 'life',
   },
   {
     name: 'Business Cover',
-    text: 'Liability, property, engineering, workplace and cargo covers.',
+    text: 'Liability, Property, Engineering, Workplace, Cargo Covers and Many More.',
     href: '/general-insurance#business-cover',
     media: 'business',
   },
   {
     name: 'Home & Personal Cover',
-    text: 'Home, personal accident and personal belongings.',
+    text: 'Home, Personal Accident, Personal Belongings and Many More.',
     href: '/general-insurance#home-personal',
     media: 'home',
   },
   {
     name: 'Bonds',
-    text: 'Tender, performance, immigration and NEA bonds.',
+    text: 'Tender, Performance, Immigration and NEA Bonds.',
     href: '/general-insurance#bonds',
     media: 'bonds',
   },
@@ -59,9 +59,9 @@ export default function ProductGrid() {
                   <MediaFrame media={productMedia[product.media]} decorative />
                   <span className="mh-product-shade" aria-hidden="true" />
                   <span className="mh-product-meta">
-                    <span className="mh-product-label">Explore cover</span>
                     <span className="mh-product-name">{product.name}</span>
                     <span className="mh-product-note">{product.text}</span>
+                    <span className="mh-product-label">Explore Covers</span>
                   </span>
                   <span className="mh-product-arrow" aria-hidden="true">
                     <svg viewBox="0 0 24 24">
