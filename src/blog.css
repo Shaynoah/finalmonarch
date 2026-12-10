@@ -771,11 +771,55 @@
   }
 
   .bl-feature-body {
-    padding: 24px;
+    padding: 20px;
+  }
+
+  .bl-head h1 {
+    font-size: 28px;
+  }
+
+  .bl-head p {
+    font-size: 15px;
   }
 
   .bl-feature-title {
-    font-size: 28px;
+    font-size: 21px;
+  }
+
+  .bl-feature-summary,
+  .bl-card-summary {
+    font-size: 14px;
+  }
+
+  .bl-card-title {
+    font-size: 17px;
+  }
+
+  .bl-article-title {
+    font-size: 26px;
+    line-height: 1.2;
+  }
+
+  .bl-article-lead {
+    font-size: 16px;
+  }
+
+  .bl-body {
+    font-size: 15.5px;
+    line-height: 1.7;
+  }
+
+  .bl-body h2 {
+    font-size: 21px;
+  }
+
+  .bl-body h3,
+  .bl-body blockquote {
+    font-size: 18px;
+  }
+
+  .bl-more-head h2 {
+    font-size: 22px;
   }
 
   .bl-help,

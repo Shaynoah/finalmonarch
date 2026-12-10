@@ -901,9 +901,19 @@ a.cp-reach-main:hover {
   .cp-fields { grid-template-columns: 1fr; }
   .cp-branch-list,
   .cp-map { flex-basis: auto; width: 100%; }
-  .cp-banner { min-height: 220px; }
-  .cp .cp-banner-title { font-size: clamp(2.7rem, 11vw, 3.4rem); }
-  .cp-branches h2 { font-size: 32px; }
+  .cp-banner { min-height: 180px; }
+  .cp .cp-banner-title { font-size: clamp(1.9rem, 8vw, 2.4rem); }
+  .cp-lead { font-size: 15px; }
+  .cp-card-title { font-size: 1.1rem; }
+  .cp-branches h2,
+  .cp-band-stack h2 { font-size: 24px; }
+  .cp-band-kicker { font-size: 18px; }
+  .cp-band-stack > p:last-of-type { font-size: 15px; }
+  .cp-branch-name { font-size: 18px; }
+  .cp-address,
+  .cp-postal,
+  .cp-branch-phones a { font-size: 14.5px; }
+  .cp-hours { font-size: 14px; }
 }
 
 .nav-actions { flex-wrap: wrap; }
