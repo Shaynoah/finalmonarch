@@ -231,18 +231,18 @@ const Contact = () => {
             </div>
 
             <a className="cp-reach-visit" href="#branches">
-              <span className="cp-reach-label"><PinIcon /> Visit us</span>
+              <span className="cp-reach-label"><PinIcon /> Visit our offices</span>
               <span className="cp-reach-visit-copy">
-                <strong>Chester House, Koinange Street</strong>
-                <span>Head office in Nairobi, plus our Mombasa branch</span>
+                <strong>Find us at our Nairobi Head Office</strong>
+                <span>Mombasa branch location</span>
               </span>
             </a>
           </aside>
 
           <div className="cp-message-panel">
             <header className="cp-message-copy">
-              <h2 id="cp-message-title">Send Us a Message</h2>
-              <p>Tell us what you need and how you’d like us to help.</p>
+              <h2 id="cp-message-title">We’re Here to Help</h2>
+              <p>Have a question or need assistance?</p>
             </header>
 
             <div className="cp-form-card">

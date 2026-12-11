@@ -24,7 +24,7 @@ export type NavSection = {
 export const companyLinks: NavLinkItem[] = [
   { href: '/about', label: 'About Us' },
   { href: '/careers', label: 'Careers' },
-  { href: '/blog', label: 'Blog' },
+  { href: '/blog', label: 'News & Insights' },
   { href: '/faqs', label: 'FAQs' },
   { href: '/contact', label: 'Contact Us' },
 ]

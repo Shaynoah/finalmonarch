@@ -86,9 +86,9 @@ const ReportClaim = () => {
       <div className="container">
         {/* Hero Section */}
         <div className="report-claim-hero">
-          <h1 className="report-claim-title">Streamline Your Claims</h1>
+          <h1 className="report-claim-title">Report a Claim</h1>
           <p className="report-claim-description">
-            Do you need to use your insurance and want to apply for compensation? By registering your case directly on our website, you can get your report processed quickly.
+            Need to make a claim under your insurance policy? Submit your claim details through our website and our team will guide you through the next steps.
           </p>
         </div>
 

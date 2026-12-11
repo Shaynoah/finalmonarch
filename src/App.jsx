@@ -18,6 +18,7 @@ import GroupLifeInsurancePage from './pages/GroupLifeInsurancePage'
 import GroupMortgageProtectionPage from './pages/GroupMortgageProtectionPage'
 import GroupCreditLifeInsurancePage from './pages/GroupCreditLifeInsurancePage'
 import GroupLifePage from './pages/GroupLifePage'
+import IndividualPensionPage from './pages/IndividualPensionPage'
 import GroupPersonalAccidentPage from './pages/GroupPersonalAccidentPage'
 import CustomsPage from './pages/CustomsPage'
 import ImmigrationSecurityPage from './pages/ImmigrationSecurityPage'
@@ -422,7 +423,7 @@ function App() {
         <Route path="/erection-all-risks" element={withSEO('/erection-all-risks', <BlankProductPage title="Erection all risk" />)} />
         <Route path="/valuables-all-risks" element={withSEO('/valuables-all-risks', <ValuablesAllRisksPage />)} />
         <Route path="/individual-last-expense" element={withSEO('/individual-last-expense', <BlankProductPage title="Individual last expense" />)} />
-        <Route path="/individual-pension" element={withSEO('/individual-pension', <BlankProductPage title="Individual pension plan" />)} />
+        <Route path="/individual-pension" element={withSEO('/individual-pension', <IndividualPensionPage />)} />
         <Route path="/customs" element={withSEO('/customs', <CustomsPage />)} />
         <Route path="/immigration-security" element={withSEO('/immigration-security', <ImmigrationSecurityPage />)} />
         <Route path="/performance" element={withSEO('/performance', <PerformancePage />)} />

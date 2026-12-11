@@ -11,7 +11,7 @@ const josephImage =
 const chrisImage =
   'https://res.cloudinary.com/diozv0xm2/image/upload/q_auto/f_auto/v1795759055/Chris_geslbk.jpg'
 const kosgeiImage =
-  'https://res.cloudinary.com/diozv0xm2/image/upload/q_auto/f_auto/v1795759054/Kosgei_e8lyo9.jpg'
+  'https://res.cloudinary.com/diozv0xm2/image/upload/v1796978644/SM_Co35_resized_djnemr.jpg'
 const estherImage =
   'https://res.cloudinary.com/diozv0xm2/image/upload/q_auto/f_auto/v1795759054/Esther_ipgeik.jpg'
 const denisImage =

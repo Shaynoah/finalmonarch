@@ -4,7 +4,7 @@ import { contact } from '../../data/contact'
 import MediaFrame from './MediaFrame'
 import { heroMedia } from './homeMedia'
 
-const DURATION = 5000
+const DURATION = 8000
 const EXIT = 420
 
 const slides = [
@@ -44,7 +44,7 @@ const slides = [
     line1: 'Building Trust.',
     line2: 'Inspiring Courage.',
     text: 'As Platinum Sponsor of AIBK’s 20th Annual Regional Conference, we stood with East Africa’s brokers to ask what it will take to make insurance matter.',
-    cta: 'Read Our Story',
+    cta: 'Read More',
     href: '/blog/beyond-the-policy-making-insurance-matter',
     secondary: 'Get a Quote',
     secondaryHref: contact.quotationPortal,
@@ -58,7 +58,7 @@ const slides = [
     line1: 'Fast is Good.',
     line2: 'Trusted is Better.',
     text: 'Named among the CIO100 Top 100 finalists, Monarch joined Africa’s technology leaders in Diani to ask how AI can make insurance faster — without losing trust.',
-    cta: 'Read Our Story',
+    cta: 'Read More',
     href: '/blog/innovation-that-earns-trust-cio100-awards-2026',
   },
 ]

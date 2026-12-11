@@ -1,4 +1,5 @@
-import React from 'react'
+import React, { useMemo, useState } from 'react'
+import './forms.css'
 import bondApplicationForm from '../forms/BOND-APPLICATION-FORM.pdf'
 import burglaryForm from '../forms/Burglary-Proposal-Form.pdf'
 import carriersForm from '../forms/Carriers-Legal-Liability-Proposal-Form-_Monarch.pdf'
@@ -132,79 +133,116 @@ const Forms = () => {
     }
   ]
 
+  const [query, setQuery] = useState('')
+
+  const filteredForms = useMemo(() => {
+    const q = query.trim().toLowerCase()
+    if (!q) return forms
+    return forms.filter(
+      (form) =>
+        form.title.toLowerCase().includes(q) ||
+        form.description.toLowerCase().includes(q) ||
+        form.category.toLowerCase().includes(q)
+    )
+  }, [query])
+
   return (
-    <div className="forms-page">
-      {/* Hero Section */}
-      <section className="forms-hero">
-        <div className="forms-hero-content">
-          <div className="forms-badge">
-            <span>Forms</span>
+    <div className="fm-page">
+      <section className="fm-hero">
+        <div className="fm-wrap">
+          <div className="fm-hero-inner">
+            <h1 className="fm-title">
+              Insurance <span className="fm-title-accent">Proposal Forms</span>
+            </h1>
+            <div className="fm-title-rule" aria-hidden="true" />
+            <p className="fm-subtitle">
+              Download &amp; complete the relevant proposal form for your insurance cover. Once completed, email the form to{' '}
+              <a className="fm-email-link" href="mailto:requests@monarchinsurance.co.ke">
+                requests@monarchinsurance.co.ke
+              </a>{' '}
+              for processing.
+            </p>
+            <div className="fm-search-box">
+              <svg className="fm-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                <circle cx="11" cy="11" r="7" />
+                <path d="M20 20l-3.5-3.5" strokeLinecap="round" />
+              </svg>
+              <input
+                type="search"
+                className="fm-search-input"
+                placeholder="Search proposal forms (e.g. Domestic, Bond, WIBA)..."
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                aria-label="Search proposal forms"
+              />
+              {query && (
+                <button
+                  type="button"
+                  className="fm-search-clear"
+                  aria-label="Clear search"
+                  onClick={() => setQuery('')}
+                >
+                  ×
+                </button>
+              )}
+            </div>
           </div>
-          <h1 className="forms-title">
-            Insurance Proposal Forms
-          </h1>
-          <p className="forms-subtitle">
-            Download and fill out the appropriate proposal form for your insurance needs
-          </p>
         </div>
       </section>
 
-      {/* Forms Grid Section */}
-      <section className="forms-content-section">
-        <div className="container">
-          <div className="forms-grid">
-            {forms.map((form) => (
-              <div 
-                key={form.id} 
-                className="form-card"
-                onClick={() => window.open(form.file, '_blank')}
-                style={{ cursor: 'pointer' }}
-              >
-                <div className="form-card-header">
-                  <div className="form-icon">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
-                      <polyline points="14 2 14 8 20 8"/>
-                      <line x1="16" y1="13" x2="8" y2="13"/>
-                      <line x1="16" y1="17" x2="8" y2="17"/>
-                      <polyline points="10 9 9 9 8 9"/>
-                    </svg>
+      <section className="fm-content">
+        <div className="fm-wrap">
+          {filteredForms.length === 0 ? (
+            <div className="fm-empty">
+              <h3>No matching proposal forms</h3>
+              <p>Try a different keyword such as Bond, Domestic, Fire, or Liability.</p>
+              <button type="button" onClick={() => setQuery('')}>
+                Show all forms
+              </button>
+            </div>
+          ) : (
+            <div className="fm-grid">
+              {filteredForms.map((form) => (
+                <article
+                  key={form.id}
+                  className="fm-card"
+                  onClick={() => window.open(form.file, '_blank')}
+                >
+                  <div>
+                    <div className="fm-card-top">
+                      <div className="fm-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                          <polyline points="14 2 14 8 20 8" />
+                          <line x1="16" y1="13" x2="8" y2="13" />
+                          <line x1="16" y1="17" x2="8" y2="17" />
+                          <polyline points="10 9 9 9 8 9" />
+                        </svg>
+                      </div>
+                      <span className="fm-badge">PDF</span>
+                    </div>
+                    <h3 className="fm-card-title">{form.title}</h3>
+                    <p className="fm-card-desc">{form.description}</p>
                   </div>
-                  <span className="form-category">{form.category}</span>
-                </div>
-                <div className="form-card-content">
-                  <h3 
-                    className="form-card-title"
-                    onClick={(e) => {
-                      e.stopPropagation()
-                      window.open(form.file, '_blank')
-                    }}
-                    style={{ cursor: 'pointer' }}
-                  >
-                    {form.title}
-                  </h3>
-                  <p className="form-card-description">{form.description}</p>
-                </div>
-                <div className="form-card-footer">
-                  <a 
-                    href={form.file} 
-                    download 
-                    className="form-download-button"
+                  <a
+                    href={form.file}
+                    download
+                    className="fm-download-btn"
                     onClick={(e) => e.stopPropagation()}
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-                      <polyline points="7 10 12 15 17 10"/>
-                      <line x1="12" y1="15" x2="12" y2="3"/>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                      <polyline points="7 10 12 15 17 10" />
+                      <line x1="12" y1="15" x2="12" y2="3" />
                     </svg>
                     <span>Download Form</span>
                   </a>
-                </div>
-              </div>
-            ))}
-          </div>
+                </article>
+              ))}
+            </div>
+          )}
         </div>
       </section>
     </div>

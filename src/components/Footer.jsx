@@ -151,9 +151,19 @@ const Footer = () => {
     '/immigration-security',
     '/performance',
     '/customs',
+    '/commercial-vehicle',
+    '/chauffeur-driven-psv',
+    '/general-cartage',
+    '/comesa-yellow-card',
+    '/personal-accident',
+    '/valuables-all-risks',
+    '/erection-all-risks',
   ])
 
+  const lifeInsuranceFallbackPaths = new Set(['/individual-last-expense'])
+
   const showGeneralInsuranceBackLink = generalInsurancePaths.has(location.pathname)
+  const showLifeInsuranceFallbackBackLink = lifeInsuranceFallbackPaths.has(location.pathname)
 
   return (
     <>
@@ -166,6 +176,19 @@ const Footer = () => {
               onClick={() => window.scrollTo({ top: 0, behavior: 'instant' })}
             >
               Back to General Insurance Products
+            </Link>
+          </div>
+        </div>
+      )}
+      {showLifeInsuranceFallbackBackLink && (
+        <div className="general-products-prefooter-nav">
+          <div className="container">
+            <Link
+              to="/life-insurance"
+              className="general-products-prefooter-link"
+              onClick={() => window.scrollTo({ top: 0, behavior: 'instant' })}
+            >
+              Back to Life Insurance Products
             </Link>
           </div>
         </div>

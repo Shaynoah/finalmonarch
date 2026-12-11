@@ -1,8 +1,7 @@
 import React from 'react'
 
-import { motorCoverMedia } from '../data/motorCoverMedia'
-
-const motorVehicle2Image = motorCoverMedia.privateCar
+const motorVehicle2Image =
+  'https://res.cloudinary.com/diozv0xm2/image/upload/v1796981588/Kenyan_Highway_Through_Green_Hills_eqz08i.png'
 
 const MotorVehicle = () => {
   return (

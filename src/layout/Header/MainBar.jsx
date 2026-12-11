@@ -17,20 +17,30 @@ export default function MainBar({ openId, pathname, hash, onToggle, onOpenMobile
             const open = openId === section.id
             const current = sectionIsCurrent(section, pathname)
             return (
-              <button
+              <div
                 key={section.id}
-                type="button"
                 className={`main-trigger${open || current ? ' is-current' : ''}${open ? ' is-open' : ''}`}
-                aria-expanded={open}
-                aria-controls={`mega-${section.id}`}
-                ref={(node) => {
-                  triggerRefs.current[section.id] = node
-                }}
-                onClick={() => onToggle(section.id)}
               >
-                <span>{section.label}</span>
-                <ChevronIcon />
-              </button>
+                <Link
+                  className="main-trigger-link"
+                  to={section.overview?.href || '/'}
+                >
+                  {section.label}
+                </Link>
+                <button
+                  type="button"
+                  className="main-trigger-caret"
+                  aria-label={`Toggle ${section.label} menu`}
+                  aria-expanded={open}
+                  aria-controls={`mega-${section.id}`}
+                  ref={(node) => {
+                    triggerRefs.current[section.id] = node
+                  }}
+                  onClick={() => onToggle(section.id)}
+                >
+                  <ChevronIcon />
+                </button>
+              </div>
             )
           })}
         </nav>

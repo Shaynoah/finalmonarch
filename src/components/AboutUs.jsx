@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import './about.css'
 
@@ -131,7 +131,19 @@ function PhotoMask({ src, alt, position, variant }) {
 
 export default function AboutUs() {
   const pageRef = useRef(null)
+  const videoRef = useRef(null)
+  const [isPlaying, setIsPlaying] = useState(false)
   useReveal(pageRef)
+
+  const handlePlayFilm = () => {
+    setIsPlaying(true)
+    if (videoRef.current) {
+      if (videoRef.current.currentTime > 0 && videoRef.current.paused) {
+        videoRef.current.currentTime = 0
+      }
+      videoRef.current.play().catch(() => {})
+    }
+  }
 
   return (
     <div className="ab-page" ref={pageRef}>
@@ -174,6 +186,20 @@ export default function AboutUs() {
       <section className="ab-purpose" aria-label="Mission and vision">
         <div className="ab-wrap">
           <div className="ab-purpose-grid">
+            <article className="ab-purpose-panel ab-purpose-vision ab-reveal">
+              <img
+                className="ab-purpose-media"
+                src="https://res.cloudinary.com/diozv0xm2/image/upload/q_auto/f_auto/v1795766701/Golden_Sunrise_Mountain_Road_woepdz.png"
+                alt="A golden sunrise over a mountain road"
+                loading="lazy"
+              />
+              <div className="ab-purpose-shade" aria-hidden="true" />
+              <div className="ab-purpose-body">
+                <h3>Our Vision</h3>
+                <p>To be a World Class Insurer of Choice.</p>
+              </div>
+            </article>
+
             <article className="ab-purpose-panel ab-purpose-mission ab-reveal">
               <img
                 className="ab-purpose-media"
@@ -189,31 +215,46 @@ export default function AboutUs() {
                 </p>
               </div>
             </article>
-
-            <article className="ab-purpose-panel ab-purpose-vision ab-reveal">
-              <img
-                className="ab-purpose-media"
-                src="https://res.cloudinary.com/diozv0xm2/image/upload/q_auto/f_auto/v1795766701/Golden_Sunrise_Mountain_Road_woepdz.png"
-                alt="A golden sunrise over a mountain road"
-                loading="lazy"
-              />
-              <div className="ab-purpose-shade" aria-hidden="true" />
-              <div className="ab-purpose-body">
-                <h3>Our Vision</h3>
-                <p>To be a World Class Insurer of Choice.</p>
-              </div>
-            </article>
           </div>
         </div>
       </section>
 
-      <section className="ab-values" aria-labelledby="about-values">
+      <section className="ab-values ab-film-values" aria-labelledby="about-values">
         <div className="ab-wrap">
-          <header className="ab-values-head ab-reveal">
-            <h2 id="about-values">Our Core Values</h2>
-            <span className="ab-values-rule" aria-hidden="true" />
-          </header>
-          <ul className="ab-values-row ab-reveal">
+          <div className="ab-film-values-grid">
+            <div className="ab-film-frame">
+              <video
+                ref={videoRef}
+                className="ab-film-video"
+                src="https://res.cloudinary.com/diozv0xm2/video/upload/v1796978705/Video_1_-_Landscape-Monarch_rk8csu.mp4#t=2"
+                controls={isPlaying}
+                playsInline
+                preload="metadata"
+                onPlay={() => setIsPlaying(true)}
+                onEnded={() => setIsPlaying(false)}
+              />
+              {!isPlaying && (
+                <button
+                  type="button"
+                  className="ab-film-overlay"
+                  onClick={handlePlayFilm}
+                  aria-label="Play The Monarch Insurance brand film"
+                >
+                  <span className="ab-film-play" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M8 5.5v13l11-6.5-11-6.5z" />
+                    </svg>
+                  </span>
+                </button>
+              )}
+            </div>
+
+            <div className="ab-values-col">
+              <header className="ab-values-head ab-reveal">
+                <h2 id="about-values">Our Core Values</h2>
+                <span className="ab-values-rule" aria-hidden="true" />
+              </header>
+              <ul className="ab-values-row ab-reveal">
             {values.map((value, index) => (
               <li key={value.label} style={{ '--ab-step': index }}>
                 <span className="ab-orb" aria-hidden="true">
@@ -223,7 +264,9 @@ export default function AboutUs() {
                 <span className="ab-values-label">{value.label}</span>
               </li>
             ))}
-          </ul>
+              </ul>
+            </div>
+          </div>
         </div>
       </section>
 

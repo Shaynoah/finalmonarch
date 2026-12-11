@@ -57,15 +57,21 @@ export default function ProductGrid() {
               <Link className={`mh-product mh-product-${product.media}`} to={product.href}>
                 <span className="mh-product-media">
                   <MediaFrame media={productMedia[product.media]} decorative />
-                  <span className="mh-product-shade" aria-hidden="true" />
-                  <span className="mh-product-meta">
-                    <span className="mh-product-name">{product.name}</span>
-                    <span className="mh-product-note">{product.text}</span>
-                    <span className="mh-product-label">Explore Covers</span>
-                  </span>
-                  <span className="mh-product-arrow" aria-hidden="true">
-                    <svg viewBox="0 0 24 24">
-                      <path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+                </span>
+                <span className="mh-product-body">
+                  <span className="mh-product-name">{product.name}</span>
+                  <span className="mh-product-note">{product.text}</span>
+                  <span className="mh-product-cta">
+                    <span>Explore Covers</span>
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path
+                        d="M7 17L17 7M9 7h8v8"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="1.9"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
                     </svg>
                   </span>
                 </span>

@@ -111,39 +111,39 @@ export const generalProductFamilies = [
 export const lifeProductFamilies = [
   {
     id: 'loan-mortgage',
-    title: 'Loan & mortgage protection',
+    title: 'Loan & Mortgage Protection',
     sections: [
       {
         title: '',
         items: [
-          { label: 'Group credit assurance', link: '/group-credit-life' },
-          { label: 'Group mortgage protection', link: '/group-mortgage-protection' },
+          { label: 'Group Credit Assurance', link: '/group-credit-life' },
+          { label: 'Group Mortgage Protection', link: '/group-mortgage-protection' },
         ],
       },
     ],
   },
   {
     id: 'life-protection',
-    title: 'Life protection covers',
+    title: 'Life Protection Covers',
     sections: [
       {
         title: '',
         items: [
-          { label: 'Group life assurance', link: '/group-life' },
-          { label: 'Group last expense', link: '/group-life-insurance' },
-          { label: 'Individual last expense', link: '/individual-last-expense' },
+          { label: 'Group Life Assurance', link: '/group-life' },
+          { label: 'Group Last Expense', link: '/group-life-insurance' },
+          { label: 'Individual Last Expense', link: '/individual-last-expense' },
         ],
       },
     ],
   },
   {
     id: 'pensions-savings',
-    title: 'Pensions & savings',
+    title: 'Pensions & Savings',
     sections: [
       {
         title: '',
         items: [
-          { label: 'Individual pension plan', link: '/individual-pension' },
+          { label: 'Individual Pension Plan', link: '/individual-pension' },
         ],
       },
     ],

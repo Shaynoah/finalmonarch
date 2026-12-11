@@ -3,6 +3,8 @@ import React from 'react'
 import { motorCoverMedia } from '../data/motorCoverMedia'
 
 const motor2Image = motorCoverMedia.motorcycle
+const electricBikeImage =
+  'https://res.cloudinary.com/diozv0xm2/image/upload/v1796818693/electric_b456fc.jpg'
 
 const MotorCycle = () => {
   return (
@@ -47,6 +49,23 @@ const MotorCycle = () => {
                   Protect your motorcycle and your peace of mind. Our comprehensive coverage extends to both personal and commercial motorcycles, ensuring you're covered on every ride.
                 </p>
               </div>
+            </div>
+          </div>
+
+          {/* Electric Bikes Section */}
+          <div className="insurance-form-wrapper" style={{ marginTop: '3rem' }}>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+              <div style={{ padding: '2rem' }}>
+                <h3 style={{ fontSize: '1.75rem', fontWeight: '700', color: 'var(--black)', marginBottom: '1rem' }}>
+                  Electric Bikes
+                </h3>
+                <p style={{ fontSize: '1.125rem', lineHeight: '1.8', color: 'var(--text-dark)', marginBottom: '1.5rem' }}>
+                  Our cover extends to electric motorcycles, supporting riders who are embracing cleaner, more sustainable mobility options.
+                </p>
+              </div>
+            </div>
+            <div className="insurance-form-image">
+              <img loading="lazy" src={electricBikeImage} alt="Electric motorcycle covered under Monarch Insurance" />
             </div>
           </div>
         </div>

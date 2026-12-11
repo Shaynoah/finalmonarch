@@ -157,7 +157,7 @@
   display: block;
   width: 100%;
   flex: none;
-  height: 260px;
+  height: 200px;
   object-fit: cover;
   object-position: center;
   transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
@@ -175,11 +175,11 @@
   position: relative;
   z-index: 1;
   display: grid;
-  gap: 10px;
+  gap: 8px;
   flex: 1 1 auto;
   align-content: start;
-  min-height: 148px;
-  padding: 22px 24px 24px;
+  min-height: 116px;
+  padding: 18px 22px 20px;
   color: var(--ab-ink);
   background: #fff;
   border-top: 3px solid var(--ab-brown);
@@ -201,10 +201,6 @@
   font-size: 15.5px;
   font-weight: 500;
   line-height: 1.55;
-}
-
-.ab-purpose-vision .ab-purpose-body h3 {
-  color: var(--ab-brown);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -818,5 +814,183 @@
   .ab-btn,
   .ab-leaders-more {
     transition: none;
+  }
+}
+
+/* Brand Film + Core Values Side-by-Side */
+.ab-film-values .ab-wrap {
+  width: min(1340px, calc(100% - 48px));
+  max-width: none;
+}
+
+.ab-film-values-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.75fr) minmax(0, 0.75fr);
+  gap: 36px;
+  align-items: center;
+}
+
+.ab-values-col {
+  padding: 26px 28px;
+  background: #ffffff;
+  border: 1px solid #d9e5de;
+  border-radius: 24px 8px 24px 8px;
+  box-shadow: 0 14px 36px rgba(6, 75, 50, 0.06);
+}
+
+.ab-values-col .ab-values-head {
+  margin-bottom: 18px;
+}
+
+.ab-values-col .ab-values-head h2 {
+  font-size: 1.55rem;
+}
+
+.ab-values-col .ab-values-row {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ab-values-col .ab-values-row li {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 16px;
+  text-align: left;
+  background: #f5f9f7;
+  border: 1px solid #e1ebe5;
+  border-radius: 14px;
+  transition: transform 200ms ease, border-color 200ms ease, background-color 200ms ease;
+}
+
+.ab-values-col .ab-values-row li:hover {
+  transform: translateX(4px);
+  background: #ffffff;
+  border-color: rgba(201, 163, 99, 0.7);
+}
+
+.ab-values-col .ab-orb {
+  width: 40px;
+  height: 40px;
+  margin: 0;
+  flex: none;
+}
+
+.ab-values-col .ab-orb svg {
+  width: 19px;
+  height: 19px;
+}
+
+@media (max-width: 960px) {
+  .ab-film-values-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .ab-values-col {
+    padding: 22px 20px;
+  }
+}
+
+.ab-film-frame {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border-radius: 28px 10px 28px 10px;
+  overflow: hidden;
+  background: #021f14;
+  border: 1.5px solid rgba(201, 163, 99, 0.45);
+  box-shadow: 0 24px 56px rgba(3, 45, 29, 0.18);
+}
+
+.ab-film-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.ab-film-overlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: radial-gradient(circle at center, rgba(2, 31, 20, 0.18) 0%, rgba(2, 31, 20, 0.48) 100%);
+  cursor: pointer;
+  transition: background-color 240ms ease;
+}
+
+.ab-film-overlay:hover {
+  background: radial-gradient(circle at center, rgba(2, 31, 20, 0.1) 0%, rgba(2, 31, 20, 0.36) 100%);
+}
+
+.ab-film-play {
+  display: grid;
+  place-items: center;
+  width: 82px;
+  height: 82px;
+  border-radius: 50%;
+  background: rgba(6, 75, 50, 0.9);
+  border: 2px solid #c9a363;
+  color: #ffffff;
+  box-shadow:
+    0 0 0 12px rgba(201, 163, 99, 0.22),
+    0 16px 36px rgba(0, 0, 0, 0.35);
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 240ms ease,
+    box-shadow 240ms ease;
+}
+
+.ab-film-play svg {
+  width: 32px;
+  height: 32px;
+  margin-left: 3px;
+}
+
+.ab-film-overlay:hover .ab-film-play {
+  transform: scale(1.08);
+  background: #c9a363;
+  color: #021f14;
+  box-shadow:
+    0 0 0 18px rgba(201, 163, 99, 0.28),
+    0 20px 44px rgba(0, 0, 0, 0.4);
+}
+
+@media (max-width: 720px) {
+  .ab-film-values .ab-wrap {
+    width: min(1340px, calc(100% - 32px));
+  }
+
+  .ab-purpose-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ab-purpose-media {
+    height: 175px;
+  }
+
+  .ab-film-frame {
+    border-radius: 20px 8px 20px 8px;
+  }
+
+  .ab-film-play {
+    width: 64px;
+    height: 64px;
+  }
+
+  .ab-film-play svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  .ab-values-col {
+    padding: 20px 16px;
+  }
+
+  .ab-values-col .ab-values-row li {
+    padding: 10px 12px;
   }
 }

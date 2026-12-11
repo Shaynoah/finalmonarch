@@ -46,7 +46,7 @@ export default function LatestNews() {
                       </h3>
                       {post.summary ? <p className="mh-news-excerpt">{post.summary}</p> : null}
                       <Link className="mh-more" to={`/blog/${post.slug}`}>
-                        Read Our Story
+                        Read More
                         <svg viewBox="0 0 24 24" aria-hidden="true">
                           <path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
                         </svg>
