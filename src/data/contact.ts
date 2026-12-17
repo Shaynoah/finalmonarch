@@ -49,6 +49,8 @@ const phone = (localDigits: string, main = false): PhoneNumber => {
 
 export const contact = {
   email: 'info@monarchinsurance.co.ke',
+  /** Product enquiries and quote requests */
+  requestsEmail: 'requests@monarchinsurance.co.ke',
   /** Same line already linked from the site: https://wa.me/254738669931 */
   whatsappE164: '+254738669931',
   whatsappDisplay: '0738 669 931',

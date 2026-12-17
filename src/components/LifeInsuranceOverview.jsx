@@ -227,9 +227,9 @@ const LifeInsuranceOverview = () => {
                 <span>Call {mainPhone.display}</span>
               </a>
             ) : null}
-            <a className="gi-btn-outline" href={`mailto:${contact.email}`}>
+            <a className="gi-btn-outline" href={`mailto:${contact.requestsEmail}`}>
               <MailIcon />
-              <span>Email {contact.email}</span>
+              <span>Email {contact.requestsEmail}</span>
             </a>
           </div>
         </section>

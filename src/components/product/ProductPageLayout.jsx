@@ -185,9 +185,9 @@ export default function ProductPageLayout({
                 <span>Call {mainPhone.display}</span>
               </a>
             ) : null}
-            <a className="pp-btn pp-btn-secondary" href={`mailto:${contact.email}`}>
+            <a className="pp-btn pp-btn-secondary" href={`mailto:${contact.requestsEmail}`}>
               <MailIcon />
-              <span>Email {contact.email}</span>
+              <span>Email {contact.requestsEmail}</span>
             </a>
           </div>
         </section>

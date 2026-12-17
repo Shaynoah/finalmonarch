@@ -97,9 +97,9 @@ export default function ArticlePage() {
   return (
     <>
       <SEO
-        title={`${post.title} | The Monarch blog`}
+        title={`${post.title} | News & Insights`}
         description={post.summary}
-        ogTitle={`${post.title} | The Monarch blog`}
+        ogTitle={`${post.title} | News & Insights`}
         ogDescription={post.summary}
         ogType="article"
         ogImage={ogImage}
@@ -115,7 +115,7 @@ export default function ArticlePage() {
             <nav className="bl-crumb" aria-label="Breadcrumb">
               <ol>
                 <li>
-                  <Link to="/blog">Blog</Link>
+                  <Link to="/blog">News &amp; Insights</Link>
                 </li>
                 <li>
                   <Link to={topicHref(post.topic)}>{post.topic}</Link>

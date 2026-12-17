@@ -72,10 +72,10 @@ export default function BlogPage() {
                 <li>
                   <Link to="/">Home</Link>
                 </li>
-                <li aria-current="page">Blog</li>
+                <li aria-current="page">News &amp; Insights</li>
               </ol>
             </nav>
-            <h1 className="bl-h1">Our Blog</h1>
+            <h1 className="bl-h1">News &amp; Insights</h1>
             <div className="bl-topics" role="group" aria-label="Topics">
               <button type="button" className="bl-topic-btn" aria-pressed={topic === null} onClick={() => chooseTopic(null)}>
                 All <span className="bl-topic-count">{total}</span>

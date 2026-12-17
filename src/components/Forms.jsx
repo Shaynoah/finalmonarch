@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react'
+import { contact } from '../data/contact'
 import './forms.css'
 import bondApplicationForm from '../forms/BOND-APPLICATION-FORM.pdf'
 import burglaryForm from '../forms/Burglary-Proposal-Form.pdf'
@@ -165,8 +166,8 @@ const Forms = () => {
             <div className="fm-title-rule" aria-hidden="true" />
             <p className="fm-subtitle">
               Download &amp; complete the relevant proposal form for your insurance cover. Once completed, email the form to{' '}
-              <a className="fm-email-link" href="mailto:requests@monarchinsurance.co.ke">
-                requests@monarchinsurance.co.ke
+              <a className="fm-email-link" href={`mailto:${contact.requestsEmail}`}>
+                {contact.requestsEmail}
               </a>{' '}
               for processing.
             </p>

@@ -345,10 +345,10 @@ const seoByPath = {
     keywords: 'insurance service providers Kenya, roadside assistance Kenya',
   },
   '/blog': {
-    title: 'Blog | The Monarch Insurance',
+    title: 'News & Insights | The Monarch Insurance',
     description:
       'Guides, customer stories and company news to help you get the most from your cover.',
-    keywords: 'The Monarch Insurance blog, insurance guides Kenya, The Monarch Insurance news',
+    keywords: 'The Monarch Insurance news, insurance insights Kenya, The Monarch Insurance guides',
   },
   '/careers': {
     title: 'Insurance Careers | Monarch Kenya',

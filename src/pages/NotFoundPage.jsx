@@ -4,7 +4,7 @@ import Footer from '../components/Footer'
 
 const quickLinks = [
   { to: '/', label: 'Back to Home' },
-  { to: '/blog', label: 'Read the blog' },
+  { to: '/blog', label: 'News & Insights' },
   { to: '/get-a-quote', label: 'Get a Quote' },
   { to: '/report-claim', label: 'Report a Claim' },
   { to: '/motor-vehicle', label: 'Motor Vehicle Insurance' },
