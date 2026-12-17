@@ -1,5 +1,5 @@
 const MOTOR_HERO =
-  'https://res.cloudinary.com/diozv0xm2/image/upload/c_fill,g_auto,w_2200,h_1100,q_auto:best,f_auto/v1796550396/MOTOR_INSURANCE_PSV_krbc8a.png'
+  'https://res.cloudinary.com/diozv0xm2/image/upload/c_fill,g_auto,w_2200,h_1100,q_auto:best,f_auto/v1797427186/Motor_Cover_Homepage_gya4zs.png'
 
 const EMOTOR_HERO =
   'https://res.cloudinary.com/diozv0xm2/image/upload/v1796818693/electric_b456fc.jpg'
@@ -9,6 +9,9 @@ const AIBK_HERO =
 
 const CIO100_HERO =
   'https://res.cloudinary.com/diozv0xm2/image/upload/c_fill,g_face,w_2200,h_1100,q_auto:best,f_auto/v1796215276/DAY_01-173_ni1tod.png'
+
+const AGENT_BIMA_HERO =
+  'https://res.cloudinary.com/diozv0xm2/image/upload/c_fill,g_auto,w_2200,h_1100,q_auto:best,f_auto/v1797427384/Agent_Bima_Homepage_1_xxofje.png'
 
 /**
  * Final photographs replace `src`. An empty src shows the branded frame.
@@ -22,8 +25,8 @@ export const heroMedia = {
   },
   motor: {
     src: MOTOR_HERO,
-    alt: 'A smiling driver giving a thumbs up from his car window',
-    position: 'center 25%',
+    alt: 'Motor insurance cover for drivers and vehicles in Kenya',
+    position: 'center 40%',
     zoom: false,
   },
   emotor: {
@@ -37,6 +40,12 @@ export const heroMedia = {
     alt: 'Denis Njatha presenting at the CIO100 Symposium and Awards 2026 in Diani',
     position: 'center 28%',
   },
+  agentBima: {
+    src: AGENT_BIMA_HERO,
+    alt: 'Agent Bima digital motor insurance platform for licensed agents',
+    position: 'center 40%',
+    zoom: false,
+  },
 }
 
 const productCover = (publicId, version, transform = 'c_fill,g_auto') =>
@@ -46,8 +55,8 @@ const productCover = (publicId, version, transform = 'c_fill,g_auto') =>
 export const productMedia = {
   motor: {
     src: productCover('MOTOR_INSURANCE_COVER_pmj8em', '1796708269', 'c_fill,g_auto'),
-    alt: 'Motorcyclist waiting in city traffic',
-    position: 'center 46%',
+    alt: 'Motor insurance cover for riders and vehicles in Kenya',
+    position: 'center 40%',
   },
   home: {
     src: productCover('HOME_PERSONAL_COVER_HOME_xebm5z', '1796709542', 'c_fill,g_auto'),

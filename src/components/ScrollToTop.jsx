@@ -35,8 +35,9 @@ const ScrollToTop = () => {
       const attempt = (triesLeft) => {
         if (cancelled) return
         if (scrollToHash(false)) {
-          timers.push(window.setTimeout(() => !cancelled && scrollToHash(false), 120))
-          timers.push(window.setTimeout(() => !cancelled && scrollToHash(false), 320))
+          timers.push(window.setTimeout(() => !cancelled && scrollToHash(false), 80))
+          timers.push(window.setTimeout(() => !cancelled && scrollToHash(false), 200))
+          timers.push(window.setTimeout(() => !cancelled && scrollToHash(false), 450))
           return
         }
         if (triesLeft <= 0) return

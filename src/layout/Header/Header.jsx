@@ -64,6 +64,15 @@ export default function Header() {
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
+  const hoverCloseTimer = useRef(null)
+
+  const clearHoverClose = useCallback(() => {
+    if (hoverCloseTimer.current) {
+      clearTimeout(hoverCloseTimer.current)
+      hoverCloseTimer.current = null
+    }
+  }, [])
+
   const closeMobile = useCallback(() => {
     setMobileOpen(false)
     if (menuButtonFocus.current instanceof HTMLElement) menuButtonFocus.current.focus()
@@ -93,7 +102,31 @@ export default function Header() {
     }
   }, [openId])
 
-  const toggle = (id) => setOpenId((current) => (current === id ? null : id))
+  useEffect(() => () => clearHoverClose(), [clearHoverClose])
+
+  const toggle = (id) => {
+    clearHoverClose()
+    setOpenId((current) => (current === id ? null : id))
+  }
+
+  const openOnHover = (id) => {
+    if (typeof window !== 'undefined' && window.matchMedia('(hover: hover) and (pointer: fine)').matches === false) {
+      return
+    }
+    clearHoverClose()
+    setOpenId(id)
+  }
+
+  const scheduleHoverClose = () => {
+    if (typeof window !== 'undefined' && window.matchMedia('(hover: hover) and (pointer: fine)').matches === false) {
+      return
+    }
+    clearHoverClose()
+    hoverCloseTimer.current = setTimeout(() => {
+      setOpenId(null)
+      hoverCloseTimer.current = null
+    }, 180)
+  }
 
   return (
     <>
@@ -110,6 +143,9 @@ export default function Header() {
           pathname={location.pathname}
           hash={location.hash}
           onToggle={toggle}
+          onHoverOpen={openOnHover}
+          onHoverLeave={scheduleHoverClose}
+          onHoverStay={clearHoverClose}
           onOpenMobile={() => {
             menuButtonFocus.current = document.activeElement
             setOpenId(null)

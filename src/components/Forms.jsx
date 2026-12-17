@@ -8,6 +8,7 @@ import directorsOfficersForm from '../forms/DIRECTORS-OFFICERS-LIABILITY-INSURAN
 import domesticPackageForm from '../forms/Domestic-Package-Proposal-Form.pdf'
 import electronicEquipmentForm from '../forms/Electronic-Equipment-Proposal-Form.pdf'
 import fireAndPerilsForm from '../forms/Fire-and-Perils-Proposal-form.pdf'
+import funeralCoverForm from '../forms/PROPOSAL-FORM_Funeral_Cover-Current.pdf'
 import groupAccidentForm from '../forms/Group-Accident-Proposal-Form.pdf'
 import industrialAllRisksForm from '../forms/INDUSTRIAL-ALL-RISKS-PROPOSAL-FORM.pdf'
 import machineryBreakdownForm from '../forms/MACHINERY-BREAKDOWN-PROPOSAL-FORM-1.pdf'
@@ -77,55 +78,62 @@ const Forms = () => {
     },
     {
       id: 9,
+      title: 'Funeral Cover Proposal Form',
+      description: 'Proposal form for Funeral Cover and Last Expense insurance.',
+      file: funeralCoverForm,
+      category: 'Life Insurance'
+    },
+    {
+      id: 10,
       title: 'Group Accident Proposal Form',
       description: 'Application form for Group Accident insurance coverage.',
       file: groupAccidentForm,
       category: 'Life Insurance'
     },
     {
-      id: 10,
+      id: 11,
       title: 'Industrial All Risks Proposal Form',
       description: 'Application form for Industrial All Risks insurance coverage.',
       file: industrialAllRisksForm,
       category: 'General Insurance'
     },
     {
-      id: 11,
+      id: 12,
       title: 'Machinery Breakdown Proposal Form',
       description: 'Application form for Machinery Breakdown insurance coverage.',
       file: machineryBreakdownForm,
       category: 'General Insurance'
     },
     {
-      id: 12,
+      id: 13,
       title: 'Personal Accident Proposal Form',
       description: 'Application form for Personal Accident insurance coverage.',
       file: personalAccidentForm,
       category: 'Life Insurance'
     },
     {
-      id: 13,
+      id: 14,
       title: 'Plate Glass Insurance Proposal Form',
       description: 'Application form for Plate Glass insurance coverage.',
       file: plateGlassForm,
       category: 'General Insurance'
     },
     {
-      id: 14,
+      id: 15,
       title: 'Professional Indemnity Proposal Form',
       description: 'Application form for Professional Indemnity insurance coverage.',
       file: professionalIndemnityForm,
       category: 'General Insurance'
     },
     {
-      id: 15,
+      id: 16,
       title: 'Public Liability Proposal Form',
       description: 'Application form for Public Liability insurance coverage.',
       file: publicLiabilityForm,
       category: 'General Insurance'
     },
     {
-      id: 16,
+      id: 17,
       title: 'WIBA Proposal Form',
       description: 'Application form for Work Injury Benefits Act (WIBA) insurance coverage.',
       file: wibaForm,

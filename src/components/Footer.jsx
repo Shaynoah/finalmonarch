@@ -53,7 +53,7 @@ const Footer = () => {
   const mombasa = branches.find((branch) => branch.id === 'mombasa')
 
   const insuranceLinks = [
-    { href: '/motor-vehicle', label: 'Motor' },
+    { href: '/general-insurance#motor-insurance', label: 'Motor Insurance' },
     { href: '/general-insurance#bonds', label: 'Bonds' },
     { href: '/professional-indemnity', label: 'Professional Indemnity' },
     { href: '/domestic-package', label: 'Domestic Package' },

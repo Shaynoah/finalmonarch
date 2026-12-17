@@ -1,0 +1,247 @@
+.ab-page {
+  --ab-green: #064b32;
+  --ab-green-deep: #032d1d;
+  --ab-gold: #c9a363;
+  --ab-ink: #17231d;
+  --ab-muted: #50665d;
+  color: var(--ab-ink);
+  background: #fff;
+}
+
+.ab-page h1,
+.ab-page h2,
+.ab-page h3,
+.ab-page p {
+  margin: 0;
+}
+
+.ab-wrap {
+  width: min(920px, calc(100% - 40px));
+  margin: 0 auto;
+}
+
+.ab-hero {
+  padding: 72px 0 64px;
+  background-position: center 30%;
+  background-size: cover;
+  background-repeat: no-repeat;
+  color: #fff;
+  border-radius: 0 0 28px 12px;
+}
+
+.ab-hero-inner {
+  max-width: 720px;
+}
+
+.ab-kicker {
+  margin: 0 0 12px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ab-gold);
+}
+
+.ab-hero h1 {
+  margin: 0 0 16px;
+  font-size: clamp(2rem, 4.5vw, 3.1rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.08;
+}
+
+.ab-hero-lead {
+  margin: 0 0 28px;
+  max-width: 540px;
+  font-size: 1.05rem;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.ab-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.ab-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 22px;
+  border-radius: 999px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 180ms ease, border-color 180ms ease, transform 180ms ease;
+}
+
+.ab-btn-gold {
+  background: var(--ab-gold);
+  color: #021f14;
+  border: 1.5px solid var(--ab-gold);
+}
+
+.ab-btn-gold:hover {
+  background: #dbb97d;
+  border-color: #dbb97d;
+  transform: translateY(-1px);
+}
+
+.ab-btn-ghost {
+  background: transparent;
+  color: #fff;
+  border: 1.5px solid rgba(255, 255, 255, 0.45);
+}
+
+.ab-btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: #fff;
+}
+
+.ab-body {
+  padding: 48px 0 72px;
+  display: grid;
+  gap: 40px;
+}
+
+.ab-section h2 {
+  margin: 0 0 16px;
+  color: var(--ab-green);
+  font-size: clamp(1.45rem, 2.4vw, 1.85rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.ab-section p,
+.ab-lead,
+.ab-note,
+.ab-assist p,
+.ab-cta p {
+  color: var(--ab-muted);
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
+.ab-section p + p {
+  margin-top: 14px;
+}
+
+.ab-lead {
+  margin: 0 0 22px;
+}
+
+.ab-section a {
+  color: var(--ab-green);
+  font-weight: 700;
+}
+
+.ab-steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 18px;
+}
+
+.ab-steps li {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 16px;
+  padding: 18px 18px 18px 16px;
+  background: #f4f8f6;
+  border: 1px solid #d9e5de;
+  border-radius: 18px 6px 18px 6px;
+}
+
+.ab-step-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--ab-green);
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: 800;
+  flex: none;
+}
+
+.ab-steps h3 {
+  margin: 0 0 6px;
+  color: var(--ab-ink);
+  font-size: 1.05rem;
+  font-weight: 800;
+}
+
+.ab-note {
+  margin-top: 18px;
+  padding: 16px 18px;
+  background: #fff8eb;
+  border: 1px solid rgba(201, 163, 99, 0.45);
+  border-radius: 14px;
+  color: #5c4a2a;
+}
+
+.ab-assist,
+.ab-cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px 28px;
+  padding: 28px 30px;
+  border-radius: 24px 8px 24px 8px;
+}
+
+.ab-assist {
+  background: #edf5f0;
+  border: 1px solid #d9e5de;
+}
+
+.ab-assist h2,
+.ab-cta h2 {
+  margin: 0 0 8px;
+  color: var(--ab-green);
+  font-size: clamp(1.25rem, 2.2vw, 1.55rem);
+  font-weight: 800;
+}
+
+.ab-cta {
+  background: linear-gradient(135deg, var(--ab-green) 0%, var(--ab-green-deep) 100%);
+  border: 1px solid rgba(201, 163, 99, 0.35);
+  color: #fff;
+  box-shadow: 0 16px 36px rgba(3, 45, 29, 0.14);
+}
+
+.ab-cta h2 {
+  color: #fff;
+}
+
+.ab-cta p {
+  color: rgba(255, 255, 255, 0.86);
+  max-width: 520px;
+}
+
+@media (max-width: 720px) {
+  .ab-hero {
+    padding: 48px 0 40px;
+  }
+
+  .ab-body {
+    padding: 36px 0 56px;
+    gap: 32px;
+  }
+
+  .ab-assist,
+  .ab-cta {
+    padding: 22px 20px;
+  }
+
+  .ab-btn {
+    width: 100%;
+  }
+}

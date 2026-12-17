@@ -1,5 +1,5 @@
-import React, { useMemo, useState } from 'react'
-import { Link } from 'react-router-dom'
+import React, { useEffect, useMemo, useState } from 'react'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { generalProductFamilies } from '../data/productCatalog'
 import { motorCoverMedia } from '../data/motorCoverMedia'
 import { bondsCoverMedia } from '../data/bondsCoverMedia'
@@ -42,7 +42,7 @@ const itemNotes = {
 const sectionImages = {
   'Liability insurance': businessCoverMedia.liability,
   'Property & premises': businessCoverMedia.property,
-  'Theft & money': businessCoverMedia.property,
+  'Theft & money': businessCoverMedia.burglary,
   'Engineering, machinery & equipment': businessCoverMedia.engineering,
   'Work injury & accident': businessCoverMedia.workplace,
   'Goods & shipping': businessCoverMedia.cargo,
@@ -64,8 +64,22 @@ function ArrowIcon() {
 }
 
 const GeneralInsuranceOverview = () => {
-  const [activeFamily, setActiveFamily] = useState('all')
+  const location = useLocation()
+  const navigate = useNavigate()
+  const familyIds = useMemo(() => new Set(generalProductFamilies.map((fam) => fam.id)), [])
+  const hashFamily = location.hash.replace(/^#/, '')
+  const initialFamily = familyIds.has(hashFamily) ? hashFamily : 'all'
+  const [activeFamily, setActiveFamily] = useState(initialFamily)
   const [query, setQuery] = useState('')
+
+  useEffect(() => {
+    const id = location.hash.replace(/^#/, '')
+    if (familyIds.has(id)) {
+      setActiveFamily(id)
+      return
+    }
+    if (!id) setActiveFamily('all')
+  }, [location.hash, familyIds])
 
   const familyCounts = useMemo(() => {
     const map = {}
@@ -103,8 +117,21 @@ const GeneralInsuranceOverview = () => {
 
   const selectFamily = (id) => {
     setActiveFamily(id)
-    const target = document.getElementById('gi-catalog')
-    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    const nextHash = id === 'all' ? '/general-insurance' : `/general-insurance#${id}`
+    navigate(nextHash, { replace: true })
+    window.requestAnimationFrame(() => {
+      const target = document.getElementById(id === 'all' ? 'gi-catalog' : id)
+      if (!target) return
+      const header = document.querySelector('.site-header') || document.querySelector('header')
+      const spacer = document.querySelector('.header-spacer')
+      const headerHeight = Math.max(
+        header ? header.getBoundingClientRect().height : 0,
+        spacer ? spacer.getBoundingClientRect().height : 0,
+        140
+      )
+      const top = target.getBoundingClientRect().top + window.scrollY - headerHeight - 28
+      window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' })
+    })
   }
 
   return (
@@ -217,7 +244,9 @@ const GeneralInsuranceOverview = () => {
                   </div>
                 ) : (
                   <>
-                    <div className="gi-cards-grid">
+                    <div
+                      className={`gi-cards-grid gi-cards-count-${Math.min(flatItems.length, 4)}`}
+                    >
                       {flatItems.map((item) => (
                         <Link key={`${item.label}-${item.link}`} to={item.link} className="gi-card">
                           <div className="gi-card-media">

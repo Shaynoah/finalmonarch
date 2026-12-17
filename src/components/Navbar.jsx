@@ -1,9 +1,26 @@
 import React, { useState, useEffect, useRef } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { contact } from '../data/contact'
+import { generalProductFamilies, lifeProductFamilies } from '../data/productCatalog'
 
 const logoImage = 'https://res.cloudinary.com/diozv0xm2/image/upload/q_auto/f_auto/v1776416275/logo_brgjho.jpg'
 const MOBILE_NAV_BREAKPOINT = 1280
+
+const linkToNavId = (link) =>
+  String(link || '')
+    .replace(/^\//, '')
+    .replace(/[?&=]/g, '-')
+
+const flattenFamilyProducts = (families) =>
+  families.flatMap((family) =>
+    family.sections.flatMap((section) =>
+      section.items.map((item) => ({
+        id: linkToNavId(item.link),
+        label: item.label,
+        link: item.link,
+      }))
+    )
+  )
 
 const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false)
@@ -123,33 +140,24 @@ const Navbar = () => {
 
   const navItems = [
     { id: 'home', label: 'Home' },
-    { 
-      id: 'insurance', 
+    {
+      id: 'insurance',
       label: 'Insurance products',
       hasSubmenu: true,
-      isInsuranceCategory: false,
       submenuItems: [
         {
           id: 'life-insurance',
           label: 'Life Insurance',
-          icon: (
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-              <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
-            </svg>
-          ),
-          hasNestedSubmenu: false
+          hasNestedSubmenu: true,
+          nestedSubmenuItems: flattenFamilyProducts(lifeProductFamilies),
         },
         {
           id: 'general-insurance',
           label: 'General Insurance',
-          icon: (
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-            </svg>
-          ),
-          hasNestedSubmenu: false
-        }
-      ]
+          hasNestedSubmenu: true,
+          nestedSubmenuItems: flattenFamilyProducts(generalProductFamilies),
+        },
+      ],
     },
     { 
       id: 'pages', 
@@ -350,6 +358,13 @@ const Navbar = () => {
     if (typeof window !== 'undefined' && window.innerWidth > MOBILE_NAV_BREAKPOINT) {
       setSuppressDesktopSubmenuHover(true)
     }
+  }
+
+  const navigateProductLink = (link) => {
+    if (!link) return
+    navigate(link)
+    resetMenusAfterSubmenuChoice()
+    window.scrollTo({ top: 0, behavior: 'instant' })
   }
 
   const handleNavClick = (e, sectionId) => {
@@ -787,11 +802,8 @@ const Navbar = () => {
     }
   }
 
-  /** Insurance mega menu: column headers that should accordion (only one open on mobile). */
-  const insuranceTopLevelColumnIds = new Set([
-    'life-insurance',
-    'general-insurance',
-  ])
+  /** Insurance menu: only one of Life / General open on mobile. */
+  const insuranceTopLevelColumnIds = new Set(['life-insurance', 'general-insurance'])
 
   const handleSubmenuToggle = (itemId, e) => {
     if (window.innerWidth <= MOBILE_NAV_BREAKPOINT) {
@@ -876,28 +888,15 @@ const Navbar = () => {
 
     setOpenSubmenuColumns((prev) => {
       const wasOpen = !!prev[columnId]
-
       if (wasOpen) {
         const next = { ...prev }
         delete next[columnId]
-        if (insuranceTopLevelColumnIds.has(columnId)) {
-          for (const k of Object.keys(next)) {
-            if (!insuranceTopLevelColumnIds.has(k)) delete next[k]
-          }
-        }
         return next
       }
-
       if (insuranceTopLevelColumnIds.has(columnId)) {
         return { [columnId]: true }
       }
-
-      const next = { ...prev }
-      for (const k of Object.keys(next)) {
-        if (!insuranceTopLevelColumnIds.has(k)) delete next[k]
-      }
-      next[columnId] = true
-      return next
+      return { ...prev, [columnId]: true }
     })
   }
 
@@ -1073,21 +1072,31 @@ const Navbar = () => {
                         const isColumnOpen = openSubmenuColumns[subItem.id]
                         
                         return (
-                          <div key={subItem.id} className="submenu-column">
+                          <div
+                            key={subItem.id}
+                            className="submenu-column"
+                            onMouseEnter={() => {
+                              if (
+                                typeof window !== 'undefined' &&
+                                window.innerWidth > MOBILE_NAV_BREAKPOINT &&
+                                hasNestedChildren
+                              ) {
+                                setOpenSubmenuColumns({ [subItem.id]: true })
+                              }
+                            }}
+                          >
                             {hasNestedChildren ? (
                               <>
                                 <div 
                                   className="submenu-column-header"
                                   onClick={(e) => {
-                                    if (subItem.id === 'life-insurance') {
-                                      handleNavClick(e, 'life-insurance')
+                                    if (window.innerWidth <= MOBILE_NAV_BREAKPOINT) {
+                                      toggleSubmenuColumn(subItem.id, e, item.id)
                                       return
                                     }
-                                    if (subItem.id === 'general-insurance') {
-                                      handleNavClick(e, 'general-insurance')
-                                      return
+                                    if (subItem.id === 'life-insurance' || subItem.id === 'general-insurance') {
+                                      handleNavClick(e, subItem.id)
                                     }
-                                    toggleSubmenuColumn(subItem.id, e, item.id)
                                   }}
                                 >
                                   <span className={`submenu-header-arrow ${isColumnOpen ? 'open' : ''}`}>
@@ -1098,62 +1107,23 @@ const Navbar = () => {
                                   <span className="submenu-header-title">{subItem.label}</span>
                                 </div>
                                 <div className={`submenu-column-items ${isColumnOpen ? 'open' : ''}`}>
-                                  {subItem.nestedSubmenuItems.map((nestedItem, nestedIndex) => {
-                                    const hasNestedItems = !!(nestedItem.hasNestedSubmenu && nestedItem.nestedSubmenuItems?.length)
-                                    const isNestedOpen = openSubmenuColumns[nestedItem.id]
-                                    
-                                    return (
-                                      <div key={`${nestedItem.id}-${nestedIndex}`}>
-                                        {hasNestedItems ? (
-                                          <>
-                                            <div 
-                                              className="submenu-column-item submenu-nested-header"
-                                              onClick={(e) => {
-                                                if (window.innerWidth <= MOBILE_NAV_BREAKPOINT) {
-                                                  e.preventDefault()
-                                                  e.stopPropagation()
-                                                  toggleSubmenuColumn(nestedItem.id, e, item.id)
-                                                }
-                                              }}
-                                            >
-                                              <span className={`submenu-header-arrow ${isNestedOpen ? 'open' : ''}`}>
-                                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                                                  <polyline points="6 9 12 15 18 9"></polyline>
-                                                </svg>
-                                              </span>
-                                              <span>{nestedItem.label}</span>
-                                            </div>
-                                            <div className={`submenu-nested-items ${isNestedOpen ? 'open' : ''}`}>
-                                              {nestedItem.nestedSubmenuItems.map((deepNestedItem, deepIndex) => (
-                                                <a
-                                                  key={deepNestedItem.id}
-                                                  href={`#${deepNestedItem.id}`}
-                                                  className="submenu-column-item submenu-nested-item"
-                                                  onClick={(e) => {
-                                                    e.preventDefault()
-                                                    handleNavClick(e, deepNestedItem.id)
-                                                  }}
-                                                >
-                                                  {deepNestedItem.label}
-                                                </a>
-                                              ))}
-                                            </div>
-                                          </>
-                                        ) : (
-                                          <a
-                                            href={`#${nestedItem.id}`}
-                                            className="submenu-column-item"
-                                            onClick={(e) => {
-                                              e.preventDefault()
-                                              handleNavClick(e, nestedItem.id)
-                                            }}
-                                          >
-                                            {nestedItem.label}
-                                          </a>
-                                        )}
-                                      </div>
-                                    )
-                                  })}
+                                  {subItem.nestedSubmenuItems.map((nestedItem) => (
+                                    <a
+                                      key={nestedItem.id}
+                                      href={nestedItem.link || `#${nestedItem.id}`}
+                                      className="submenu-column-item"
+                                      onClick={(e) => {
+                                        e.preventDefault()
+                                        if (nestedItem.link) {
+                                          navigateProductLink(nestedItem.link)
+                                        } else {
+                                          handleNavClick(e, nestedItem.id)
+                                        }
+                                      }}
+                                    >
+                                      {nestedItem.label}
+                                    </a>
+                                  ))}
                                 </div>
                               </>
                             ) : subItem.hasNestedSubmenu && (!subItem.nestedSubmenuItems || subItem.nestedSubmenuItems.length === 0) ? (

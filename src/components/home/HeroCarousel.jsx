@@ -23,13 +23,28 @@ const slides = [
     secondaryExternal: true,
   },
   {
+    id: 'agent-bima',
+    media: heroMedia.agentBima,
+    align: 'left',
+    kicker: 'Agent Bima',
+    line1: 'Sell. Issue. Earn.',
+    line2: 'All in One Place.',
+    text: 'For IRA-licensed agents: sell motor cover, issue DMVIC certificates instantly, and track your commissions — from one digital dashboard.',
+    cta: 'Register as an Agent',
+    href: contact.agentPortal,
+    external: true,
+    secondary: 'Learn More',
+    secondaryHref: '/agent-bima',
+    secondaryExternal: false,
+  },
+  {
     id: 'emotor',
     media: heroMedia.emotor,
     align: 'left',
     kicker: 'E-Motor Bikes',
-    line1: 'Ride Electric.',
-    line2: 'Stay Protected.',
-    text: 'Reliable insurance built for electric motorbikes and riders across Kenya — covering your bike, your ride, and your peace of mind.',
+    line1: 'Cleaner Rides.',
+    line2: 'Confident Cover.',
+    text: 'Electric bikes are better for the planet — and we make sure they’re protected too. Cover built for e-motor riders who choose a cleaner, more sustainable way to move.',
     cta: 'Explore Motorcycle Cover',
     href: '/motor-cycle',
     secondary: 'Get a Quote',
@@ -80,10 +95,51 @@ function Arrow({ direction }) {
 
 function Cta({ slide, active }) {
   const className = 'mh-btn'
-  if (slide.href.startsWith('#')) {
-    return <a className={className} href={slide.href} tabIndex={active ? 0 : -1}>{slide.cta}</a>
+  if (slide.external || slide.href.startsWith('http') || slide.href.startsWith('#')) {
+    return (
+      <a
+        className={className}
+        href={slide.href}
+        tabIndex={active ? 0 : -1}
+        {...(slide.external || slide.href.startsWith('http')
+          ? { target: '_blank', rel: 'noopener noreferrer' }
+          : {})}
+      >
+        {slide.cta}
+      </a>
+    )
   }
   return <Link className={className} to={slide.href} tabIndex={active ? 0 : -1}>{slide.cta}</Link>
+}
+
+function SecondaryCta({ slide, active }) {
+  if (!slide.secondary || !slide.secondaryHref) return null
+  const className = 'mh-btn mh-btn-ghost'
+  if (slide.secondaryExternal || slide.secondaryHref.startsWith('http')) {
+    return (
+      <a
+        className={className}
+        href={slide.secondaryHref}
+        target="_blank"
+        rel="noopener noreferrer"
+        tabIndex={active ? 0 : -1}
+      >
+        {slide.secondary}
+      </a>
+    )
+  }
+  if (slide.secondaryHref.startsWith('#')) {
+    return (
+      <a className={className} href={slide.secondaryHref} tabIndex={active ? 0 : -1}>
+        {slide.secondary}
+      </a>
+    )
+  }
+  return (
+    <Link className={className} to={slide.secondaryHref} tabIndex={active ? 0 : -1}>
+      {slide.secondary}
+    </Link>
+  )
 }
 
 export default function HeroCarousel() {
@@ -200,11 +256,7 @@ export default function HeroCarousel() {
         <p className="mh-hero-text">{slide.text}</p>
         <div className="mh-hero-actions">
           <Cta slide={slide} active />
-          {slide.secondary ? (
-            <a className="mh-btn mh-btn-ghost" href={slide.secondaryHref} target="_blank" rel="noopener noreferrer">
-              {slide.secondary}
-            </a>
-          ) : null}
+          <SecondaryCta slide={slide} active />
         </div>
       </div>
 

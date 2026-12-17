@@ -45,9 +45,9 @@ export const mainNav: NavSection[] = [
         title: 'Motor Insurance',
         href: '/general-insurance#motor-insurance',
         items: [
-          { href: '/motor-vehicle', label: 'Private Car' },
-          { href: '/commercial-vehicle', label: 'Commercial Vehicle' },
-          { href: '/chauffeur-driven-psv', label: 'PSV (Chauffeur Driven)' },
+          { href: '/motor-vehicle', label: 'Motor Private Car' },
+          { href: '/commercial-vehicle', label: 'Motor Commercial Vehicle' },
+          { href: '/chauffeur-driven-psv', label: 'Motor PSV (Chauffeur Driven)' },
           { href: '/motor-cycle', label: 'Motorcycle' },
         ],
       },
@@ -55,7 +55,7 @@ export const mainNav: NavSection[] = [
         title: 'Bonds',
         href: '/general-insurance#bonds',
         items: [
-          { href: '/tender', label: 'Bid & Tender Bonds' },
+          { href: '/tender', label: 'Bid and Tender Bonds' },
           { href: '/performance', label: 'Performance Bonds' },
           { href: '/immigration-security', label: 'Immigration Bonds' },
           { href: '/immigration-security?variant=nea-bonds', label: 'NEA Bonds' },

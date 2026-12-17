@@ -19,6 +19,7 @@ import GroupMortgageProtectionPage from './pages/GroupMortgageProtectionPage'
 import GroupCreditLifeInsurancePage from './pages/GroupCreditLifeInsurancePage'
 import GroupLifePage from './pages/GroupLifePage'
 import IndividualPensionPage from './pages/IndividualPensionPage'
+import IndividualLastExpensePage from './pages/IndividualLastExpensePage'
 import GroupPersonalAccidentPage from './pages/GroupPersonalAccidentPage'
 import CustomsPage from './pages/CustomsPage'
 import ImmigrationSecurityPage from './pages/ImmigrationSecurityPage'
@@ -31,6 +32,7 @@ import ContractorsAllRisksPage from './pages/ContractorsAllRisksPage'
 import ContractorsPlantMachineryPage from './pages/ContractorsPlantMachineryPage'
 import ElectronicEquipmentPage from './pages/ElectronicEquipmentPage'
 import MachineryBreakdownPage from './pages/MachineryBreakdownPage'
+import ErectionAllRisksPage from './pages/ErectionAllRisksPage'
 import GolfersInsurancePage from './pages/GolfersInsurancePage'
 import ConsequentialLossPage from './pages/ConsequentialLossPage'
 import FireAndPerilsPage from './pages/FireAndPerilsPage'
@@ -60,6 +62,7 @@ import CookiePolicyPage from './pages/CookiePolicyPage'
 import BlankProductPage from './pages/BlankProductPage'
 import ValuablesAllRisksPage from './pages/ValuablesAllRisksPage'
 import CommercialVehiclePage from './pages/CommercialVehiclePage'
+import AgentBimaPage from './pages/AgentBimaPage'
 import CookieConsent from './components/CookieConsent'
 import NotFoundPage from './pages/NotFoundPage'
 
@@ -96,6 +99,13 @@ const seoByPath = {
     description:
       'Meet The Monarch Insurance team driving quality service, risk expertise, and customer-focused insurance solutions in Kenya.',
     keywords: 'The Monarch Insurance team, insurance leadership Kenya, insurance experts',
+  },
+  '/agent-bima': {
+    title: 'Agent Bima | Sell Motor Insurance Online',
+    description:
+      'Agent Bima is Monarch’s digital motor insurance platform for IRA-licensed agents — sell cover, issue DMVIC certificates, and track commissions online.',
+    keywords:
+      'Agent Bima, Monarch agent portal, sell motor insurance Kenya, IRA licensed agent, DMVIC certificate',
   },
   '/life-insurance': {
     title: 'Life Insurance Products Kenya',
@@ -411,6 +421,7 @@ function App() {
         <Route path="/branches" element={<BranchesPage />} />
         <Route path="/faqs" element={withSEO('/faqs', <FAQsPage />)} />
         <Route path="/team" element={withSEO('/team', <TeamPage />)} />
+        <Route path="/agent-bima" element={withSEO('/agent-bima', <AgentBimaPage />)} />
         <Route path="/life-insurance" element={withSEO('/life-insurance', <LifeInsurancePage />)} />
         <Route path="/general-insurance" element={withSEO('/general-insurance', <GeneralInsurancePage />)} />
         <Route path="/group-life-insurance" element={withSEO('/group-life-insurance', <GroupLifeInsurancePage />)} />
@@ -420,9 +431,9 @@ function App() {
         <Route path="/group-personal-accident" element={withSEO('/group-personal-accident', <GroupPersonalAccidentPage />)} />
         <Route path="/personal-accident" element={withSEO('/personal-accident', <GroupPersonalAccidentPage />)} />
         <Route path="/commercial-vehicle" element={withSEO('/commercial-vehicle', <CommercialVehiclePage />)} />
-        <Route path="/erection-all-risks" element={withSEO('/erection-all-risks', <BlankProductPage title="Erection all risk" />)} />
+        <Route path="/erection-all-risks" element={withSEO('/erection-all-risks', <ErectionAllRisksPage />)} />
         <Route path="/valuables-all-risks" element={withSEO('/valuables-all-risks', <ValuablesAllRisksPage />)} />
-        <Route path="/individual-last-expense" element={withSEO('/individual-last-expense', <BlankProductPage title="Individual last expense" />)} />
+        <Route path="/individual-last-expense" element={withSEO('/individual-last-expense', <IndividualLastExpensePage />)} />
         <Route path="/individual-pension" element={withSEO('/individual-pension', <IndividualPensionPage />)} />
         <Route path="/customs" element={withSEO('/customs', <CustomsPage />)} />
         <Route path="/immigration-security" element={withSEO('/immigration-security', <ImmigrationSecurityPage />)} />

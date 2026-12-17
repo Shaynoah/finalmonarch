@@ -1,137 +1,98 @@
 import React from 'react'
 import { useLocation } from 'react-router-dom'
 import workInjuryForm from '../forms/WIBA-PROPOSAL-FORM.pdf'
-
 import { businessCoverMedia } from '../data/businessCoverMedia'
-
-const workInjuryImage = businessCoverMedia.workplace
+import ProductPageLayout from './product/ProductPageLayout'
 
 const WorkInjury = () => {
-  const location = useLocation()
-  const isWibaVariant = new URLSearchParams(location.search).get('variant') === 'wiba'
-  const isWibaPlusVariant = new URLSearchParams(location.search).get('variant') === 'wiba-plus'
+  const variant = new URLSearchParams(useLocation().search).get('variant')
 
-  const content = isWibaVariant
-    ? {
-        badge: 'WIBA',
-        title: 'WIBA',
-        subtitle:
-          'Work Injury Benefits Act cover for employees on duty.',
-        paragraphs: [
-          "Cover the employees of the Insured whilst on duty and engaged in the execution of the Insured's business &/or any project undertaken by the Insured, against accidental bodily injury, disablement or death.",
-        ],
-        benefits: [
-          'Medical expenses up to limits shown on policy schedule',
-          'Funeral expenses up to limits shown on policy schedule',
-          'Receive earnings up to 96 months in case of death or permanent total disablement',
-          'Receive earnings up to 52 weeks in case of temporary total disablement',
-          'Occupational Disease up to the limit indicated in the schedule',
-        ],
-      }
-    : isWibaPlusVariant
-    ? {
-        badge: 'WIBA PLUS',
-        title: 'WIBA PLUS',
-        subtitle:
-          'Combination of WIBA and Group Personal Accident for complete employee protection.',
-        paragraphs: [
-          'Combination of the Workmen Injury Benefit Act (WIBA) and Group Personal Accident (GPA) to give an employer a one stop solution for employee insurance.',
-          'Covers workplace and off-duty risks by ensuring 24 hours coverage.',
-          'The accidental injuries, disease, death which arise during working hours are covered under the WIBA while accidental injuries and death which arise outside working hours are covered under GPA.',
-          'The medical expenses limit under GPA is restricted to bodily injuries only and the cover is 24 hours & worldwide.',
-        ],
-        benefits: [],
-      }
-    : {
-        badge: 'Work Injury',
-        title: 'Protecting Your Workforce, Powering Productivity',
-        subtitle:
-          'Ensuring the well-being of your team in every step of the journey',
-        paragraphs: [
-          "This policy provides compensation for death, injury or sickness sustained directly to an employee arising out of and in the course of employment. This policy falls under the Workmen's Compensation Legislation. It provides death benefits, lost wages to injured employees, as well as cost of medical care.",
-        ],
-        benefits: [],
-      }
+  if (variant === 'wiba') {
+    return (
+      <ProductPageLayout
+        badge="WIBA Insurance"
+        title="WIBA Insurance"
+        subtitle="Meeting Your Workplace Responsibilities"
+        description="This policy covers employees of the insured against accidental bodily injury, disablement or death sustained while on duty and carrying out the insured's business or any project undertaken by the insured."
+        listTitle="Benefits include:"
+        items={[
+          {
+            label: 'Medical expenses:',
+            text: 'Cover up to the limits specified in the policy schedule.',
+          },
+          {
+            label: 'Funeral expenses:',
+            text: 'Cover up to the limits specified in the policy schedule.',
+          },
+          {
+            label: 'Death or permanent total disablement:',
+            text: 'Compensation based on earnings for up to 96 months.',
+          },
+          {
+            label: 'Temporary total disablement:',
+            text: 'Compensation based on earnings for up to 52 weeks.',
+          },
+          {
+            label: 'Occupational diseases:',
+            text: 'Cover up to the limit specified in the policy schedule.',
+          },
+        ]}
+        image={businessCoverMedia.wiba}
+        imageAlt="Employees protected by work injury benefits insurance in Kenya"
+        panelTitle="Meeting Your Workplace Responsibilities"
+        panelText="Work-related injuries and illnesses can have a significant impact on employees and their families. WIBA cover helps provide financial support when employees suffer injuries, disablement or death in the course of their work."
+        formHref={workInjuryForm}
+      />
+    )
+  }
+
+  if (variant === 'wiba-plus') {
+    return (
+      <ProductPageLayout
+        badge="WIBA Plus"
+        title="WIBA Plus"
+        subtitle="Cover Beyond the Workplace"
+        description="WIBA Plus combines Work Injury Benefits Act (WIBA) cover with Group Personal Accident (GPA) insurance, providing employers with a single solution for employee insurance."
+        listTitle="The cover includes:"
+        items={[
+          {
+            label: 'During working hours:',
+            text: 'WIBA covers accidental injuries, occupational diseases and death arising in the course of employment.',
+          },
+          {
+            label: 'Outside working hours:',
+            text: 'GPA extends cover to accidental injuries and death beyond the workplace.',
+          },
+          {
+            label: '24-hour protection:',
+            text: 'GPA cover applies worldwide, providing protection beyond normal working hours.',
+          },
+          {
+            label: 'Medical expenses:',
+            text: 'Under the GPA section, medical expenses are limited to bodily injuries, subject to the policy terms and limits.',
+          },
+        ]}
+        image={businessCoverMedia.wibaPlus}
+        imageAlt="Employees protected by WIBA Plus insurance in Kenya"
+        panelTitle="Cover Beyond the Workplace"
+        panelText="Employees face accidental risks both at work and outside working hours. WIBA Plus brings workplace and personal accident cover together, giving employers a broader insurance arrangement for their workforce."
+        formHref={workInjuryForm}
+      />
+    )
+  }
 
   return (
-    <div className="work-injury-page">
-      {/* Hero Section */}
-      <section className="work-injury-hero">
-        <div className="work-injury-hero-content">
-          <div className="work-injury-badge">
-            <span>{content.badge}</span>
-          </div>
-          <h1 className="work-injury-title">
-            {content.title}
-          </h1>
-          <p className="work-injury-subtitle">
-            {content.subtitle}
-          </p>
-        </div>
-      </section>
-
-      {/* Main Content Section */}
-      <section className="work-injury-content-section">
-        <div className="container">
-          <div className="work-injury-info-card">
-            <div className="work-injury-info-content">
-              {content.paragraphs.map((paragraph, index) => (
-                <p
-                  key={paragraph}
-                  className="work-injury-info-description"
-                  style={index > 0 ? { marginTop: '1.5rem' } : undefined}
-                >
-                  {paragraph}
-                </p>
-              ))}
-              {isWibaVariant && (
-                <>
-                  <p className="work-injury-info-description" style={{ marginTop: '1.5rem', fontWeight: '600' }}>
-                    Benefits
-                  </p>
-                  <ul className="work-injury-benefits-list" style={{ marginTop: '1rem', marginLeft: '1.5rem' }}>
-                    {content.benefits.map((benefit) => (
-                      <li key={benefit}>{benefit}</li>
-                    ))}
-                  </ul>
-                </>
-              )}
-            </div>
-          </div>
-
-          {!isWibaVariant && !isWibaPlusVariant && (
-            <div className="insurance-form-wrapper" style={{ marginTop: '3rem' }}>
-              <div className="insurance-form-image">
-                <img loading="lazy" src={workInjuryImage} alt="Employees protected by work injury benefits insurance in Kenya" />
-              </div>
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                <div style={{ padding: '2rem' }}>
-                  <h3 style={{ fontSize: '1.75rem', fontWeight: '700', color: 'var(--black)', marginBottom: '1rem' }}>
-                    Protect Your Employees and Your Business
-                  </h3>
-                  <p style={{ fontSize: '1.125rem', lineHeight: '1.8', color: 'var(--text-dark)', marginBottom: '1.5rem' }}>
-                    Ensure your workforce is protected with comprehensive work injury insurance. Our coverage provides compensation for death, injury, or sickness sustained by employees in the course of employment, including death benefits, lost wages, and medical care costs.
-                  </p>
-                </div>
-              </div>
-            </div>
-          )}
-
-          {/* Application Form Button */}
-          <div className="work-injury-form-button-section">
-            <a href={workInjuryForm} target="_blank" rel="noopener noreferrer" className="form-button application-form-btn">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
-                <line x1="9" y1="9" x2="15" y2="9"></line>
-                <line x1="9" y1="15" x2="15" y2="15"></line>
-                <line x1="9" y1="12" x2="15" y2="12"></line>
-              </svg>
-              <span>APPLICATION FORM</span>
-            </a>
-          </div>
-        </div>
-      </section>
-    </div>
+    <ProductPageLayout
+      badge="Employer's Liability Insurance"
+      title="Employer's Liability Insurance"
+      subtitle="Supporting Employees When It Matters"
+      description="This policy provides compensation for death, injury or sickness sustained by an employee directly arising out of and in the course of employment. It falls under Workmen's Compensation Legislation and provides for death benefits, lost wages for injured employees and the cost of medical care."
+      image={businessCoverMedia.employersLiability}
+      imageAlt="Employees protected by employer's liability insurance in Kenya"
+      panelTitle="Supporting Employees When It Matters"
+      panelText="An employee's injury or illness can affect their ability to work and provide for their family. Employer's Liability cover helps address the financial responsibilities that may arise when employees suffer harm in the course of their employment."
+      formHref={workInjuryForm}
+    />
   )
 }
 

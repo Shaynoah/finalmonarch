@@ -5,11 +5,25 @@ import { ChevronIcon, MenuIcon, UserIcon } from './Icons'
 import Logo from './Logo'
 import MegaMenu from './MegaMenu'
 
-export default function MainBar({ openId, pathname, hash, onToggle, onOpenMobile, triggerRefs }) {
+export default function MainBar({
+  openId,
+  pathname,
+  hash,
+  onToggle,
+  onHoverOpen,
+  onHoverLeave,
+  onHoverStay,
+  onOpenMobile,
+  triggerRefs,
+}) {
   const openSection = mainNav.find((section) => section.id === openId) || null
 
   return (
-    <div className="mainbar">
+    <div
+      className="mainbar"
+      onMouseEnter={onHoverStay}
+      onMouseLeave={onHoverLeave}
+    >
       <div className="bar-inner mainbar-inner">
         <Logo />
         <nav className="main-nav" aria-label="Main">
@@ -20,6 +34,7 @@ export default function MainBar({ openId, pathname, hash, onToggle, onOpenMobile
               <div
                 key={section.id}
                 className={`main-trigger${open || current ? ' is-current' : ''}${open ? ' is-open' : ''}`}
+                onMouseEnter={() => onHoverOpen?.(section.id)}
               >
                 <Link
                   className="main-trigger-link"

@@ -2,15 +2,20 @@ import React, { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { lifeProductFamilies } from '../data/productCatalog'
 import { lifeCoverMedia } from '../data/lifeCoverMedia'
+import { contact, branches } from '../data/contact'
 import './generalInsuranceOverview.css'
 
+const mainPhone =
+  branches.find((branch) => branch.id === 'nairobi')?.phones.find((entry) => entry.main) ||
+  branches[0]?.phones[0]
+
 const itemImages = {
-  '/group-credit-life': lifeCoverMedia.loanProtection,
-  '/group-mortgage-protection': lifeCoverMedia.loanProtection,
+  '/group-credit-life': lifeCoverMedia.groupCreditAssurance,
+  '/group-mortgage-protection': lifeCoverMedia.groupMortgageProtection,
   '/group-life': lifeCoverMedia.life,
-  '/group-life-insurance': lifeCoverMedia.life,
-  '/individual-last-expense': lifeCoverMedia.life,
-  '/individual-pension': lifeCoverMedia.pension,
+  '/group-life-insurance': lifeCoverMedia.groupLastExpense,
+  '/individual-last-expense': lifeCoverMedia.individualLastExpense,
+  '/individual-pension': lifeCoverMedia.individualPension,
 }
 
 const itemNotes = {
@@ -35,6 +40,26 @@ function ArrowIcon() {
         strokeLinecap="round"
         strokeLinejoin="round"
       />
+    </svg>
+  )
+}
+
+function PhoneIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+      <path
+        d="M7 3.8h2.8l1.2 3.1-1.8 1.1a11.6 11.6 0 0 0 5.8 5.8l1.1-1.8 3.1 1.2V18a1.6 1.6 0 0 1-1.6 1.6C8.8 19.6 4.4 15.2 4.4 6.4A2.6 2.6 0 0 1 7 3.8z"
+        strokeLinejoin="round"
+      />
+    </svg>
+  )
+}
+
+function MailIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+      <rect x="3.2" y="5.2" width="17.6" height="13.6" rx="2" />
+      <path d="M4.2 7.2 12 12.4l7.8-5.2" strokeLinejoin="round" />
     </svg>
   )
 }
@@ -164,7 +189,9 @@ const LifeInsuranceOverview = () => {
                   <h2>{family.title}</h2>
                 </header>
 
-                <div className="gi-cards-grid">
+                <div
+                  className={`gi-cards-grid gi-cards-count-${Math.min(flatItems.length, 4)}`}
+                >
                   {flatItems.map((item) => (
                     <Link key={`${item.label}-${item.link}`} to={item.link} className="gi-card">
                       <div className="gi-card-media">
@@ -187,6 +214,25 @@ const LifeInsuranceOverview = () => {
             )
           })
         )}
+
+        <section className="gi-cta" aria-label="Contact us about life and pension covers">
+          <div>
+            <h2>Need help choosing a life cover?</h2>
+            <p>Speak with our team for advice, a quotation, or help picking the right life or pension option.</p>
+          </div>
+          <div className="gi-cta-actions">
+            {mainPhone ? (
+              <a className="gi-btn-gold" href={mainPhone.tel}>
+                <PhoneIcon />
+                <span>Call {mainPhone.display}</span>
+              </a>
+            ) : null}
+            <a className="gi-btn-outline" href={`mailto:${contact.email}`}>
+              <MailIcon />
+              <span>Email {contact.email}</span>
+            </a>
+          </div>
+        </section>
       </div>
     </section>
   )
