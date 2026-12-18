@@ -14,10 +14,6 @@ const stats = [
     value: 44,
     label: 'Insurance products',
   },
-  {
-    text: 'Top 3',
-    label: 'AI innovation recognition in Africa',
-  },
 ]
 
 function useCount(value, run, decimals = 0) {

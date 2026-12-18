@@ -2,6 +2,7 @@ import React, { useEffect, useId, useRef, useState } from 'react'
 import { allowEmbeds, useConsent } from '../lib/consent'
 import { Helmet } from 'react-helmet-async'
 import OptionalTurnstile from './OptionalTurnstile'
+import campaignPoster from '../assets/monarch-campaign-globe.webp'
 import {
   branches,
   buildContactSchema,
@@ -195,167 +196,183 @@ const Contact = () => {
       </div>
 
       <section className="cp-connect" aria-labelledby="cp-message-title">
-        <div className="cp-wrap cp-connect-grid">
-          <aside className="cp-reach" aria-label="Ways to reach us">
-            <div className="cp-reach-channels">
-              <article className="cp-reach-item">
-                <span className="cp-reach-label"><PhoneIcon /> Call</span>
-                <a className="cp-reach-main" href={mainPhone.tel}>{mainPhone.display}</a>
-                <div className="cp-reach-list">
-                  {otherPhones.map((entry) => (
-                    <a key={entry.e164} href={entry.tel}>{entry.display}</a>
-                  ))}
-                </div>
-              </article>
+        <div className="cp-wrap">
+          <div className="cp-duo">
+            <figure className="cp-poster">
+              <img
+                src={campaignPoster}
+                alt="A Friend for Life — Monarch protecting what matters across Kenya"
+                width="1600"
+                height="1239"
+                loading="eager"
+                decoding="async"
+              />
+            </figure>
 
-              <a
-                className="cp-reach-item cp-reach-link"
-                href={whatsAppLink()}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <span className="cp-reach-label"><WhatsAppIcon /> WhatsApp</span>
-                <span className="cp-reach-main">Chat with us</span>
-                <span className="cp-reach-note">{contact.whatsappDisplay}</span>
-              </a>
+            <div className="cp-message-panel">
+              <header className="cp-message-copy">
+                <h2 id="cp-message-title">Get in Touch</h2>
+                <p>How can we assist you today?</p>
+              </header>
 
-              <a className="cp-reach-item cp-reach-link" href={`mailto:${contact.email}`}>
-                <span className="cp-reach-label"><MailIcon /> Email</span>
-                <span className="cp-reach-main cp-reach-email">{contact.email}</span>
-                {contact.emailReplyTime ? (
-                  <span className="cp-reach-note">We reply within {contact.emailReplyTime}</span>
-                ) : (
-                  <span className="cp-reach-note">General enquiries</span>
-                )}
-              </a>
-            </div>
-
-            <a className="cp-reach-visit" href="#branches">
-              <span className="cp-reach-label"><PinIcon /> Visit our offices</span>
-              <span className="cp-reach-visit-copy">
-                <strong>Find us at our Nairobi Head Office</strong>
-                <span>Mombasa branch location</span>
-              </span>
-            </a>
-          </aside>
-
-          <div className="cp-message-panel">
-            <header className="cp-message-copy">
-              <h2 id="cp-message-title">We’re Here to Help</h2>
-              <p>Have a question or need assistance?</p>
-            </header>
-
-            <div className="cp-form-card">
-              {submitState === 'success' ? (
-                <div className="cp-success" role="status" tabIndex={-1} ref={successRef}>
-                  <span className="cp-success-icon"><CheckIcon /></span>
-                  <h3>Message sent</h3>
-                  <p>We’ll be in touch.</p>
-                  <button type="button" className="cp-button cp-button-outline" onClick={resetForm}>
-                    Send another message
-                  </button>
-                </div>
-              ) : (
-                <form className="cp-form" onSubmit={handleSubmit} noValidate>
-                  <div className="cp-fields">
-                    <div className="cp-field">
-                      <label htmlFor={`${uid}-firstName`}>First name</label>
-                      <input
-                        id={`${uid}-firstName`}
-                        name="firstName"
-                        autoComplete="given-name"
-                        value={form.firstName}
-                        aria-invalid={Boolean(errors.firstName)}
-                        aria-describedby={errors.firstName ? `${uid}-firstName-error` : undefined}
-                        onChange={(event) => update('firstName', event.target.value)}
-                        onBlur={() => blur('firstName')}
-                      />
-                      {errors.firstName ? <p id={`${uid}-firstName-error`} className="cp-error">{errors.firstName}</p> : null}
-                    </div>
-                    <div className="cp-field">
-                      <label htmlFor={`${uid}-lastName`}>Last name</label>
-                      <input
-                        id={`${uid}-lastName`}
-                        name="lastName"
-                        autoComplete="family-name"
-                        value={form.lastName}
-                        aria-invalid={Boolean(errors.lastName)}
-                        aria-describedby={errors.lastName ? `${uid}-lastName-error` : undefined}
-                        onChange={(event) => update('lastName', event.target.value)}
-                        onBlur={() => blur('lastName')}
-                      />
-                      {errors.lastName ? <p id={`${uid}-lastName-error`} className="cp-error">{errors.lastName}</p> : null}
-                    </div>
-                    <div className="cp-field">
-                      <label htmlFor={`${uid}-phone`}>Phone number</label>
-                      <input
-                        id={`${uid}-phone`}
-                        name="phone"
-                        type="tel"
-                        inputMode="tel"
-                        autoComplete="tel"
-                        value={form.phone}
-                        onChange={(event) => update('phone', event.target.value)}
-                      />
-                    </div>
-                    <div className="cp-field">
-                      <label htmlFor={`${uid}-email`}>Email address</label>
-                      <input
-                        id={`${uid}-email`}
-                        name="email"
-                        type="email"
-                        autoComplete="email"
-                        value={form.email}
-                        onChange={(event) => update('email', event.target.value)}
-                      />
-                    </div>
-                  </div>
-
-                  <div className="cp-field cp-field-full">
-                    <label htmlFor={`${uid}-message`}>Message</label>
-                    <textarea
-                      id={`${uid}-message`}
-                      name="message"
-                      rows={5}
-                      maxLength={MESSAGE_LIMIT}
-                      value={form.message}
-                      aria-invalid={Boolean(errors.message)}
-                      aria-describedby={errors.message ? `${uid}-message-error` : undefined}
-                      onChange={(event) => {
-                        update('message', event.target.value.slice(0, MESSAGE_LIMIT))
-                        growMessage(event)
-                      }}
-                      onBlur={() => blur('message')}
-                    />
-                    {errors.message ? <p id={`${uid}-message-error`} className="cp-error">{errors.message}</p> : null}
-                  </div>
-
-                  <div className="cp-honeypot" aria-hidden="true">
-                    <label htmlFor={`${uid}-website`}>Company website</label>
-                    <input
-                      id={`${uid}-website`}
-                      name="companyWebsite"
-                      tabIndex={-1}
-                      autoComplete="off"
-                      value={form.companyWebsite}
-                      onChange={(event) => update('companyWebsite', event.target.value)}
-                    />
-                  </div>
-
-                  {submitState === 'error' ? (
-                    <p className="cp-error" role="alert">{errorMessage}</p>
-                  ) : null}
-
-                  <OptionalTurnstile key={turnstileKey} onTokenChange={setCaptchaToken} />
-
-                  <div className="cp-form-actions">
-                    <button type="submit" className="cp-button cp-button-gold" disabled={submitState === 'sending'}>
-                      {submitState === 'sending' ? 'Sending…' : 'Send message'}
+              <div className="cp-form-card">
+                {submitState === 'success' ? (
+                  <div className="cp-success" role="status" tabIndex={-1} ref={successRef}>
+                    <span className="cp-success-icon"><CheckIcon /></span>
+                    <h3>Message sent</h3>
+                    <p>We’ll be in touch.</p>
+                    <button type="button" className="cp-button cp-button-outline" onClick={resetForm}>
+                      Send another message
                     </button>
                   </div>
-                </form>
-              )}
+                ) : (
+                  <form className="cp-form" onSubmit={handleSubmit} noValidate>
+                    <div className="cp-fields">
+                      <div className="cp-field">
+                        <label htmlFor={`${uid}-firstName`}>First name</label>
+                        <input
+                          id={`${uid}-firstName`}
+                          name="firstName"
+                          autoComplete="given-name"
+                          value={form.firstName}
+                          aria-invalid={Boolean(errors.firstName)}
+                          aria-describedby={errors.firstName ? `${uid}-firstName-error` : undefined}
+                          onChange={(event) => update('firstName', event.target.value)}
+                          onBlur={() => blur('firstName')}
+                        />
+                        {errors.firstName ? <p id={`${uid}-firstName-error`} className="cp-error">{errors.firstName}</p> : null}
+                      </div>
+                      <div className="cp-field">
+                        <label htmlFor={`${uid}-lastName`}>Last name</label>
+                        <input
+                          id={`${uid}-lastName`}
+                          name="lastName"
+                          autoComplete="family-name"
+                          value={form.lastName}
+                          aria-invalid={Boolean(errors.lastName)}
+                          aria-describedby={errors.lastName ? `${uid}-lastName-error` : undefined}
+                          onChange={(event) => update('lastName', event.target.value)}
+                          onBlur={() => blur('lastName')}
+                        />
+                        {errors.lastName ? <p id={`${uid}-lastName-error`} className="cp-error">{errors.lastName}</p> : null}
+                      </div>
+                      <div className="cp-field">
+                        <label htmlFor={`${uid}-email`}>Email address</label>
+                        <input
+                          id={`${uid}-email`}
+                          name="email"
+                          type="email"
+                          autoComplete="email"
+                          value={form.email}
+                          onChange={(event) => update('email', event.target.value)}
+                        />
+                      </div>
+                      <div className="cp-field">
+                        <label htmlFor={`${uid}-phone`}>Phone number</label>
+                        <input
+                          id={`${uid}-phone`}
+                          name="phone"
+                          type="tel"
+                          inputMode="tel"
+                          autoComplete="tel"
+                          value={form.phone}
+                          onChange={(event) => update('phone', event.target.value)}
+                        />
+                      </div>
+                    </div>
+
+                    <div className="cp-field cp-field-full">
+                      <label htmlFor={`${uid}-message`}>Message</label>
+                      <textarea
+                        id={`${uid}-message`}
+                        name="message"
+                        rows={5}
+                        maxLength={MESSAGE_LIMIT}
+                        value={form.message}
+                        aria-invalid={Boolean(errors.message)}
+                        aria-describedby={errors.message ? `${uid}-message-error` : undefined}
+                        onChange={(event) => {
+                          update('message', event.target.value.slice(0, MESSAGE_LIMIT))
+                          growMessage(event)
+                        }}
+                        onBlur={() => blur('message')}
+                      />
+                      {errors.message ? <p id={`${uid}-message-error`} className="cp-error">{errors.message}</p> : null}
+                    </div>
+
+                    <div className="cp-honeypot" aria-hidden="true">
+                      <label htmlFor={`${uid}-website`}>Company website</label>
+                      <input
+                        id={`${uid}-website`}
+                        name="companyWebsite"
+                        tabIndex={-1}
+                        autoComplete="off"
+                        value={form.companyWebsite}
+                        onChange={(event) => update('companyWebsite', event.target.value)}
+                      />
+                    </div>
+
+                    {submitState === 'error' ? (
+                      <p className="cp-error" role="alert">{errorMessage}</p>
+                    ) : null}
+
+                    <OptionalTurnstile key={turnstileKey} onTokenChange={setCaptchaToken} />
+
+                    <div className="cp-form-actions">
+                      <button type="submit" className="cp-button cp-button-green" disabled={submitState === 'sending'}>
+                        {submitState === 'sending' ? 'Sending…' : 'Send Message'}
+                      </button>
+                    </div>
+                  </form>
+                )}
+              </div>
             </div>
+          </div>
+
+          <div className="cp-reach-row" aria-label="Ways to reach us">
+            <article className="cp-reach-card">
+              <span className="cp-reach-icon"><PhoneIcon /></span>
+              <div>
+                <p className="cp-reach-title">Call Us</p>
+                <a href={mainPhone.tel}>{mainPhone.display}</a>
+                {otherPhones.slice(0, 1).map((entry) => (
+                  <a key={entry.e164} href={entry.tel}>{entry.display}</a>
+                ))}
+              </div>
+            </article>
+
+            <a className="cp-reach-card" href={`mailto:${contact.email}`}>
+              <span className="cp-reach-icon"><MailIcon /></span>
+              <div>
+                <p className="cp-reach-title">Email Us</p>
+                <span>{contact.email}</span>
+              </div>
+            </a>
+
+            <a className="cp-reach-card" href="#branches">
+              <span className="cp-reach-icon"><PinIcon /></span>
+              <div>
+                <p className="cp-reach-title">Visit Us</p>
+                {branches.map((branch) => (
+                  <span key={branch.id}>
+                    {branch.id === 'nairobi' ? 'Head Office' : branch.city}: {branch.addressLines[0]}
+                  </span>
+                ))}
+              </div>
+            </a>
+
+            <a
+              className="cp-reach-card"
+              href={whatsAppLink()}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span className="cp-reach-icon"><WhatsAppIcon /></span>
+              <div>
+                <p className="cp-reach-title">WhatsApp</p>
+                <span>{contact.whatsappDisplay}</span>
+              </div>
+            </a>
           </div>
         </div>
       </section>

@@ -103,8 +103,128 @@
 }
 
 .cp-connect {
-  background: #f7faf8;
-  padding: 36px 0 72px;
+  background: #f3f6f4;
+  padding: 40px 0 72px;
+}
+
+.cp-duo {
+  display: grid;
+  grid-template-columns: minmax(280px, 0.95fr) minmax(0, 1.05fr);
+  align-items: stretch;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #fff;
+  border: 1px solid rgba(14, 74, 51, 0.08);
+  box-shadow: 0 18px 48px rgba(14, 74, 51, 0.08);
+}
+
+.cp-poster {
+  margin: 0;
+  min-height: 100%;
+  background: #06281c;
+}
+
+.cp-poster img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 420px;
+  object-fit: cover;
+  object-position: center;
+}
+
+.cp-message-panel {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(28px, 4vw, 40px) clamp(24px, 3.5vw, 40px);
+  background: #fff;
+}
+
+.cp-reach-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 22px;
+}
+
+.cp-reach-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 18px 16px;
+  border-radius: 14px;
+  background: #fff;
+  border: 1px solid rgba(14, 74, 51, 0.08);
+  text-decoration: none;
+  color: inherit;
+  box-shadow: 0 8px 22px rgba(14, 74, 51, 0.04);
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.cp-reach-card:hover {
+  border-color: rgba(201, 163, 99, 0.45);
+  box-shadow: 0 12px 28px rgba(14, 74, 51, 0.08);
+}
+
+.cp-reach-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  flex: none;
+  border-radius: 50%;
+  background: #f4ead4;
+  color: var(--cp-green);
+}
+
+.cp-reach-icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.cp-reach-icon .cp-wa-logo {
+  width: 22px;
+  height: 22px;
+}
+
+.cp-reach-title {
+  margin: 0 0 6px;
+  color: var(--cp-green);
+  font-size: 0.95rem;
+  font-weight: 800;
+}
+
+.cp-reach-card a,
+.cp-reach-card span:not(.cp-reach-icon) {
+  display: block;
+  color: #3f504b;
+  font-size: 0.92rem;
+  line-height: 1.45;
+  text-decoration: none;
+}
+
+.cp-reach-card a:hover {
+  color: var(--cp-green);
+}
+
+.cp-form-actions {
+  width: 100%;
+}
+
+.cp-form-actions .cp-button-green {
+  width: 100%;
+}
+
+.cp-button-green {
+  background: var(--cp-green);
+  border-color: var(--cp-green);
+  color: #fff;
+}
+
+.cp-button-green:hover {
+  background: #0a3524;
+  border-color: #0a3524;
 }
 
 .cp-connect-grid {
@@ -423,11 +543,6 @@ a.cp-reach-main:hover {
 
 .cp-message-panel {
   min-width: 0;
-  padding: 1.75rem 1.65rem 1.9rem;
-  border-radius: 22px;
-  background: #fff;
-  border: 1px solid rgba(14, 74, 51, 0.08);
-  box-shadow: 0 14px 36px rgba(14, 74, 51, 0.06);
 }
 
 .cp-branch-layout,
@@ -449,12 +564,12 @@ a.cp-reach-main:hover {
 }
 
 .cp-message-copy h2::after {
-  margin-top: 12px;
+  display: none;
 }
 
 .cp-message-copy p {
-  margin-top: 0.55rem;
-  font-size: 1.02rem;
+  margin-top: 0.4rem;
+  font-size: 1rem;
   color: #3f504b;
   line-height: 1.5;
 }
@@ -699,6 +814,7 @@ a.cp-reach-main:hover {
 .cp-success h3 { font-size: 30px; font-weight: 800; color: #111a17; }
 .cp-success p { font-size: 18px; color: #3f504b; }
 
+
 .cp-band { background: #003a33; align-items: stretch; }
 .cp-band-media,
 .cp-band-copy { flex: 1 1 28rem; min-width: 0; }
@@ -708,10 +824,6 @@ a.cp-reach-main:hover {
   height: 100%;
   aspect-ratio: 1600 / 1239;
   object-fit: cover;
-  -webkit-mask-image: linear-gradient(to right, #000 84%, transparent 100%), linear-gradient(to bottom, #000 84%, transparent 100%);
-  -webkit-mask-composite: source-in;
-  mask-image: linear-gradient(to right, #000 84%, transparent 100%), linear-gradient(to bottom, #000 84%, transparent 100%);
-  mask-composite: intersect;
 }
 .cp-band-copy {
   display: flex;
@@ -881,12 +993,26 @@ a.cp-reach-main:hover {
   .cp-connect-grid {
     grid-template-columns: 1fr;
   }
+
+  .cp-duo {
+    grid-template-columns: 1fr;
+  }
+
+  .cp-poster img {
+    min-height: 260px;
+    max-height: 320px;
+  }
+
+  .cp-reach-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 @media (max-width: 768px) {
   .cp-connect { padding: 24px 0 56px; }
-  .cp-reach,
-  .cp-message-panel { padding: 1.35rem 1.15rem 1.25rem; border-radius: 18px; }
+  .cp-duo { border-radius: 16px; }
+  .cp-message-panel { padding: 1.35rem 1.15rem 1.25rem; }
+  .cp-reach-row { grid-template-columns: 1fr; }
   .cp-branch-toggle { align-items: flex-start; flex-direction: column; }
   .cp-map,
   .cp-map iframe,

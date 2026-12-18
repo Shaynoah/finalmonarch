@@ -17,7 +17,7 @@
 }
 
 .header-spacer {
-  height: 157px;
+  height: 197px;
 }
 
 .site-header {
@@ -179,8 +179,8 @@
   grid-template-columns: 1fr auto auto;
   column-gap: 24px;
   align-items: center;
-  height: 116px;
-  min-height: 116px;
+  height: 156px;
+  min-height: 156px;
   padding-top: 0;
   padding-bottom: 0;
 }
@@ -189,16 +189,17 @@
   display: flex;
   align-items: center;
   justify-self: start;
-  height: 116px;
+  height: 156px;
   line-height: 0;
 }
 
 .site-logo img {
-  height: 116px;
+  height: 156px;
   width: auto;
   max-width: none;
   object-fit: contain;
   image-rendering: auto;
+  filter: brightness(1.14) contrast(1.1) saturate(1.12);
   transform: none;
   backface-visibility: visible;
   will-change: auto;
@@ -520,7 +521,7 @@ a.mega-group-title:hover {
 
 .mobile-menu-bar .site-logo,
 .mobile-menu-bar .site-logo img {
-  height: 64px;
+  height: 84px;
 }
 
 .mobile-menu-body {
@@ -787,7 +788,7 @@ a.mega-group-title:hover {
 
 @media (max-width: 1023px) {
   .header-spacer {
-    height: 71px;
+    height: 91px;
   }
 
   .topbar {
@@ -804,8 +805,8 @@ a.mega-group-title:hover {
 
   .mainbar-inner {
     display: flex;
-    height: 68px;
-    min-height: 68px;
+    height: 88px;
+    min-height: 88px;
     padding-top: 0;
     padding-bottom: 0;
     padding-left: 16px;
@@ -814,7 +815,7 @@ a.mega-group-title:hover {
 
   .site-logo,
   .site-logo img {
-    height: 68px;
+    height: 88px;
   }
 
   .main-nav,

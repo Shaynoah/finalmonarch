@@ -4,8 +4,8 @@ slug: care-goes-beyond-what-we-give
 summary: Our team visited New Life Children's Home with food supplies and spent the day with the children and their caregivers.
 topic: Community
 date: 2026-11-12
-cover: /blog/new-life-childrens-home.webp
-coverAlt: The Monarch Insurance staff and caregivers stand with children at New Life Children's Home, with donated food and household supplies on the grass in front of them.
+cover: https://res.cloudinary.com/diozv0xm2/image/upload/c_fill,g_auto,w_1600,h_900,q_auto,f_auto/v1797574649/AIM_Life_Love_Trust_Donation_Day_bz9yaa.png
+coverAlt: AIM Life Love Trust Donation Day — The Monarch Insurance team supporting community care through giving.
 status: published
 ---
 
