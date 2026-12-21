@@ -3,41 +3,53 @@ import { contact, whatsAppLink } from '../data/contact'
 import { heroMedia } from './home/homeMedia'
 import './agentBima.css'
 
-const howItWorks = [
-  {
-    title: 'Agent onboarding and login',
-    text: 'Sign up using your IRA number, complete digital KYC verification and receive a secure portal account. Principal agents can add employee sub-users to issue covers on their behalf.',
-  },
-  {
-    title: 'Select cover and verify details',
-    text: 'Choose TPO (1 year) or TOR (1 month) and vehicle class: Private, Commercial, PSV Chauffeur-Driven, Motorcycles, Prime Movers, and more. The system verifies vehicle details via NTSA, validates National ID via KRA/IPRS and runs a DMVIC double-insurance check.',
-  },
-  {
-    title: 'Make payment via M-Pesa',
-    text: 'Once details are verified and the premium calculated, the client or agent pays the exact amount, including applicable levies, through an M-Pesa STK Push.',
-  },
-  {
-    title: 'Receive your digital certificate',
-    text: 'Once payment is confirmed, the system issues the official digital certificate.',
-  },
-  {
-    title: 'Track your business, renewals and commissions',
-    text: 'View issued covers, revenue, declarations and earned commissions through your dashboard. Eligible gross TPO covers attract a 10% commission. You can also extend or renew eligible annual TPO policies through the portal.',
-  },
+const journey = [
+  { id: 'register', label: 'Register', href: '#register' },
+  { id: 'sell', label: 'Sell cover', href: '#sell' },
+  { id: 'earn', label: 'Earn', href: '#earn' },
 ]
 
-const registerSteps = [
+const chapters = [
   {
-    title: 'Sign In',
-    text: 'Enter your IRA license number. This is mandatory.',
+    id: 'register',
+    number: '01',
+    title: 'Register once',
+    summary: 'Set up your Agent Bima account',
+    action: {
+      label: 'Open agent portal',
+      href: contact.agentPortal,
+      external: true,
+    },
+    steps: [
+      { title: 'Open the portal', detail: 'agent.monarchinsurance.co.ke' },
+      { title: 'Enter your IRA number', detail: 'Required to sign in' },
+      { title: 'Confirm KRA, ID & email', detail: 'Your identity details' },
+      { title: 'Check your email', detail: 'Username, password & portal link' },
+    ],
   },
   {
-    title: 'Confirm Identity Details',
-    text: 'Provide your KRA, ID and email details.',
+    id: 'sell',
+    number: '02',
+    title: 'Sell a cover',
+    summary: 'Issue a digital certificate in five moves',
+    steps: [
+      { title: 'Log in to Agent Bima' },
+      { title: 'Pick TPO or TOR', detail: 'Then choose the vehicle class' },
+      { title: 'Verify client & vehicle', detail: 'NTSA · KRA/IPRS · DMVIC run automatically' },
+      { title: 'Collect M-Pesa payment', detail: 'Exact premium via STK Push' },
+      { title: 'Certificate issued', detail: 'Official digital DMVIC certificate' },
+    ],
   },
   {
-    title: 'Receive Your Credentials',
-    text: 'Receive your username and password, portal link and 6-step KYC guide in your email.',
+    id: 'earn',
+    number: '03',
+    title: 'Track & earn',
+    summary: 'Monitor business and unlock payouts',
+    steps: [
+      { title: 'View covers & renewals', detail: 'All from your dashboard' },
+      { title: 'Earn 10% commission', detail: 'On eligible gross TPO covers' },
+      { title: 'Upload IRA to get paid', detail: 'Sell first — upload later for commission payouts' },
+    ],
   },
 ]
 
@@ -47,137 +59,145 @@ const AgentBima = () => {
   const heroImage = heroMedia.agentBima.src
 
   return (
-    <article className="ab-page">
-      <header
-        className="ab-hero"
-        style={{
-          backgroundImage: `linear-gradient(95deg, rgba(2, 31, 20, 0.82) 0%, rgba(3, 45, 29, 0.55) 55%, rgba(6, 75, 50, 0.28) 100%), url('${heroImage}')`,
-        }}
-      >
-        <div className="ab-wrap ab-hero-inner">
-          <p className="ab-kicker">Licensed agent?</p>
-          <h1>
-            Start Selling Motor Cover Today.
+    <article className="agb-page">
+      <header className="agb-banner">
+        <img
+          className="agb-banner-image"
+          src={heroImage}
+          alt=""
+          loading="eager"
+          decoding="async"
+        />
+        <div className="agb-banner-shade" aria-hidden="true" />
+        <div className="agb-banner-content">
+          <p className="agb-kicker">IRA-licensed agents</p>
+          <h1 className="agb-banner-title">
+            <span className="agb-banner-accent">How to use Agent Bima</span>
           </h1>
-          <p className="ab-hero-lead">
-            Access Agent Bima, our digital platform for selling motor insurance, issuing certificates
-            instantly and tracking your business and commissions.
-          </p>
-          <div className="ab-hero-actions">
+          <div className="agb-banner-actions">
             <a
-              className="ab-btn ab-btn-gold"
+              className="agb-btn agb-btn-gold"
               href={registerHref}
               target="_blank"
               rel="noopener noreferrer"
             >
-              Register as an Agent
-            </a>
-            <a className="ab-btn ab-btn-ghost" href="#what-is-agent-bima">
-              Learn More
+              Start registration
             </a>
           </div>
         </div>
       </header>
 
-      <div className="ab-wrap ab-body">
-        <section className="ab-section" id="what-is-agent-bima" aria-labelledby="what-heading">
-          <h2 id="what-heading">What is Agent Bima?</h2>
-          <p>
-            Agent Bima is The Monarch Insurance Company&apos;s digital motor insurance platform designed
-            for IRA-licensed insurance agents and agency teams.
-          </p>
-          <p>
-            The platform enables you to sell motor insurance, collect payments and issue official DMVIC
-            digital insurance certificates online, without paperwork or manual follow-ups.
-          </p>
-          <p>
-            With Agent Bima, you can manage your insurance business, track renewals and monitor your
-            commissions from one convenient dashboard.
-          </p>
-        </section>
+      <nav className="agb-journey" aria-label="Agent Bima process">
+        <div className="agb-wrap agb-journey-inner">
+          {journey.map((item, index) => (
+            <React.Fragment key={item.id}>
+              {index > 0 ? (
+                <span className="agb-journey-arrow" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="18" height="18">
+                    <path
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      d="M5 12h14M13 6l6 6-6 6"
+                    />
+                  </svg>
+                </span>
+              ) : null}
+              <a className="agb-journey-link" href={item.href}>
+                <span className="agb-journey-index">{String(index + 1).padStart(2, '0')}</span>
+                <span>{item.label}</span>
+              </a>
+            </React.Fragment>
+          ))}
+        </div>
+      </nav>
 
-        <section className="ab-section" id="how-it-works" aria-labelledby="how-heading">
-          <h2 id="how-heading">How does it work?</h2>
-          <p className="ab-lead">
-            From selecting a motor cover to issuing a digital certificate, Agent Bima simplifies the
-            process through automated verification and integrated payments.
-          </p>
-          <ol className="ab-steps">
-            {howItWorks.map((step, index) => (
-              <li key={step.title}>
-                <span className="ab-step-num" aria-hidden="true">
-                  {index + 1}
+      <div className="agb-wrap agb-body">
+        {chapters.map((chapter) => (
+          <section
+            key={chapter.id}
+            className={`agb-board agb-board-${chapter.steps.length}`}
+            id={chapter.id}
+            aria-labelledby={`${chapter.id}-heading`}
+          >
+            <header className="agb-board-head">
+              <div className="agb-board-titleblock">
+                <span className="agb-board-num" aria-hidden="true">
+                  {chapter.number}
                 </span>
                 <div>
-                  <h3>{step.title}</h3>
-                  <p>{step.text}</p>
+                  <h2 id={`${chapter.id}-heading`}>{chapter.title}</h2>
+                  <p className="agb-board-summary">{chapter.summary}</p>
                 </div>
-              </li>
-            ))}
-          </ol>
-        </section>
+              </div>
+              {chapter.action ? (
+                <a
+                  className="agb-btn agb-btn-outline"
+                  href={chapter.action.href}
+                  target={chapter.action.external ? '_blank' : undefined}
+                  rel={chapter.action.external ? 'noopener noreferrer' : undefined}
+                >
+                  {chapter.action.label}
+                </a>
+              ) : null}
+            </header>
 
-        <section className="ab-section" id="how-to-register" aria-labelledby="register-heading">
-          <h2 id="register-heading">How do you register?</h2>
-          <p className="ab-lead">
-            Visit{' '}
-            <a href={registerHref} target="_blank" rel="noopener noreferrer">
-              agent.monarchinsurance.co.ke
-            </a>{' '}
-            to access the Agent Bima Self-Registration Portal.
-          </p>
-          <ol className="ab-steps ab-steps-compact">
-            {registerSteps.map((step, index) => (
-              <li key={step.title}>
-                <span className="ab-step-num" aria-hidden="true">
-                  {index + 1}
-                </span>
-                <div>
-                  <h3>
-                    Step {index + 1} – {step.title}
-                  </h3>
-                  <p>{step.text}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
-          <p className="ab-note">
-            You can begin business without uploading your IRA license document. To receive commissions,
-            you will need to upload your IRA license document.
-          </p>
-        </section>
+            <ol className="agb-path">
+              {chapter.steps.map((step, index) => (
+                <li key={step.title} className="agb-path-step">
+                  <div className="agb-path-card">
+                    <span className="agb-path-watermark" aria-hidden="true">
+                      {String(index + 1).padStart(2, '0')}
+                    </span>
+                    <span className="agb-path-badge">{index + 1}</span>
+                    <h3>{step.title}</h3>
+                    {step.detail ? <p>{step.detail}</p> : null}
+                  </div>
+                  {index < chapter.steps.length - 1 ? (
+                    <span className="agb-path-connector" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" width="20" height="20">
+                        <path
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="2"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          d="M5 12h14M13 6l6 6-6 6"
+                        />
+                      </svg>
+                    </span>
+                  ) : null}
+                </li>
+              ))}
+            </ol>
+          </section>
+        ))}
 
-        <section className="ab-assist" aria-labelledby="assist-heading">
+        <section className="agb-footer-bar" aria-labelledby="help-heading">
           <div>
-            <h2 id="assist-heading">Need assistance?</h2>
-            <p>Our team is available to help you with Agent Bima registration and access.</p>
+            <h2 id="help-heading">Stuck on a step?</h2>
+            <p>WhatsApp support for registration or portal access.</p>
           </div>
-          <a
-            className="ab-btn ab-btn-gold"
-            href={whatsappHref}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            WhatsApp {contact.whatsappDisplay}
-          </a>
-        </section>
-
-        <section className="ab-cta" aria-labelledby="ready-heading">
-          <div>
-            <h2 id="ready-heading">Ready to get started?</h2>
-            <p>
-              Register as a Monarch insurance agent and access Agent Bima to start managing your motor
-              insurance business online.
-            </p>
+          <div className="agb-footer-actions">
+            <a
+              className="agb-btn agb-btn-gold"
+              href={whatsappHref}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              WhatsApp {contact.whatsappDisplay}
+            </a>
+            <a
+              className="agb-btn agb-btn-on-green"
+              href={registerHref}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Register now
+            </a>
           </div>
-          <a
-            className="ab-btn ab-btn-gold"
-            href={registerHref}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Register Now
-          </a>
         </section>
       </div>
     </article>
